@@ -1,28 +1,29 @@
 # Voyah Design 组件用法参考
 
-> 本文档中的类名均来自 `assets/tokens.css`（`vx-` 前缀）。本 skill 为 **Guard 安全防护色系**（主色 #41969F）。
-> token 值来源：MasterGo《岚图数字化UI/UE规范》设计稿 + Voyah Design 组件库站点实测计算样式。
+> 本文档中的类名均来自 `assets/tokens.css`（`vx-` 前缀）。本 skill 为 **Guard 安全防护色系**（主色 #0FA5A5）。
+> token 值来源：《DataGuard 质量档案原型 v3》实测（色彩）+ Voyah Design 组件库（组件结构）。
 > 写 demo 时：**先复制 `assets/tokens.css` 到 demo 同目录**，`<link>` 引入，再按本文片段组装。
 
 ## 通用规则
 
 - 颜色一律用 `var(--vx-*)`，禁止出现 token 之外的色值
-- 正文 14px / 次要 12px / 标题 18-24px；文字色 `--vx-text-title > primary > secondary > caption` 四级
+- 正文 14px / 辅助 12px（无 13px 档）/ 卡片·弹窗·区块标题同为 14px 但字重 600 / 页面大标题与 KPI 数字 18-24px；文字色 `--vx-text-title > primary > secondary > caption > faint`（深蓝黑 #12263F + 三档透明度）
 - 控件高度：默认 32px，大 40px，小 24px
-- 页面底色 `--vx-bg-layout`(#F5F5F5)，内容卡片白底
-- 主色 `#41969F`：hover 变浅 `#67ABB2`，按下变深 `#388189`，浅底 `#E8F2F3`
+- 页面底色 `--vx-bg-layout`(#F6F9FC)，内容卡片白底
+- 主色 `#0FA5A5`：hover 变浅 `#23B7B4`，按下变深 `#0B8A8A`，选中浅底 `#E8F7F6`，提示浅底 `#E6F7F6`
 
 ## 组件 → token 速查
 
 | Token 组 | 变量 |
 |---|---|
-| 主色 | `--vx-primary` `--vx-primary-hover` `--vx-primary-active` `--vx-primary-bg` |
-| 文字 | `--vx-text-title`(#111) `--vx-text-primary`(#333) `--vx-text-secondary`(#666) `--vx-text-caption`(#999) |
-| 线条 | `--vx-line-1`(#EBEBEB 组件边框/分割线) `--vx-line-2`(#DEDEDE 表单边框) `--vx-line-hover`(#737373) |
-| 填充 | `--vx-fill-1`(#FAFAFA) `--vx-fill-2`(#F3F4F7) `--vx-fill-3`(#F5F5F5) |
-| 成功/警告/错误/帮助 | `--vx-success(-dark/-bg/-border)` 等，error 徽标用 `--vx-error-badge` |
-| 圆角 | xs2 / sm4(Tag) / md6(Button,Input) / lg8(Card,会话项) / xl12(Bubble,Prompts) / pill100(Switch) / sender20 |
-| 阴影 | `--vx-shadow-1` `--vx-shadow-2` `--vx-shadow-sender` `--vx-shadow-bubble` |
+| 主色 | `--vx-primary` `--vx-primary-hover` `--vx-primary-active` `--vx-primary-deep` `--vx-primary-bg` `--vx-primary-soft` `--vx-primary-line` |
+| 文字 | `--vx-text-title`/`-primary`(#12263F) `--vx-text-secondary`(68%) `--vx-text-caption`(52%) `--vx-text-faint`(28%) `--vx-text-table-head`(#4E5969) |
+| 线条 | `--vx-line-1`(#F2F5F9 行线) `--vx-line-2`(#E9EDF4 卡片/表头) `--vx-line-3`(#E6ECF3 控件) `--vx-line-4`(#C6CBD4 禁用) `--vx-line-5`(主色) `--vx-line-hover`(#BFE9E6) |
+| 填充 | `--vx-fill-1`(#F7F9FC) `--vx-fill-2`(#FAFBFC) `--vx-fill-3`(#EEF1F5) `--vx-fill-hover`(#F3F4F6) `--vx-fill-row-hover`(#F5F9FF) |
+| 成功/警告/错误/信息/紫色 | `--vx-success(-dark/-bg/-border)` / `--vx-warning(-dark/-light/-bg/-border)` / `--vx-error(-dark/-bg/-border)` / `--vx-info(-dark/-bg)` / `--vx-purple(-light/-bg)` |
+| 业务语义 | `--vx-status-*-bg`（状态胶囊）`--vx-dim-*`（维度标签）`--vx-grade-a..e`（等级徽标） |
+| 圆角 | xs2 / sm4(Tag,等级) / md6(Button,Input) / lg8(Card,会话项) / xl12(Bubble,Prompts) / pill100(Switch) / sender20 |
+| 阴影 | `--vx-shadow-card`（卡片）`--vx-shadow-primary`（主按钮）`--vx-shadow-modal` / `-drawer` / `-2` / `-sender` / `-bubble` |
 
 ---
 
@@ -39,9 +40,9 @@
 <button class="vx-btn vx-btn-primary" disabled>禁用</button>
 ```
 
-要点：主按钮白字 500 字重；文本按钮是胶囊圆角(pill)；默认按钮 hover 变主色边框。
-链接态色（设计稿按钮状态矩阵）：链接 hover `--vx-primary-visited`(#54A0A9)、点击 `--vx-primary-active`(#388189)、禁用 `#C1C1C1`。
-补充类型：`vx-btn-danger`（危险，hover `#FF8A5D` / click `#CF2E2E`）、`vx-btn-prompt`（提示橙，click `#EA8C00`）。主要+次要并排时主要在左。禁用态统一 `#C1C1C1/#FAFAFA/#DEDEDE`（tokens.css 已内置）。
+要点：主按钮白字 500 字重；文本按钮是胶囊圆角(pill)；默认按钮 hover 变主色边框；浅主色按钮 `vx-btn-soft` 用于「配置」类次级主操作。
+链接态色：链接 hover `--vx-btn-link-hover`(#0B8A8A)、点击 `--vx-primary-active`(#0B8A8A)、禁用 `#C6CBD4`。
+补充类型：`vx-btn-danger`（危险，hover `#B42318` / click `#B91C1C`）、`vx-btn-prompt`（提示橙，hover `#F59E0B` / click `#B45309`）。主要+次要并排时主要在左。禁用态统一 `#C6CBD4/#FAFBFC/#E6ECF3`（tokens.css 已内置）。
 
 ## 图标
 
@@ -56,7 +57,7 @@
 <input class="vx-input" placeholder="请输入" />
 ```
 
-要点：边框 `--vx-line-1`，hover 加深为 `--vx-line-hover`，focus 主色描边 + `--vx-primary-bg` 外圈。
+要点：边框 `--vx-line-3`，hover 转浅主色 `--vx-line-hover`(#BFE9E6)，focus 主色描边 + `--vx-primary-bg` 外圈。
 
 ## Card 卡片
 
@@ -79,6 +80,65 @@
 <span class="vx-tag vx-tag-warning">警告</span>
 <span class="vx-tag vx-tag-error">错误</span>
 ```
+
+> Tag 变体：`vx-tag-primary` `vx-tag-success` `vx-tag-warning` `vx-tag-error` `vx-tag-info` `vx-tag-purple`。
+
+## 业务语义组件（质量档案类页面核心）
+
+### 状态胶囊（细小状态，半透明底）
+
+```html
+<span class="vx-status vx-status-ok">通过</span>
+<span class="vx-status vx-status-confirm">待确认</span>
+<span class="vx-status vx-status-check">需复核</span>
+<span class="vx-status vx-status-bad">不通过</span>
+<span class="vx-status vx-status-gray">未开始</span>
+<span class="vx-status vx-status-info">校准中</span>
+```
+
+变体：`ok`(绿) / `confirm`(主色) / `check`(琥珀) / `bad`(红) / `gray`(中性) / `info`(蓝)。左侧 5px 圆点由 `::before` 生成，颜色随 `currentColor`。
+
+### 质量维度标签（实色底，表格内）
+
+```html
+<span class="vx-dim vx-dim-completeness">完整性</span>
+<span class="vx-dim vx-dim-accuracy">准确性</span>
+<span class="vx-dim vx-dim-validity">有效性</span>
+<span class="vx-dim vx-dim-timeliness">及时性</span>
+<span class="vx-dim vx-dim-uniqueness">唯一性</span>
+<span class="vx-dim vx-dim-consistency">一致性</span>
+```
+
+### 质量等级徽标（A→E）
+
+```html
+<span class="vx-grade vx-grade-a">A</span>
+<span class="vx-grade vx-grade-b">B</span>
+<span class="vx-grade vx-grade-c">C</span>
+<span class="vx-grade vx-grade-d">D</span>
+<span class="vx-grade vx-grade-e">E</span>
+```
+
+### 表格数据卡（原型高频形态）
+
+```html
+<div class="vx-card">
+  <div class="vx-card-head">
+    <span class="vx-card-title">规则清单</span>
+    <button class="vx-btn vx-btn-soft vx-btn-sm">配置</button>
+  </div>
+  <table class="vx-table">
+    <thead><tr><th>规则</th><th>维度</th><th>强度</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>主键唯一</td><td><span class="vx-dim vx-dim-uniqueness">唯一性</span></td><td>强</td><td><span class="vx-status vx-status-ok">通过</span></td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+表格样式约定（`.vx-table` 基类在 tokens.css）：`th` 背景 `--vx-fill-1`、文字 `--vx-text-table-head`、字重 600、底部 `--vx-line-2`；`td` 文字 `--vx-text-secondary`、行线 `--vx-line-1`；行 hover 底 `--vx-fill-row-hover`；选中行底 `--vx-fill-selected`。
+
+**表格字号（强制）**：`th` 与 `td` **同为 14px**，表头仅靠**字重 600** 区分层级（不放大字号）；`td` 及单元格内文字（`.sub`/`.mono`/状态/等级/维度标签）保持 td 字号，不得更小。行高由上下 padding 决定，取 8px 或 12px；同一表格每行高度一致。
 
 ## Alert 提示
 
@@ -252,23 +312,24 @@
 </html>
 ```
 
-# 设计稿原始 token（MasterGo 命名对照）
+# 设计稿原始 token（DataGuard 原型 v3 对照）
 
-| MasterGo token | 值 | 用途 |
+| 原型 token | 值 | 用途 |
 |---|---|---|
-| 主色序列·常规 | #41969F | 主色 |
-| 主色序列·hover | #67ABB2 | 悬停 |
-| 主色序列·深色/按下 | #388189 | 按下 |
-| 主色序列·浅色 | #E8F2F3 | 浅色底 |
-| @text-Title / Primary / Secondary / Caption | #111 / #333 / #666 / #999 | 文字四级 |
-| @line1-1 / line1-2 / line1-3 / line1-4 / line1-5 | #EBEBEB / #DEDEDE / #888888 / #737373 / #41969F | 线条五级 |
-| 文字链接 Hover / Click | #54A0A9 / #388189 | 链接态 |
-| 禁用统一 | 文字 #C1C1C1 / 底 #FAFAFA / 边 #DEDEDE | Disabled |
+| `--primary` / `--primary-hover` / `--primary-active` | #0FA5A5 / #23B7B4 / #0B8A8A | 主色三档 |
+| `--primary-dark` / `--primary-deep` | #0B8A8A / #0B7A7A | 深档 |
+| `--primary-soft` / 选中底 | #E6F7F6 / #E8F7F6 | 浅底 |
+| `--primary-line` | #BFE9E6 | 主色描边 |
+| `--ink` / `--ink-2` / `--ink-3` / `--ink-4` | #12263F / rgba(18,38,63,.68/.52/.28) | 文字四级 |
+| `--line` / `--line-2` | #E6ECF3 / #F0F4F8 | 控件线 / 弱分割 |
+| `--bg` / `--card` | #F6F9FC / #FFFFFF | 页面底 / 卡片 |
+| `--green` / `--green-deep` | #16A34A / #0B7A48（原 #15803D 归一） | 成功 |
+| `--amber` / `--amber-deep` | #D97706 / #B45309 | 警告 |
+| `--red` / `--red-deep` | #DC2626 / #B91C1C（错误文字用 #B42318） | 错误 |
+| `--info` | #0284C7（信息文字 #185FA5） | 信息 |
+| 紫色 | #6D3FC0 / #7C4FE0 | 唯一性 / 强调 |
+| 维度六色 | 见 design.md §1.6 | dimtag |
+| 等级五档 | 见 design.md §1.7 | ql-g / grade |
+| 禁用 | 文字 #C6CBD4 / 底 #FAFBFC / 边 #E6ECF3 | Disabled |
 | 间距规则 | Sn = 4px × n；常用 S2/S3/S4/S6 = 8/12/16/24 | 间距 |
-| @filling1-1 / filling1-2 / filling1-3 | #FAFAFA / #F3F4F7 / #F5F5F5 | 填充 |
-| @color-success-1~4 | #E3F8E8 / #A8E1A6 / #00D115 / #00A611 | 成功 |
-| @color-warning-1~4 | #FFF1DB / #FFD77E / #FFA800 / #EA8C00 | 警告 |
-| @color-error-1~4 | #FCEBEA / #FDA2A4 / #FF2020 / #CF2E2E | 错误 |
-| @color-help-1~4 | #E8F6F9 / #6EACB4 / #54A7B2 / #38929F | 帮助 |
-| @color-purple-1~4 | #F5EFFF / #D0B0FF / #8F44FF / #5000C8 | 紫色 |
 | 字体 | PingFang SC（系统栈回退） | 字体 |

@@ -1,69 +1,177 @@
 /* ============================================================
-   岚图（Voyah）数字化 UI/UE 规范 — Demo 设计变量 · Guard 安全防护色系（青蓝绿色系）
-   来源：
-   1. MasterGo《岚图数字化UI/UE规范》全局UI样式标准（色彩/字体/线条/填充）
-   2. Voyah Design 组件库站点（voyah-design，antd 主题）实测计算样式
+   岚图（Voyah）数字化 UI/UE 规范 — Demo 设计变量 · Guard 安全防护色系（青绿色系）
+   色值来源：
+   1. 《DataGuard 质量档案原型 v3》实测（2026-11 BUILD · 逐层抽取 CSS 变量 +
+      全文件高频色值统计），主色 / 中性色 / 语义色 / 维度色 / 等级色均由该原型蒸馏归一；
+   2. Voyah Design 组件库结构（vx-* 组件类名、控件高度、圆角、间距节奏）沿用原规范，
+      字体风格与交互态方向（主色 hover 变浅）不变。
    用法：demo HTML 通过 <link rel="stylesheet" href="./tokens.css"> 引入，
    所有颜色/圆角/间距必须引用 var(--vx-*)，禁止硬编码。
    ============================================================ */
 
 :root {
-  /* ---------- 品牌主色（Guard 安全防护 · 青蓝绿色系，取自数据产品矩阵原型调色板） ---------- */
-  --vx-primary: #41969F;          /* 常规 */
-  --vx-primary-hover: #67ABB2;    /* hover（变浅，遵循 Voyah 交互态规则） */
-  --vx-primary-active: #388189;   /* 深色/按下（变深） */
-  --vx-primary-deep: #306F76;     /* 更深档（原型 active 值，用于 pressed 强调/渐变端点） */
-  --vx-primary-bg: #E8F2F3;       /* 浅色底（选中背景、信息提示底） */
-  --vx-primary-soft: #F4F9F9;      /* 极浅底（页面区块底色） */
-  --vx-primary-line: #B7D7DB;      /* 主色系线条（选中/强调边框） */
-  --vx-primary-rgb: 65,150,159;        /* 用于 box-shadow: rgba(var(--vx-primary-rgb), .25) */
-  --vx-primary-bg-disabled: #F4F8F9;
-  --vx-primary-visited: #54A0A9;  /* 文字链接 hover（介于常规与 hover 之间） */
+  /* ---------- 品牌主色（Guard 安全防护 · 青绿，原型实测 --primary 系列） ---------- */
+  --vx-primary: #0FA5A5;            /* 常规（按钮、链接、选中态、强调） */
+  --vx-primary-hover: #23B7B4;      /* hover（变浅，符合 Voyah 交互态规则） */
+  --vx-primary-active: #0B8A8A;     /* 按下 / 深色文字 / 关键数字 */
+  --vx-primary-deep: #0B7A7A;       /* 更深档（原型 --primary-deep 系，pressed 强调 / 渐变端点） */
+  --vx-primary-light: #4DBCBC;      /* 更浅档（渐变装饰端点） */
+  --vx-primary-bg: #E8F7F6;         /* 选中/激活浅底（导航选中、卡片选中） */
+  --vx-primary-soft: #E6F7F6;       /* 信息提示浅底 / 极浅色块 */
+  --vx-primary-bg-strong: #D6F1F0;  /* 浅色按钮 hover 底（btn-cfg 类） */
+  --vx-primary-bg-strong-active: #C9ECEB; /* 浅色按钮按下底 */
+  --vx-primary-line: #BFE9E6;       /* 主色系常态描边（选中/强调边框、虚线框） */
+  --vx-primary-line-hover: #66C6C6; /* 主色系 hover 描边（chip / 选项卡片） */
+  --vx-primary-rgb: 15, 165, 165;   /* 用于 rgba(var(--vx-primary-rgb), .xx) */
+  --vx-primary-deep-rgb: 11, 122, 122; /* 深主色 rgba 使用 */
+  --vx-primary-halo: rgba(15, 165, 165, 0.10); /* 焦点外圈 / 主色光晕 */
+  --vx-primary-selection: rgba(15, 165, 165, 0.18); /* 文本选中底色 */
+  --vx-gradient-brand: linear-gradient(135deg, #23B7B4 0%, #0B8A8A 100%);
+  --vx-gradient-hero: linear-gradient(96deg, #0FA5A5 0%, #23B7B4 58%, #4DBCBC 100%);
 
-
-  /* ---------- 中立色 · 文字（设计稿「字体颜色」默认 5 种） ---------- */
-  --vx-text-title: #111;          /* @text-Title 标题 #111111 */
-  --vx-text-primary: #333;        /* @text-Primary 正文 #333333 */
-  --vx-text-secondary: #666;      /* @text-Secondary 次要文字 #666666 */
-  --vx-text-caption: #999;        /* @text-Caption 说明文字 #999999 */
-  --vx-text-disabled: #C1C1C1;    /* 禁用/置灰（设计稿标注值） */
+  /* ---------- 中立色 · 文字（原型 ink 系列：深蓝色 #12263F + 三档透明度） ---------- */
+  --vx-text-title: #12263F;                  /* 页面/卡片标题 */
+  --vx-text-primary: #12263F;                /* 正文、表格实体内容（原型 body 色） */
+  --vx-text-secondary: rgba(18, 38, 63, 0.68); /* 次级文字、表格辅列、标签 */
+  --vx-text-caption: rgba(18, 38, 63, 0.52);   /* 说明、注释、时间戳 */
+  --vx-text-faint: rgba(18, 38, 63, 0.28);    /* 占位符、极弱提示、未选中 */
+  --vx-text-disabled: #C6CBD4;               /* 禁用文字 / 分页禁用 */
+  --vx-text-table-head: #4E5969;             /* 表头文字（冷灰蓝） */
   --vx-text-inverse: #FFFFFF;
+  --vx-text-rgb: 18, 38, 63;         /* rgba(var(--vx-text-rgb), .xx) 使用 */
 
-  /* ---------- 中立色 · 线条（设计稿五级：颜色越深可操作性越强） ---------- */
-  --vx-line-1: #EBEBEB;           /* 一级 组件边框、标题分割线 */
-  --vx-line-2: #DEDEDE;           /* 二级 表单边框、禁用边框 */
-  --vx-line-3: #888888;           /* 三级 可操作元素边框 */
-  --vx-line-4: #737373;           /* 四级 组件边框 hover */
-  --vx-line-5: #41969F;           /* 五级 强调边框（选中/主色描边） */
-  --vx-line-hover: #737373;       /* 兼容别名 = line-4 */
-  --vx-line-primary: #41969F;     /* 兼容别名 = line-5 */
+  /* ---------- 中立色 · 线条（由弱到强；数值来自原型高频边框色） ---------- */
+  --vx-line-1: #F2F5F9;             /* 最弱：表格行线、区块内弱分割 */
+  --vx-line-2: #E9EDF4;             /* 卡片 / 表头 / 面板外框 */
+  --vx-line-3: #E6ECF3;             /* 控件 / 输入框 / 常规分割线（原型 --line） */
+  --vx-line-4: #C6CBD4;             /* 禁用边框 / 强灰线 */
+  --vx-line-5: #0FA5A5;             /* 强调描边（选中/主色描边） */
+  --vx-line-hover: #BFE9E6;         /* 控件边框 hover（转向浅主色） */
+  --vx-line-primary: #0FA5A5;       /* 兼容别名 = line-5 */
 
-  /* ---------- 中立色 · 填充 ---------- */
-  --vx-fill-1: #FAFAFA;           /* @filling1-1 提示框底色、提示文字背景 */
-  --vx-fill-2: #F3F4F7;           /* @filling1-2 页面内容区块底色 */
-  --vx-fill-3: #F5F5F5;           /* @filling1-3 标签背景、下拉选中背景 */
-  --vx-fill-hover: rgba(0, 0, 0, 0.06);
+  /* ---------- 中立色 · 填充与背景 ---------- */
+  --vx-fill-1: #F7F9FC;             /* 表头底、浅色块 */
+  --vx-fill-2: #FAFBFC;             /* 次级面板底、分页底 */
+  --vx-fill-3: #EEF1F5;             /* 轨道底、中性标签底（步骤圆点/进度槽） */
+  --vx-fill-hover: #F3F4F6;         /* 通用 hover 底色（导航、按钮项） */
+  --vx-fill-row-hover: #F5F9FF;     /* 表格行 hover（带淡蓝调） */
+  --vx-fill-selected: #E8F7F6;      /* 选中行底（= --vx-primary-bg） */
+  --vx-fill-teal: #F2F8F8;          /* 极浅青绿区块（原型 0FA5A5 淡底系） */
+  --vx-fill-teal-deep: #E2F3F1;     /* 浅青绿深档（hover / 状态底） */
   --vx-bg-base: #FFFFFF;
-  --vx-bg-layout: #F5F5F5;        /* 页面整体底色 */
-  --vx-bg-mask: rgba(0, 0, 0, 0.45);
+  --vx-bg-layout: #F6F9FC;          /* 页面整体底色 */
+  --vx-bg-card-alt: #FCFDFF;        /* 卡片内浅色区块 */
+  --vx-bg-mask: rgba(0, 0, 0, 0.45);/* 弹窗遮罩 */
+  --vx-bg-tooltip: #122A33;         /* 深色浮层 / tooltip 底 */
+  --vx-shadow-rgb: 20, 28, 33;      /* 阴影基色 rgba(var(--vx-shadow-rgb), .xx) */
+  --vx-code-text: #D6E4F0;          /* 深底代码块文字 */
+  --vx-scroll-thumb: #D6DCDE;
+  --vx-scroll-thumb-hover: #BFC8CB;
 
-  /* ---------- 语义色（MasterGo 辅助色板，1浅2中3主4深） ---------- */
-  /* 成功 */
-  --vx-success: #00D115;  --vx-success-dark: #00A611;
-  --vx-success-bg: #E3F8E8;  --vx-success-border: #A8E1A6;
-  /* 警告 */
-  --vx-warning: #FFA800;  --vx-warning-dark: #EA8C00;
-  --vx-warning-bg: #FFF1DB;  --vx-warning-border: #FFD77E;
-  /* 错误 */
-  --vx-error: #FF2020;    --vx-error-dark: #CF2E2E;
-  --vx-error-bg: #FCEBEA;  --vx-error-border: #FDA2A4;
-  --vx-error-badge: #F04438;      /* 徽标红（组件库实测） */
-  /* 帮助/信息 */
-  --vx-help: #54A7B2;     --vx-help-dark: #38929F;
-  --vx-help-bg: #E8F6F9;  --vx-help-border: #6EACB4;
-  /* 紫色（特殊强调） */
-  --vx-purple: #8F44FF;   --vx-purple-dark: #5000C8;
-  --vx-purple-bg: #F5EFFF; --vx-purple-border: #D0B0FF;
+  /* ---------- 语义色：成功（原型 --green 系，Tailwind 绿） ---------- */
+  --vx-success: #16A34A;            /* 成功主体：图标、进度、开关 */
+  --vx-success-dark: #0B7A48;       /* 成功文字（通过、有效性） */
+  --vx-success-bg: #E7F7ED;         /* 成功浅底 */
+  --vx-success-border: #BFE6CE;     /* 成功描边 */
+  --vx-success-rgb: 22, 163, 74;
+  --vx-success-badge-bg: #E8F5EA;   /* 旧版 badge 底（归一后仍可复用） */
+  --vx-success-badge-text: #0B7A48; /* 旧版 badge 文字 #389E0D 已归一 */
+
+  /* ---------- 语义色：警告 / 琥珀（原型 --amber 系） ---------- */
+  --vx-warning: #D97706;            /* 警告主体 */
+  --vx-warning-dark: #B45309;       /* 警告文字 / 强调 */
+  --vx-warning-light: #F59E0B;      /* 收藏星标、亮橙装饰 */
+  --vx-warning-bg: #FFF6E6;         /* 警告浅底 */
+  --vx-warning-border: #F3DFB8;     /* 警告描边 */
+  --vx-warning-rgb: 217, 119, 6;
+  --vx-warning-light-rgb: 245, 158, 11;
+  --vx-warning-dark-rgb: 180, 83, 9;
+  --vx-orange: #EA580C;             /* 橙红实色（质量等级 D 实色徽标 / 深底色） */
+  --vx-orange-bg: #FEF0E6;
+
+  /* ---------- 语义色：错误（原型 --red 系） ---------- */
+  --vx-error: #DC2626;              /* 错误主体：图标、必填星号、等级 E */
+  --vx-error-dark: #B42318;         /* 错误文字（错误文案、强警示、标签文字） */
+  --vx-error-deeper: #B91C1C;       /* 错误按下 / 深档 */
+  --vx-error-bg: #FDECEC;           /* 错误浅底 */
+  --vx-error-border: #F6D9D9;       /* 错误描边 */
+  --vx-error-rgb: 220, 38, 38;
+  --vx-error-badge: #DC2626;        /* 徽标红（与主体同值，旧 #F04438 已归一） */
+
+  /* ---------- 语义色：信息（原型 --info 系） ---------- */
+  --vx-info: #0284C7;               /* 信息主体（草稿/版本/链接类标签） */
+  --vx-info-dark: #185FA5;          /* 信息文字 */
+  --vx-info-bg: #E6F1FB;            /* 信息浅底 */
+  --vx-info-border: #CDE1F4;        /* 信息描边 */
+  --vx-info-rgb: 2, 132, 199;
+
+  /* ---------- 语义色：紫色（唯一性维度 / 特殊强调） ---------- */
+  --vx-purple: #6D3FC0;             /* 紫色主体 */
+  --vx-purple-light: #7C4FE0;       /* 亮紫（徽标 / 小圆点） */
+  --vx-purple-bg: #F0EAFB;          /* 紫色浅底 */
+  --vx-purple-border: rgba(109, 63, 192, 0.25);
+  --vx-purple-rgb: 109, 63, 192;
+
+  /* ---------- 语义色：中性灰蓝（一致性维度 / 弱等级） ---------- */
+  --vx-neutral-text: #4B5563;
+  --vx-neutral-bg: #EEF1F5;
+
+  /* ---------- 帮助 / 信息提示：与主色同族（原型无独立 help 色） ---------- */
+  --vx-help: #0FA5A5;
+  --vx-help-dark: #0B8A8A;
+  --vx-help-bg: #E6F7F6;
+  --vx-help-border: #BFE9E6;
+
+  /* ---------- 质量维度标签（原型 dimtag 实色底） ---------- */
+  --vx-dim-completeness-text: #0B7A7A; --vx-dim-completeness-bg: #E8F7F6; /* 完整性 */
+  --vx-dim-accuracy-text: #0B8A8A;     --vx-dim-accuracy-bg: #E4F5F4;     /* 准确性 */
+  --vx-dim-validity-text: #0B7A48;     --vx-dim-validity-bg: #E7F7ED;     /* 有效性 */
+  --vx-dim-timeliness-text: #B45309;   --vx-dim-timeliness-bg: #FFF6E6;   /* 及时性 */
+  --vx-dim-uniqueness-text: #6D3FC0;   --vx-dim-uniqueness-bg: #F0EAFB;   /* 唯一性 */
+  --vx-dim-consistency-text: #4B5563;  --vx-dim-consistency-bg: #EEF1F5;  /* 一致性 */
+
+  /* ---------- 质量等级（原型 ql-g / grade 徽标，A→E） ---------- */
+  --vx-grade-a-text: #0B7A48; --vx-grade-a-bg: #E7F7ED;
+  --vx-grade-b-text: #0B8A8A; --vx-grade-b-bg: #E6F7F6;
+  --vx-grade-c-text: #B45309; --vx-grade-c-bg: #FFF6E6;
+  --vx-grade-d-text: #C2410C; --vx-grade-d-bg: #FEF0E6;
+  --vx-grade-e-text: #DC2626; --vx-grade-e-bg: #FDECEC;
+  --vx-grade-d-border: #F5D2B8;
+
+  /* ---------- 状态胶囊（细小标签用半透明底；大面积用上面的实色底） ---------- */
+  --vx-status-ok-bg: rgba(22, 163, 74, 0.12);      /* 通过 */
+  --vx-status-confirm-bg: rgba(15, 165, 165, 0.10);/* 待确认 */
+  --vx-status-check-bg: rgba(217, 119, 6, 0.12);   /* 需复核 */
+  --vx-status-bad-bg: rgba(220, 38, 38, 0.12);     /* 不通过 */
+  --vx-status-gray-bg: #F3F4F6;                    /* 未开始 */
+  --vx-status-info-bg: rgba(2, 132, 199, 0.12);
+
+  /* ---------- 按钮状态色（主色系按 Voyah 规则 hover 变浅；语义按钮按原型 hover 加深） ---------- */
+  --vx-btn-secondary-hover: #23B7B4;   /* 次要/线框按钮 hover 文字与边框 */
+  --vx-btn-secondary-active: #0B8A8A;  /* 次要/线框按钮 click */
+  --vx-btn-outline-text: #0FA5A5;      /* 线框按钮文字色 */
+  --vx-btn-link-hover: #0B8A8A;        /* 文字链接 hover（原型另加下划线） */
+  --vx-btn-danger-hover: #B42318;      /* 危险按钮 hover（原型方向为加深） */
+  --vx-btn-danger-active: #B91C1C;     /* 危险按钮 click */
+  --vx-btn-prompt: #D97706;            /* 提示按钮填充（= --vx-warning） */
+  --vx-btn-prompt-active: #B45309;     /* 提示按钮 click */
+  --vx-btn-disabled-text: #C6CBD4;     /* 禁用统一文字色 */
+  --vx-btn-disabled-bg: #FAFBFC;       /* 禁用统一填充 */
+  --vx-btn-disabled-border: #E6ECF3;   /* 禁用统一边框 */
+
+  /* ---------- 阴影与焦点（原型实测） ---------- */
+  --vx-focus-ring: 0 0 0 2px var(--vx-primary-halo);
+  --vx-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03), 0 3px 10px rgba(16, 24, 40, 0.03);
+  --vx-shadow-primary: 0 2px 8px rgba(15, 165, 165, 0.22);
+  --vx-shadow-modal: 0 12px 32px -8px rgba(16, 24, 40, 0.14),
+    0 24px 64px -12px rgba(16, 24, 40, 0.24);
+  --vx-shadow-drawer: -24px 0 56px rgba(16, 24, 40, 0.16);
+  --vx-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.10);
+  --vx-shadow-2: 0 4px 8px -2px rgba(0, 0, 0, 0.12);
+  --vx-shadow-tertiary: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --vx-shadow-sender: 0 2px 20px rgba(39, 76, 102, 0.05);
+  --vx-shadow-bubble: 0 1px 2px rgba(0, 0, 0, 0.03),
+    0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
 
   /* ---------- 字体 ---------- */
   --vx-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
@@ -72,12 +180,13 @@
   --vx-font-family-number: "D-DIN", "HarmonyOS Sans", Inter, "Helvetica Neue",
     Arial, sans-serif;          /* 数字展示（KPI/仪表盘大数字） */
   /* 字号/行高按设计稿「大小、行高」表：
-     页面大标题 18-24/32-40 · 模块小标题 16/24-28 · 正文 14/22
-     辅助说明 12-13/20 · 大段描述 14-16/24-28；字重仅 400/500/600 */
+     页面大标题/KPI 18-24/32-40 · 正文与标题同为 14/22（标题靠 600 字重分层）
+     辅助说明 12/20 · 大段描述 14-16/24-28；字重仅 400/500/600；无 13px 档 */
   --vx-font-size-xs: 12px;
   --vx-font-size-sm: 12px;
-  --vx-font-size-md: 14px;        /* 正文默认 */
-  --vx-font-size-lg: 16px;
+  --vx-font-size-md: 14px;        /* 正文默认；卡片/弹窗/区块标题同为 14px，靠 600 字重区分 */
+  --vx-font-size-title: 14px;     /* 标题档：与正文同字号、字重 600 */
+  --vx-font-size-lg: 16px;        /* 仅大段描述/页面标题特例，不作卡片标题 */
   --vx-font-size-xl: 20px;
   --vx-font-size-h1: 24px;
   --vx-line-height: 1.57;
@@ -107,7 +216,6 @@
   --vx-space-6: 24px;   /* S6  常用·导航/页面/弹窗 padding */
   --vx-space-7: 28px;   /* S7  */
   --vx-space-8: 32px;   /* S8  */
-  /* 语义别名 */
   --vx-space-xxs: 4px;
   --vx-space-xs: 8px;
   --vx-space-sm: 12px;
@@ -115,26 +223,6 @@
   --vx-space-lg: 20px;
   --vx-space-xl: 24px;
   --vx-space-xxl: 32px;
-
-  /* ---------- 按钮状态（设计稿「按钮状态」矩阵，详见 references/design.md §4.4） ---------- */
-  --vx-btn-secondary-hover: #67ABB2;   /* 次要/线框/反白 hover 文字与边框 */
-  --vx-btn-secondary-active: #388189;  /* 次要/线框/反白 click 文字与边框 */
-  --vx-btn-outline-text: #41969F;      /* 线框按钮文字色 */
-  --vx-btn-danger-hover: #FF8A5D;      /* 危险按钮 hover 填充 */
-  --vx-btn-danger-active: #CF2E2E;     /* 危险按钮 click 填充（= --vx-error-dark） */
-  --vx-btn-prompt: #FFA800;            /* 提示按钮填充（= --vx-warning） */
-  --vx-btn-prompt-active: #EA8C00;     /* 提示按钮 click 填充（= --vx-warning-dark） */
-  --vx-btn-disabled-text: #C1C1C1;     /* 禁用统一文字色 */
-  --vx-btn-disabled-bg: #FAFAFA;       /* 禁用统一填充 */
-  --vx-btn-disabled-border: #DEDEDE;   /* 禁用统一边框 */
-
-  /* ---------- 阴影（组件库实测） ---------- */
-  --vx-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.10);
-  --vx-shadow-2: 0 4px 8px -2px rgba(0, 0, 0, 0.12);
-  --vx-shadow-tertiary: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --vx-shadow-sender: 0 2px 20px rgba(39, 76, 102, 0.05);
-  --vx-shadow-bubble: 0 1px 2px rgba(0, 0, 0, 0.03),
-    0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 /* ---------- 基础重置 ---------- */
@@ -145,14 +233,14 @@ body {
   font-size: var(--vx-font-size-md);
   line-height: var(--vx-line-height);
   color: var(--vx-text-primary);
-  background: var(--vx-bg-base);
+  background: var(--vx-bg-layout);
   -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--vx-primary-selection); }
 h1, h2, h3, h4, h5, h6 { color: var(--vx-text-title); margin: 0; }
 a { color: var(--vx-primary); text-decoration: none; }
-a:hover { color: var(--vx-primary-visited); }
+a:hover { color: var(--vx-btn-link-hover); }
 a:active { color: var(--vx-primary-active); }
-
 /* ============================================================
    基础组件（vx-* 类，对应 Voyah Design 基础组件库）
    ============================================================ */
@@ -186,9 +274,9 @@ a:active { color: var(--vx-primary-active); }
 .vx-btn-primary:hover:not(:disabled) { background: var(--vx-primary-hover); }
 .vx-btn-primary:active:not(:disabled) { background: var(--vx-primary-active); }
 .vx-btn-default {
-  background: var(--vx-bg-base); color: var(--vx-text-primary);
-  border: 1px solid var(--vx-line-2);
-  box-shadow: 0 2px 0 rgba(51, 51, 51, 0.02);
+  background: var(--vx-bg-base); color: var(--vx-text-secondary);
+  border: 1px solid var(--vx-line-3);
+  box-shadow: 0 2px 0 rgba(18, 38, 63, 0.02);
 }
 .vx-btn-default:hover:not(:disabled) { color: var(--vx-primary); border-color: var(--vx-primary); }
 .vx-btn-text {
@@ -200,14 +288,14 @@ a:active { color: var(--vx-primary-active); }
   background: transparent; color: var(--vx-primary);
   border: 1px solid transparent; padding: 0 var(--vx-space-xxs);
 }
-.vx-btn-link:hover:not(:disabled) { color: var(--vx-primary-visited); }
+.vx-btn-link:hover:not(:disabled) { color: var(--vx-btn-link-hover); }
 .vx-btn-link:active:not(:disabled) { color: var(--vx-primary-active); }
 .vx-btn-dashed {
-  background: var(--vx-bg-base); color: var(--vx-text-primary);
-  border: 1px dashed var(--vx-line-2);
+  background: var(--vx-bg-base); color: var(--vx-text-secondary);
+  border: 1px dashed var(--vx-line-3);
 }
-.vx-btn-dashed:hover:not(:disabled) { color: var(--vx-primary); border-color: var(--vx-primary); }
-/* 危险操作 / 提示按钮（设计稿「按钮类型」） */
+.vx-btn-dashed:hover:not(:disabled) { color: var(--vx-primary); border-color: var(--vx-primary-line); }
+/* 危险 / 提示按钮（语义色按钮：hover 加深，与主色系相反，源自原型） */
 .vx-btn-danger {
   background: var(--vx-error); color: var(--vx-text-inverse);
   border: 1px solid transparent;
@@ -218,7 +306,23 @@ a:active { color: var(--vx-primary-active); }
   background: var(--vx-btn-prompt); color: var(--vx-text-inverse);
   border: 1px solid transparent;
 }
+.vx-btn-prompt:hover:not(:disabled) { background: var(--vx-warning-light); }
 .vx-btn-prompt:active:not(:disabled) { background: var(--vx-btn-prompt-active); }
+/* 带投影的主按钮（列表页「查询」等主操作） */
+.vx-btn-primary-strong { box-shadow: var(--vx-shadow-primary); }
+/* 默认按钮按下/选中（颜色态） */
+.vx-btn-default:active:not(:disabled) { color: var(--vx-primary-active); border-color: var(--vx-primary-active); }
+.vx-btn-default-on {
+  color: var(--vx-primary); border-color: var(--vx-primary);
+  background: var(--vx-primary-soft);
+}
+/* 浅主色按钮（「配置」类次级主操作） */
+.vx-btn-soft {
+  background: var(--vx-primary-soft); color: var(--vx-primary-active);
+  border: 1px solid var(--vx-primary-line);
+}
+.vx-btn-soft:hover:not(:disabled) { background: var(--vx-primary-bg-strong); border-color: var(--vx-primary); }
+.vx-btn-soft:active:not(:disabled) { background: var(--vx-primary-bg-strong-active); }
 .vx-btn-lg { height: var(--vx-control-height-lg); padding: 0 var(--vx-space-xl); border-radius: var(--vx-radius-lg); }
 .vx-btn-sm { height: var(--vx-control-height-sm); padding: 0 var(--vx-space-xs); font-size: var(--vx-font-size-sm); border-radius: var(--vx-radius-sm); }
 
@@ -227,26 +331,26 @@ a:active { color: var(--vx-primary-active); }
   width: 100%; height: var(--vx-control-height);
   padding: 0 var(--vx-space-sm);
   background: var(--vx-bg-base); color: var(--vx-text-primary);
-  border: 1px solid var(--vx-line-1); border-radius: var(--vx-radius-md);
+  border: 1px solid var(--vx-line-3); border-radius: var(--vx-radius-md);
   font-size: var(--vx-font-size-md); font-family: inherit;
   outline: none; transition: border-color 0.2s, box-shadow 0.2s;
 }
-.vx-input::placeholder { color: var(--vx-text-disabled); }
+.vx-input::placeholder { color: var(--vx-text-faint); }
 .vx-input:hover { border-color: var(--vx-line-hover); }
 .vx-input:focus { border-color: var(--vx-primary); box-shadow: 0 0 0 2px var(--vx-primary-bg); }
 
 /* ---------- Card ---------- */
 .vx-card {
   background: var(--vx-bg-base);
-  border: 1px solid var(--vx-line-1); border-radius: var(--vx-radius-lg);
+  border: 1px solid var(--vx-line-2); border-radius: var(--vx-radius-lg);
   overflow: hidden;
 }
 .vx-card-head {
   display: flex; align-items: center; justify-content: space-between;
   padding: var(--vx-space-sm) var(--vx-space-md);
-  border-bottom: 1px solid var(--vx-line-1);
+  border-bottom: 1px solid var(--vx-line-2);
 }
-.vx-card-title { font-size: var(--vx-font-size-lg); line-height: 24px; font-weight: 600; color: var(--vx-text-title); }
+.vx-card-title { font-size: var(--vx-font-size-title); line-height: 22px; font-weight: 600; color: var(--vx-text-title); }
 .vx-card-body { padding: var(--vx-space-sm); color: var(--vx-text-primary); }
 
 /* ---------- Tag ---------- */
@@ -255,13 +359,15 @@ a:active { color: var(--vx-primary-active); }
   height: 22px; padding: 0 7px;
   border-radius: var(--vx-radius-sm);
   font-size: var(--vx-font-size-sm);
-  background: var(--vx-fill-3); color: var(--vx-text-primary);
+  background: var(--vx-fill-3); color: var(--vx-text-secondary);
   border: 1px solid transparent;
 }
-.vx-tag-primary { background: var(--vx-primary-bg); color: var(--vx-primary); }
+.vx-tag-primary { background: var(--vx-primary-bg); color: var(--vx-primary-active); }
 .vx-tag-success { background: var(--vx-success-bg); color: var(--vx-success-dark); }
 .vx-tag-warning { background: var(--vx-warning-bg); color: var(--vx-warning-dark); }
 .vx-tag-error { background: var(--vx-error-bg); color: var(--vx-error-dark); }
+.vx-tag-info { background: var(--vx-info-bg); color: var(--vx-info-dark); }
+.vx-tag-purple { background: var(--vx-purple-bg); color: var(--vx-purple); }
 
 /* ---------- Alert ---------- */
 .vx-alert {
@@ -270,7 +376,7 @@ a:active { color: var(--vx-primary-active); }
   border-radius: var(--vx-radius-md);
   font-size: var(--vx-font-size-md);
 }
-.vx-alert-info { background: var(--vx-primary-bg); border: 1px solid var(--vx-primary-bg); }
+.vx-alert-info { background: var(--vx-primary-soft); border: 1px solid var(--vx-primary-line); }
 .vx-alert-info .vx-alert-icon { color: var(--vx-primary); }
 .vx-alert-success { background: var(--vx-success-bg); border: 1px solid var(--vx-success-border); }
 .vx-alert-success .vx-alert-icon { color: var(--vx-success-dark); }
@@ -303,7 +409,7 @@ a:active { color: var(--vx-primary-active); }
 }
 .vx-checkbox-box, .vx-radio-box {
   width: 16px; height: 16px; flex-shrink: 0;
-  border: 1px solid var(--vx-line-2); background: var(--vx-bg-base);
+  border: 1px solid var(--vx-line-3); background: var(--vx-bg-base);
   display: inline-flex; align-items: center; justify-content: center;
   transition: all 0.2s;
 }
@@ -320,7 +426,7 @@ a:active { color: var(--vx-primary-active); }
 .vx-avatar {
   display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 50%;
-  background: var(--vx-fill-hover); color: var(--vx-text-inverse);
+  background: var(--vx-fill-3); color: var(--vx-text-inverse);
   font-size: var(--vx-font-size-lg); overflow: hidden; flex-shrink: 0;
 }
 .vx-avatar-lg { width: 40px; height: 40px; font-size: 18px; }
@@ -344,7 +450,7 @@ a:active { color: var(--vx-primary-active); }
   color: var(--vx-text-secondary); cursor: pointer; font-size: var(--vx-font-size-md);
 }
 .vx-tab:hover { color: var(--vx-primary); }
-.vx-tab-active { color: var(--vx-text-primary); font-weight: 500; }
+.vx-tab-active { color: var(--vx-primary-active); font-weight: 500; }
 .vx-tab-active::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
   height: 2px; background: var(--vx-primary); border-radius: 1px;
@@ -362,9 +468,72 @@ a:active { color: var(--vx-primary-active); }
   color: var(--vx-text-secondary); cursor: pointer; font-size: var(--vx-font-size-md);
 }
 .vx-segmented-item-selected {
-  background: var(--vx-bg-base); color: var(--vx-text-primary);
+  background: var(--vx-primary-soft); color: var(--vx-primary-active);
   box-shadow: var(--vx-shadow-tertiary);
 }
+
+/* ============================================================
+   业务语义组件（质量档案类页面高频）
+   ============================================================ */
+
+/* ---------- 状态胶囊（半透明底，细小状态） ---------- */
+.vx-status {
+  display: inline-flex; align-items: center;
+  padding: 2px 7px; border-radius: var(--vx-radius-pill);
+  font-size: var(--vx-font-size-sm); white-space: nowrap;
+}
+.vx-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; margin-right: 4px; }
+.vx-status-ok { background: var(--vx-status-ok-bg); color: var(--vx-success-dark); }
+.vx-status-confirm { background: var(--vx-status-confirm-bg); color: var(--vx-primary-active); }
+.vx-status-check { background: var(--vx-status-check-bg); color: var(--vx-warning-dark); }
+.vx-status-bad { background: var(--vx-status-bad-bg); color: var(--vx-error-dark); }
+.vx-status-gray { background: var(--vx-status-gray-bg); color: var(--vx-text-caption); }
+.vx-status-info { background: var(--vx-status-info-bg); color: var(--vx-info-dark); }
+
+/* ---------- 质量维度标签（实色底，表格内小标签） ---------- */
+.vx-dim {
+  display: inline-block; padding: 0 7px; height: 22px; line-height: 22px;
+  border-radius: var(--vx-radius-sm);
+  font-size: var(--vx-font-size-sm);
+}
+.vx-dim-completeness { color: var(--vx-dim-completeness-text); background: var(--vx-dim-completeness-bg); }
+.vx-dim-accuracy     { color: var(--vx-dim-accuracy-text);     background: var(--vx-dim-accuracy-bg); }
+.vx-dim-validity     { color: var(--vx-dim-validity-text);     background: var(--vx-dim-validity-bg); }
+.vx-dim-timeliness   { color: var(--vx-dim-timeliness-text);   background: var(--vx-dim-timeliness-bg); }
+.vx-dim-uniqueness   { color: var(--vx-dim-uniqueness-text);   background: var(--vx-dim-uniqueness-bg); }
+.vx-dim-consistency  { color: var(--vx-dim-consistency-text);  background: var(--vx-dim-consistency-bg); }
+
+/* ---------- 数据表格 ---------- */
+.vx-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.vx-table th {
+  background: var(--vx-fill-1); color: var(--vx-text-table-head);
+  font-size: var(--vx-font-size-md); font-weight: 600; text-align: left;
+  padding: var(--vx-space-xs) var(--vx-space-xs); border-bottom: 1px solid var(--vx-line-2);
+  white-space: nowrap; vertical-align: middle;
+}
+.vx-table td {
+  padding: var(--vx-space-xs); border-bottom: 1px solid var(--vx-line-1);
+  font-size: var(--vx-font-size-md); color: var(--vx-text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.vx-table tr:hover td { background: var(--vx-fill-row-hover); }
+.vx-table tr.vx-table-selected td { background: var(--vx-fill-selected); }
+
+/* ---------- 质量等级徽标 A–E ---------- */
+.vx-grade {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 7px;
+  border-radius: var(--vx-radius-sm);
+  font-family: var(--vx-font-family-number);
+  font-size: var(--vx-font-size-sm); font-weight: 600;
+  border: 1px solid transparent;
+}
+.vx-grade-a { color: var(--vx-grade-a-text); background: var(--vx-grade-a-bg); border-color: var(--vx-success-border); }
+.vx-grade-b { color: var(--vx-grade-b-text); background: var(--vx-grade-b-bg); border-color: var(--vx-primary-line); }
+.vx-grade-c { color: var(--vx-grade-c-text); background: var(--vx-grade-c-bg); border-color: var(--vx-warning-border); }
+.vx-grade-d { color: var(--vx-grade-d-text); background: var(--vx-grade-d-bg); border-color: var(--vx-grade-d-border); }
+.vx-grade-e { color: var(--vx-grade-e-text); background: var(--vx-grade-e-bg); border-color: var(--vx-error-border); }
 
 /* ============================================================
    AI 对话组件（vx-* 类，对应 Voyah Design AI 组件库 / Ant Design X）
@@ -374,7 +543,7 @@ a:active { color: var(--vx-primary-active); }
 .vx-bubble { display: flex; gap: var(--vx-space-sm); margin-bottom: var(--vx-space-lg); }
 .vx-bubble-avatar { flex-shrink: 0; }
 .vx-bubble-main { display: flex; flex-direction: column; gap: var(--vx-space-xxs); max-width: 72%; }
-.vx-bubble-header { font-size: 12px; font-weight: 700; color: var(--vx-text-primary); }
+.vx-bubble-header { font-size: 12px; font-weight: 600; color: var(--vx-text-primary); }
 .vx-bubble-content {
   padding: var(--vx-space-sm) var(--vx-space-lg);
   border-radius: var(--vx-radius-xl);
@@ -382,8 +551,8 @@ a:active { color: var(--vx-primary-active); }
   font-size: var(--vx-font-size-md); font-weight: 500;
   color: var(--vx-text-primary); word-break: break-word;
 }
-.vx-bubble-filled { background: var(--vx-fill-hover); background-color: #F3F3F3; }
-.vx-bubble-outlined { background: transparent; border: 1px solid #F0F0F0; }
+.vx-bubble-filled { background: var(--vx-fill-hover); }
+.vx-bubble-outlined { background: transparent; border: 1px solid var(--vx-line-1); }
 .vx-bubble-shadow { background: transparent; box-shadow: var(--vx-shadow-bubble); }
 /* 用户侧气泡：主色填充，右对齐 */
 .vx-bubble-user { flex-direction: row-reverse; }
@@ -396,7 +565,7 @@ a:active { color: var(--vx-primary-active); }
   display: flex; align-items: flex-end; gap: var(--vx-space-xs);
   padding: var(--vx-space-sm) var(--vx-space-md);
   background: var(--vx-bg-base);
-  border: 1px solid #E4E8EB; border-radius: var(--vx-radius-sender);
+  border: 1px solid var(--vx-line-3); border-radius: var(--vx-radius-sender);
   box-shadow: var(--vx-shadow-sender);
 }
 .vx-sender:focus-within { border-color: var(--vx-primary); }
@@ -406,14 +575,14 @@ a:active { color: var(--vx-primary-active); }
   color: var(--vx-text-primary); line-height: 22px;
   min-height: 22px; max-height: 132px; padding: 4px 0;
 }
-.vx-sender-input::placeholder { color: var(--vx-text-disabled); }
+.vx-sender-input::placeholder { color: var(--vx-text-faint); }
 .vx-sender-send {
   height: 32px; min-width: 32px; padding: 0 12px;
   border: none; border-radius: var(--vx-radius-md);
   background: var(--vx-primary); color: var(--vx-text-inverse);
   cursor: pointer; font-family: inherit; font-size: var(--vx-font-size-md);
 }
-.vx-sender-send:disabled { background: var(--vx-primary-bg); color: var(--vx-text-disabled); cursor: not-allowed; }
+.vx-sender-send:disabled { background: var(--vx-primary-soft); color: var(--vx-text-disabled); cursor: not-allowed; }
 
 /* ---------- Conversations 会话列表 ---------- */
 .vx-conversations { display: flex; flex-direction: column; gap: var(--vx-space-xxs); }
@@ -424,14 +593,14 @@ a:active { color: var(--vx-primary-active); }
   color: var(--vx-text-primary); cursor: pointer; font-size: var(--vx-font-size-md);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.vx-conversation-item:hover { background: var(--vx-fill-3); }
-.vx-conversation-item-active { background: var(--vx-fill-3); font-weight: 500; }
+.vx-conversation-item:hover { background: var(--vx-fill-hover); }
+.vx-conversation-item-active { background: var(--vx-primary-bg); color: var(--vx-primary); font-weight: 500; }
 
 /* ---------- Welcome 欢迎 ---------- */
 .vx-welcome {
   display: flex; align-items: center; gap: var(--vx-space-sm);
   padding: var(--vx-space-sm) var(--vx-space-md);
-  background: #F1F2F5; border-radius: var(--vx-radius-lg);
+  background: var(--vx-fill-1); border-radius: var(--vx-radius-lg);
 }
 .vx-welcome-icon { font-size: 28px; flex-shrink: 0; }
 .vx-welcome-title { font-size: 18px; font-weight: 600; color: var(--vx-text-primary); }
@@ -442,8 +611,8 @@ a:active { color: var(--vx-primary-active); }
 .vx-prompt-item {
   display: flex; align-items: center; gap: var(--vx-space-xl);
   padding: var(--vx-space-sm) var(--vx-space-md);
-  background: rgba(0, 0, 0, 0.02);
-  border: 1px solid #F0F0F0; border-radius: var(--vx-radius-xl);
+  background: var(--vx-bg-card-alt);
+  border: 1px solid var(--vx-line-1); border-radius: var(--vx-radius-xl);
   cursor: pointer; font-size: var(--vx-font-size-md);
   color: var(--vx-text-primary); transition: border-color 0.2s;
 }
@@ -468,7 +637,7 @@ a:active { color: var(--vx-primary-active); }
   display: flex; gap: var(--vx-space-sm);
   padding: var(--vx-space-md);
   background: var(--vx-bg-base);
-  border: 1px solid var(--vx-line-1); border-radius: var(--vx-radius-lg);
+  border: 1px solid var(--vx-line-2); border-radius: var(--vx-radius-lg);
   box-shadow: var(--vx-shadow-2);
 }
 .vx-notification-title { font-weight: 600; color: var(--vx-text-title); }

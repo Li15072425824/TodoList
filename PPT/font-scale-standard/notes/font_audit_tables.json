@@ -1,0 +1,1446 @@
+{
+ "home": {
+  "counts": {
+   "16px": 2,
+   "12px": 107,
+   "13px": 40,
+   "24px": 12,
+   "14px": 8
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | wb-kpi-l",
+    8
+   ],
+   [
+    "24px | wb-kpi-n",
+    8
+   ],
+   [
+    "12px | wb-kpi-s",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | gg-task-i",
+    6
+   ],
+   [
+    "12px | wb-urg-t",
+    6
+   ],
+   [
+    "12px | wb-urg-s",
+    6
+   ],
+   [
+    "12px | wb-time",
+    6
+   ],
+   [
+    "12px | btn-query.wb-btn",
+    6
+   ],
+   [
+    "14px | th",
+    6
+   ],
+   [
+    "13px | td",
+    6
+   ],
+   [
+    "12px | span",
+    5
+   ]
+  ]
+ },
+ "checkup": {
+  "counts": {
+   "16px": 1,
+   "12px": 44,
+   "13px": 99,
+   "14px": 7
+  },
+  "top": [
+   [
+    "13px | td",
+    31
+   ],
+   [
+    "13px | mono-cell",
+    20
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | option",
+    8
+   ],
+   [
+    "13px | link",
+    8
+   ],
+   [
+    "12px | pg",
+    8
+   ],
+   [
+    "14px | th",
+    7
+   ],
+   [
+    "13px | stt.ok",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | span",
+    4
+   ],
+   [
+    "13px | span",
+    3
+   ],
+   [
+    "13px | f-lab",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ]
+  ]
+ },
+ "monitor": {
+  "counts": {
+   "16px": 1,
+   "12px": 29,
+   "13px": 113,
+   "14px": 8
+  },
+  "top": [
+   [
+    "13px | span",
+    46
+   ],
+   [
+    "13px | link",
+    18
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "13px | b",
+    10
+   ],
+   [
+    "13px | num",
+    9
+   ],
+   [
+    "14px | th",
+    8
+   ],
+   [
+    "13px | stt.ok",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | span",
+    3
+   ],
+   [
+    "12px | filter-select",
+    3
+   ],
+   [
+    "12px | pg-btn",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "12px | btn-query",
+    2
+   ]
+  ]
+ },
+ "newmon": {
+  "counts": {
+   "16px": 1,
+   "12px": 16,
+   "13px": 22
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | small",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ],
+   [
+    "13px | crumb",
+    1
+   ],
+   [
+    "13px | span",
+    1
+   ],
+   [
+    "13px | b",
+    1
+   ],
+   [
+    "12px | span",
+    1
+   ],
+   [
+    "13px | nm",
+    1
+   ],
+   [
+    "12px | rl",
+    1
+   ]
+  ]
+ },
+ "tableq": {
+  "counts": {
+   "16px": 1,
+   "12px": 16,
+   "13px": 22
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | small",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ],
+   [
+    "13px | crumb",
+    1
+   ],
+   [
+    "13px | span",
+    1
+   ],
+   [
+    "13px | b",
+    1
+   ],
+   [
+    "12px | span",
+    1
+   ],
+   [
+    "13px | nm",
+    1
+   ],
+   [
+    "12px | rl",
+    1
+   ]
+  ]
+ },
+ "ticket": {
+  "counts": {
+   "16px": 1,
+   "12px": 36,
+   "13px": 111,
+   "14px": 10
+  },
+  "top": [
+   [
+    "13px | span",
+    17
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "13px | td",
+    16
+   ],
+   [
+    "13px | tk-act",
+    14
+   ],
+   [
+    "14px | th",
+    10
+   ],
+   [
+    "13px | mono-cell",
+    8
+   ],
+   [
+    "13px | link",
+    8
+   ],
+   [
+    "13px | tag-s",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | filter-select.tk-filt",
+    6
+   ],
+   [
+    "12px | b",
+    5
+   ],
+   [
+    "13px | stt.miss",
+    4
+   ],
+   [
+    "13px | alert-lv.p1",
+    4
+   ]
+  ]
+ },
+ "verify": {
+  "counts": {
+   "16px": 1,
+   "12px": 19,
+   "13px": 41,
+   "14px": 9
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "14px | th",
+    9
+   ],
+   [
+    "13px | td",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | span",
+    3
+   ],
+   [
+    "13px | b",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "13px | mono-cell",
+    2
+   ],
+   [
+    "13px | up",
+    2
+   ],
+   [
+    "13px | vf-stt.pass",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | small",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ]
+  ]
+ },
+ "standards": {
+  "counts": {
+   "16px": 2,
+   "12px": 54,
+   "13px": 44,
+   "9px": 6,
+   "14px": 8
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | span",
+    13
+   ],
+   [
+    "14px | th",
+    8
+   ],
+   [
+    "13px | td",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | span",
+    6
+   ],
+   [
+    "9px | arw",
+    6
+   ],
+   [
+    "12px | b",
+    6
+   ],
+   [
+    "12px | em",
+    6
+   ],
+   [
+    "12px | s104-g",
+    5
+   ],
+   [
+    "13px | b",
+    4
+   ],
+   [
+    "13px | cv",
+    4
+   ],
+   [
+    "13px | nav-item",
+    2
+   ]
+  ]
+ },
+ "stdsvc": {
+  "counts": {
+   "16px": 5,
+   "12px": 137,
+   "13px": 30,
+   "14px": 4
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | link",
+    10
+   ],
+   [
+    "12px | nm",
+    9
+   ],
+   [
+    "12px | b",
+    9
+   ],
+   [
+    "12px | svc-mini.solid",
+    7
+   ],
+   [
+    "12px | svc-mini",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | span",
+    6
+   ],
+   [
+    "12px | em",
+    6
+   ],
+   [
+    "12px | v",
+    6
+   ],
+   [
+    "12px | label",
+    6
+   ],
+   [
+    "12px | m.get",
+    5
+   ],
+   [
+    "12px | path",
+    5
+   ]
+  ]
+ },
+ "stdsvc2": {
+  "counts": {
+   "16px": 1,
+   "12px": 87,
+   "13px": 25
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | span",
+    9
+   ],
+   [
+    "12px | b",
+    9
+   ],
+   [
+    "12px | ico",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | path",
+    5
+   ],
+   [
+    "12px | badge.on",
+    5
+   ],
+   [
+    "12px | desc",
+    5
+   ],
+   [
+    "12px | meta",
+    5
+   ],
+   [
+    "12px | svc-mini.solid",
+    5
+   ],
+   [
+    "12px | svc-mini",
+    5
+   ],
+   [
+    "12px | link",
+    5
+   ],
+   [
+    "12px | m.get",
+    4
+   ]
+  ]
+ },
+ "list": {
+  "counts": {
+   "16px": 1,
+   "12px": 42,
+   "13px": 178,
+   "14px": 21
+  },
+  "top": [
+   [
+    "13px | span",
+    41
+   ],
+   [
+    "13px | ql-num",
+    20
+   ],
+   [
+    "13px | link",
+    20
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "13px | sub",
+    10
+   ],
+   [
+    "13px | en",
+    10
+   ],
+   [
+    "13px | num",
+    10
+   ],
+   [
+    "13px | win-range",
+    10
+   ],
+   [
+    "14px | sarrow",
+    8
+   ],
+   [
+    "12px | pg",
+    8
+   ],
+   [
+    "14px | sortable",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | ql-rate",
+    6
+   ]
+  ]
+ },
+ "detail": {
+  "counts": {
+   "16px": 6,
+   "12px": 49,
+   "13px": 134,
+   "9px": 1,
+   "14px": 20
+  },
+  "top": [
+   [
+    "13px | fd-none",
+    31
+   ],
+   [
+    "13px | fd-pt",
+    18
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "13px | fd-num.ok",
+    15
+   ],
+   [
+    "12px | option",
+    10
+   ],
+   [
+    "14px | sarrow",
+    10
+   ],
+   [
+    "13px | sub",
+    10
+   ],
+   [
+    "13px | en",
+    10
+   ],
+   [
+    "13px | fd-num.o",
+    10
+   ],
+   [
+    "14px | fd-sort",
+    9
+   ],
+   [
+    "12px | span",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | label",
+    5
+   ]
+  ]
+ },
+ "intake": {
+  "counts": {
+   "16px": 2,
+   "12px": 56,
+   "13px": 82,
+   "14px": 9,
+   "24px": 4
+  },
+  "top": [
+   [
+    "13px | mono",
+    21
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "14px | th",
+    7
+   ],
+   [
+    "13px | td",
+    7
+   ],
+   [
+    "13px | ig-stst",
+    7
+   ],
+   [
+    "13px | ig-mini",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | ig-sc",
+    6
+   ],
+   [
+    "13px | ig-g.gD",
+    4
+   ],
+   [
+    "12px | n",
+    4
+   ],
+   [
+    "12px | mt",
+    4
+   ],
+   [
+    "12px | l",
+    4
+   ],
+   [
+    "12px | ig-btn.solid",
+    3
+   ]
+  ]
+ },
+ "templates": {
+  "counts": {
+   "16px": 1,
+   "12px": 52,
+   "13px": 135,
+   "9px": 1,
+   "14px": 6
+  },
+  "top": [
+   [
+    "13px | nm.lk",
+    20
+   ],
+   [
+    "13px | i2-dim",
+    20
+   ],
+   [
+    "13px | i2-scope",
+    20
+   ],
+   [
+    "13px | mono",
+    20
+   ],
+   [
+    "13px | dl",
+    20
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | b",
+    12
+   ],
+   [
+    "12px | span",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | i2-it",
+    6
+   ],
+   [
+    "12px | pg",
+    6
+   ],
+   [
+    "14px | th",
+    5
+   ],
+   [
+    "12px | option",
+    4
+   ]
+  ]
+ },
+ "templatecfg": {
+  "counts": {
+   "16px": 1,
+   "12px": 58,
+   "13px": 31
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "13px | tcn2",
+    8
+   ],
+   [
+    "12px | dimtag",
+    8
+   ],
+   [
+    "12px | tcd",
+    8
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | small",
+    5
+   ],
+   [
+    "12px | span",
+    5
+   ],
+   [
+    "12px | num",
+    4
+   ],
+   [
+    "12px | lb",
+    4
+   ],
+   [
+    "12px | pchip",
+    4
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ]
+  ]
+ },
+ "rulelist": {
+  "counts": {
+   "16px": 1,
+   "12px": 42,
+   "13px": 441,
+   "14px": 8
+  },
+  "top": [
+   [
+    "13px | mono",
+    135
+   ],
+   [
+    "13px | i2-link",
+    90
+   ],
+   [
+    "13px | nm",
+    46
+   ],
+   [
+    "13px | i2-scope",
+    45
+   ],
+   [
+    "13px | td",
+    45
+   ],
+   [
+    "13px | i2-lv.h",
+    23
+   ],
+   [
+    "13px | i2-lv.l",
+    22
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | b",
+    9
+   ],
+   [
+    "13px | option",
+    9
+   ],
+   [
+    "14px | th",
+    8
+   ],
+   [
+    "12px | en",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ]
+  ]
+ },
+ "alerts": {
+  "counts": {
+   "16px": 1,
+   "12px": 85,
+   "13px": 30
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | span",
+    12
+   ],
+   [
+    "12px | mono",
+    9
+   ],
+   [
+    "12px | tag-s",
+    9
+   ],
+   [
+    "12px | filter-select",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "13px | t1",
+    6
+   ],
+   [
+    "12px | t2",
+    6
+   ],
+   [
+    "12px | alert-val",
+    6
+   ],
+   [
+    "12px | link",
+    6
+   ],
+   [
+    "12px | div",
+    5
+   ],
+   [
+    "12px | alert-lv.p1",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ]
+  ]
+ },
+ "alertcfg": {
+  "counts": {
+   "16px": 1,
+   "12px": 27,
+   "13px": 25,
+   "14px": 5
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "14px | th",
+    5
+   ],
+   [
+    "12px | lb",
+    3
+   ],
+   [
+    "12px | val",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "13px | span",
+    2
+   ],
+   [
+    "13px | div",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | small",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ],
+   [
+    "13px | crumb",
+    1
+   ],
+   [
+    "13px | b",
+    1
+   ]
+  ]
+ },
+ "onboard": {
+  "counts": {
+   "16px": 1,
+   "12px": 100,
+   "13px": 24,
+   "14px": 1
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | option",
+    11
+   ],
+   [
+    "12px | dt-cn",
+    9
+   ],
+   [
+    "12px | dt-en",
+    9
+   ],
+   [
+    "12px | dt-sname",
+    7
+   ],
+   [
+    "12px | dt-scnt",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | span",
+    6
+   ],
+   [
+    "12px | fl",
+    6
+   ],
+   [
+    "12px | fg",
+    6
+   ],
+   [
+    "12px | small",
+    5
+   ],
+   [
+    "12px | num",
+    4
+   ],
+   [
+    "12px | lb",
+    4
+   ]
+  ]
+ },
+ "tablecfg": {
+  "counts": {
+   "16px": 1,
+   "12px": 40,
+   "13px": 229,
+   "14px": 9
+  },
+  "top": [
+   [
+    "13px | mono",
+    80
+   ],
+   [
+    "13px | td",
+    60
+   ],
+   [
+    "13px | i2-link",
+    40
+   ],
+   [
+    "13px | b",
+    22
+   ],
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | b",
+    10
+   ],
+   [
+    "14px | th",
+    9
+   ],
+   [
+    "12px | en",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | span",
+    3
+   ],
+   [
+    "13px | option",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ]
+  ]
+ },
+ "ticketcfg": {
+  "counts": {
+   "16px": 1,
+   "12px": 27,
+   "13px": 25,
+   "14px": 5
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "14px | th",
+    5
+   ],
+   [
+    "12px | lb",
+    3
+   ],
+   [
+    "12px | val",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "13px | span",
+    2
+   ],
+   [
+    "13px | div",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | small",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ],
+   [
+    "13px | crumb",
+    1
+   ],
+   [
+    "13px | b",
+    1
+   ]
+  ]
+ },
+ "ckrpt": {
+  "counts": {
+   "16px": 1,
+   "12px": 30,
+   "13px": 26,
+   "14px": 22
+  },
+  "top": [
+   [
+    "13px | nt",
+    16
+   ],
+   [
+    "14px | sarrow",
+    11
+   ],
+   [
+    "14px | fd-sort",
+    10
+   ],
+   [
+    "12px | option",
+    7
+   ],
+   [
+    "12px | nav-grp-lb",
+    6
+   ],
+   [
+    "12px | caret",
+    6
+   ],
+   [
+    "12px | span",
+    5
+   ],
+   [
+    "13px | link",
+    3
+   ],
+   [
+    "13px | span",
+    3
+   ],
+   [
+    "13px | nav-item",
+    2
+   ],
+   [
+    "12px | f-lab",
+    2
+   ],
+   [
+    "16px | t",
+    1
+   ],
+   [
+    "12px | small",
+    1
+   ],
+   [
+    "12px | badge-n",
+    1
+   ]
+  ]
+ }
+}
