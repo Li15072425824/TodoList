@@ -1,0 +1,592 @@
+<div class="page" id="page-onboard" data-page-node-id="ZPfBD46AseMgdGw825AH3v">
+    <div class="app" data-page-node-id="qiizIbJkJtmBNJWDCfPHOI">
+      <aside class="sidebar"><div class="side-panel"></div></aside>
+      <div class="main" data-page-node-id="wfXyIHbwGDnBuQAg98KZ4i">
+        <header class="topbar"><div class="crumb">质量体检 <span style="color:var(--ink-4);">/</span> <b>一键体检</b></div><div class="tb-right"><div class="tb-ic" onclick="toast('配置（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><span>配置</span></div><div class="tb-ic" onclick="toast('帮助（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M6.3 6.2a1.8 1.8 0 1 1 2.6 1.7c-.6.3-.9.7-.9 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path><circle cx="8" cy="11.6" r=".9" fill="currentColor"></circle></svg><span>帮助</span></div><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+        <div class="content" data-page-node-id="PMyz634x9HOhbN97aA1avG">
+
+
+          <div class="wz-steps">
+            <div class="wz-step on" id="os1"><span class="num">1</span><span class="lb">选择表<small>搜索表名 · 勾选 · 基础信息</small></span></div>
+            <div class="wz-line"></div>
+            <div class="wz-step" id="os2"><span class="num">2</span><span class="lb">规则配置<small>AI 自动生成 · 左表维度 / 右字段维度</small></span></div>
+            <div class="wz-line"></div>
+            <div class="wz-step" id="os3"><span class="num">3</span><span class="lb">体检试跑 · 查看结果<small>抽样执行 · 评分 · 风险</small></span></div>
+            <div class="wz-line"></div>
+            <div class="wz-step" id="os4"><span class="num">4</span><span class="lb">规则沉淀 &amp; 任务配置<small>同步规则库 · 定时任务</small></span></div>
+          </div>
+
+          <!-- 步骤 1 · 选择表 + 体检基础信息（左 1 / 右 3） -->
+          <div class="wz-pane on" id="op1">
+            <div class="ob-split">
+
+              <!-- ============ 左：选择表 ============ -->
+              <section class="ob-tree-panel">
+                <div class="ob-tp-head">
+                  <div class="ob-tp-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="12" height="5" rx="1.4"></rect><rect x="9" y="16" width="12" height="5" rx="1.4"></rect><path d="M4 5.5h1.5v13H4"></path><path d="M5.5 12h3.5"></path></svg>
+                    选择表
+                  </div>
+                  <span class="ob-tp-cnt" id="obTpCnt">6 张表</span>
+                </div>
+
+                <div class="ob-tp-search" id="obSearchBox">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.5"></circle><path d="M9.6 9.6 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+                  <input id="obSearch" placeholder="搜索数据表 / 中文名" oninput="obRenderList()">
+                  <span class="ob-tp-clear" onclick="obClearSearch()">✕</span>
+                </div>
+
+                <div class="ob-tp-filter" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="ob-env-row"><span class="ob-env-lb">体检环境</span><div class="st-seg" id="obEnvSeg"><span data-v="测试环境" class="on" onclick="obEnvPick(this)">测试环境</span><span data-v="生产环境" onclick="obEnvPick(this)">生产环境</span></div></div>
+              <div class="ob-env-row"><span class="ob-env-lb">接入状态</span><select id="obAccSel" onchange="obRenderList()" style="flex:1;"><option>全部表</option><option>存量表（已接入）</option><option>新表（未接入）</option></select></div>
+                  <select id="obSchemaSel" onchange="obRenderList()">
+                    <option>全部 Schema</option>
+                    <option>ods_plm</option>
+                    <option>ods_qms</option>
+                    <option>ods_mes</option>
+                    <option>dim_plm</option>
+                    <option>ods_wms</option>
+                    <option>ods_srm</option>
+                    <option>dim_mdm</option>
+                  </select>
+                </div>
+
+                <div class="ob-tp-req">
+                  <!-- v42 · 暂时隐藏「提数据表接入需求」入口 -->
+                </div>
+
+                <div class="ob-tp-body" id="obListWrap"></div>
+
+                <div class="ob-tp-foot">
+                  <span>已选 <b id="obSelCnt2">3</b> 张 · 共 <b id="obTblCnt">6</b> 张表</span>
+                  <span class="link" onclick="obClearSel()">清空已选</span>
+                </div>
+              </section>
+
+              <!-- ============ 右：配置 / 需求提交 / 引导 ============ -->
+              <section class="ob-right" id="obRight">
+
+                <!-- A · 体检配置 -->
+                <div class="ob-view on" id="obCfgView">
+
+                  <!-- 表清单（v33l · 批量拖拽上传迁入标题栏右侧；独立「输入物上传」模块已删除） -->
+                  <!-- v33t · 场景三：找得到表 + 有历史体检记录 → 是否一键查看 -->
+                  <div class="ohc-pill" id="obHistPill" style="display:none;" onclick="obHistUnfold()"><i class="ohc-pico">◷</i><span id="obHistPillTxt">已收起的历史体检提示 · 点击展开</span></div>
+                  <div class="ob-histcard" id="obHistCard" style="display:none;">
+                    <div class="ohc-hd">
+                      <i class="ohc-ic">i</i>
+                      <span class="ohc-t" id="ohcTitle">该表已有历史体检记录，是否一键查看？</span>
+                      <span class="link ohc-x" id="ohcFold" onclick="obHistFold()" title="收起提示，可随时点「展开」恢复">收起 ✕</span>
+                    </div>
+                    <div class="ohc-meta" id="ohcMeta"></div>
+                    <div class="ohc-acts">
+                      <button class="btn-query" onclick="obHistView()">一键查看报告</button>
+                      <button class="btn-ghost" onclick="obHistAck()">重新体检</button>
+                      <span class="ohc-more" id="ohcMore"></span>
+                    </div>
+                  </div>
+                  <div class="card pk-listcard">
+                    <div class="ob-sec-h"><span class="dot"></span><span data-req>表清单</span><span class="hint">批量上传多个表的 DDL 与需求文档，系统按文件名自动匹配并回填到下方表清单&#10;支持 DDL（.sql，必传）与需求文档（.doc / .docx / .pdf / .xlsx）&#10;也可在下方表清单中按表单独上传</span>
+                      <span class="pk-prog" id="pkProg">—</span>
+                      <span class="pk-miniup" id="pkBatchDrop" onclick="pkBatchPick()" title="拖拽文件至此，或点击批量上传"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.5V4.5"></path><path d="M7.2 9.2 12 4.4l4.8 4.8"></path><path d="M4.5 19.5h15"></path></svg>批量拖拽上传</span>
+                    </div>
+                    <div class="pk-batchres" id="pkBatchRes" style="display:none;"></div>
+                    <div class="tbl-wrap pk-table">
+                      <table class="tbl">
+                        <colgroup><col style="width:15%"><col style="width:12%"><col style="width:10%"><col style="width:15%"><col style="width:8%"><col style="width:15%"><col style="width:20%"><col style="width:5%"></colgroup>
+                        <thead><tr><th>表名</th><th data-req>DDL</th><th>需求文档</th><th>体检方式</th><th>数据量</th><th>时间字段</th><th>时间范围</th><th>操作</th></tr></thead>
+                        <tbody id="pkRows"></tbody>
+                      </table>
+                    </div>
+                    <div class="pk-foot">共 <b id="pkCnt">0</b> 张表待体检 · 「随机抽样」按「数据量」列配置抽样规模，「全量 / 按时间范围」不抽样。</div>
+                  </div>
+
+                </div>
+
+                <!-- B · 未选表引导（居中 · 带图标底色） -->
+                <div class="ob-view" id="obEmptyView">
+                  <div class="ob-guide">
+                    <div class="oe-ic">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.4" width="17.6" height="15.2" rx="2.4"></rect><path d="M3.2 9.2h17.6M9.4 9.2v10.4"></path><path d="M13.6 12.6h4.4M13.6 16.2h4.4"></path></svg>
+                    </div>
+                    <h4>请在左侧选择需要进行体检的表，支持多选</h4>
+                    <div class="quick" id="obQuickTabs"></div>
+                  </div>
+                </div>
+
+              </section>
+            </div>
+          </div>
+<!-- 步骤 2 · 配置规则（左：表级 / 右：字段级） -->
+
+          <div class="wz-pane" id="op2" data-page-node-id="eaYEdabRFlNGycBWuazOdj">
+<!-- v30 · loading 骨架（与结果布局同形） -->
+<div id="obSkeleton" style="display:none;grid-template-columns:minmax(0,1fr);flex:1;min-height:0;">
+<div class="card" style="padding:14px 16px;min-height:0;">
+<div class="ob-sk" style="width:34%;height:15px;margin-bottom:14px;"></div>
+<div class="ob-sk" style="width:100%;height:34px;margin-bottom:8px;"></div>
+<div class="ob-sk" style="width:100%;height:34px;margin-bottom:8px;"></div>
+<div class="ob-sk" style="width:100%;height:34px;margin-bottom:8px;"></div>
+<div class="ob-sk" style="width:100%;height:34px;margin-bottom:8px;"></div>
+<div class="ob-sk" style="width:26%;height:11px;margin-top:12px;"></div>
+</div>
+</div>
+<!-- 步骤2 主体：合并为一张卡（AI 状态 + 标题/切表 + 双 Tab + 规则清单） -->
+<div class="card rl-shell" id="obRuleCard">
+  <div id="obAutoCard" class="rl-aistate">
+    <div id="obAutoLoad">
+      <b>AI 正在生成规则…</b>
+      <div class="ob-prog"><i id="obAutoBar"></i></div>
+      <span class="rl-aistate-s" id="obAutoTxt">正在初始化…</span>
+    </div>
+    <div id="obAutoDone" style="display:none;">
+      <span class="rl-ok">✓</span>
+      <b>规则已生成</b>
+      <span class="rl-aistate-s">共 14 条</span>
+      <span class="link rl-regen" onclick="obAutoGenAsk()">↻ 重新生成</span>
+    </div>
+  </div>
+  <div id="obRuleLayout" style="display:none;">
+    <div class="rl-topbar">
+      <div class="rt-l"><b>规则配置</b></div>
+      <div class="rt-r">
+        <span class="rt-lb">表范围</span>
+        <select id="rlTblSel" onchange="rlPick(this.value)"></select>
+        <span class="rl-tabset">
+          <span class="rl-tab" onclick="obNewRuleOpen()">＋ 新建规则</span>
+        </span>
+      </div>
+    </div>
+    <div class="rl-body dg-rlbody">
+      <!-- v33v · 删除左侧表维度目录树，右栏规则区占满整行 -->
+      <!-- v33 · 右 3/4：沿用 v6.1 行内编辑 / SQL 规则表 -->
+      <div class="dg-rmain">
+        <div id="obRuleTree" class="rl-list"></div>
+        <div id="obRuleDetail" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- v30 · 旧双栏 DOM 仅作规则数据源与兼容层（新增规则 / 规则包仍读写这里），不再渲染 -->
+<div id="obLegacy" style="display:none;">
+
+<div style="display:flex;gap:14px;align-items:stretch;">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">
+<div style="font-size:12.5px;font-weight:700;color:var(--ink);">表维度规则<span class="faint" style="font-weight:400;font-size:11px;margin-left:8px;">行数 / 更新及时性 / 环比波动 等表级规则</span></div>
+<div class="card" id="op2ready" style="padding:34px 20px;text-align:center;">
+<div style="font-size:13px;font-weight:700;color:var(--ink);">表维度规则 · 待生成</div>
+<div style="font-size:11px;color:var(--ink-3);margin:8px auto 16px;max-width:540px;line-height:1.7;">体检基础信息已完成。点击下方按钮，AI 将生成表维度规则（行数、更新及时性、环比波动等表级规则），生成后可在左侧直接编辑阈值与强度；右侧可继续生成字段维度规则。</div>
+<button class="btn-query" style="height:34px;padding:0 24px;" onclick="obCheckRun()">⚡ AI 自动生成表维度规则</button>
+</div>
+<div class="card" id="op2run" style="padding:18px 20px;display:none;">
+<div style="font-size:13px;font-weight:700;color:var(--ink);" id="obRunTbl">正在生成默认规则包 · ods_plm_work_order 等 3 张表</div>
+<div class="ob-prog"><i id="obProgBar"></i></div>
+<div style="font-size:11px;color:var(--ink-3);" id="obProgTxt">正在生成默认规则包…</div>
+</div>
+<div id="op2done" style="display:none;">
+
+            <div class="card" style="padding:14px 16px;" data-page-node-id="HdnaxlC9W0HeHVPjYMFL7f">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);" data-page-node-id="c7I1FiIEicUK0LdKYCcCGZ">表维度规则包<span class="faint" style="font-weight:400;font-size:11px;margin-left:8px;" data-page-node-id="FeIFWWUWcanRpJj3umZNiB">按表分拆 · 仅表级</span></div>
+              <div style="font-size:11px;color:var(--ink-4);margin:4px 0 2px;" data-page-node-id="tbEAktw7AeqoHauZdEC7SZ">按资产等级自动生成（强规则阻断下游 / 弱规则仅告警），表维度规则在本列展示；字段维度规则在右列由 AI 生成，新增规则将同步「通用规则配置」对应页签。</div>
+              <div class="rulepkg-chips" data-page-node-id="rfjdVtzLhjXBCOAPtQ11tB">
+              <div class="rp on" onclick="pkgTab(this,'ods_plm_work_order')" data-page-node-id="124lGcssFXWFYXechzIO3B">ods_plm_work_order <b data-page-node-id="gJgHII3ZU7bXDmm2zAgJfW">6</b></div>
+              <div class="rp" onclick="pkgTab(this,'ods_plm_bom_snapshot')" data-page-node-id="uNF9vZ2pDarEEfgSOZBBWI">ods_plm_bom_snapshot <b data-page-node-id="LD6Pts22QpFTti6t3x36Rv">5</b></div>
+              <div class="rp" onclick="pkgTab(this,'ods_plm_route')" data-page-node-id="JmudBmHmhDXUdnDleT6tBK">ods_plm_route <b data-page-node-id="PN2fHjpXQNDYxg3oocta9a">3</b></div>
+              </div>
+              <div class="card" id="pkg-ods_plm_work_order" style="padding:0 14px 4px;" data-page-node-id="SzkfmfShpCIi4c0X9vqQXY">
+                <div class="tbl-wrap" data-page-node-id="t0PCQGpAOVUhXGEt4GoLHG">
+                  <table class="tbl cfg-tbl" style="min-width:900px;table-layout:fixed;" data-page-node-id="IGntLLUFDj5FAl4HBWUgHX">
+                    <colgroup data-page-node-id="Mb2y55SZTnP4wamOBO3oDB"><col style="width:33.2%"><col style="width:10.9%"><col style="width:9.5%"><col style="width:22.5%"><col style="width:9.3%"><col style="width:14.6%"></colgroup>
+                    <thead data-page-node-id="qB3GMHLJ2fWv68XMOBohgv"><tr data-page-node-id="lsvZMsQCcLWF6YjXhzUI6b"><th data-page-node-id="lUSPhJQICHHHHUWrBe4pYK">规则名称（自动生成）</th><th data-page-node-id="IPYzIDVdIo8TTv5fByOywn">维度</th><th data-page-node-id="SeRGIHS73VzTvh8C9W7dno">强度</th><th data-page-node-id="2agAyAy1Pqpa0WszjlHKy1">阈值</th><th data-page-node-id="1pZ8aYG32P3YRK2AGUEF69">状态</th><th data-page-node-id="BB3mvla8XA0oyffJpRcylb">操作</th></tr></thead>
+                    <tbody data-page-node-id="dYpi5tEsgC2y2257kFieAw">
+                    <tr data-page-node-id="CnN5gkV2NSM2WyntBaB9qj">
+                      <td data-page-node-id="MFdQrohUa0OOsuRFEI4uyb"><div class="fname" data-page-node-id="qsCDeH3huxw8v0RBwrW92C"><b data-page-node-id="7BwNdTdsWNIFc3t7GNZt0K">表行数 - 大于 0</b><span data-page-node-id="205rXBhbwdTY1A1icgL90X">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="zwWEV0rRxfzMqYttp6KXAU"><span class="dimtag" data-d="完整性" data-page-node-id="sWIsZ4ooGKrNEFQnUvMy6K">完整性</span></td>
+                      <td data-page-node-id="V8zfz4RcrHojEmGbkkQgHM"><span class="lv lv-s" data-page-node-id="S8WDfUtlpJouGLBA1D0D5t">强</span></td>
+                      <td data-page-node-id="JTD0IKbuS57W0oHOGwvFJn"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="pHdzRLsIpY2QsmRY4IsqFn">&gt; 0 行</span></td>
+                      <td data-page-node-id="k9HeX5eHA884gKZV29dobH"><span class="stt ok" data-page-node-id="bPhuqv2Nx0tLyNu94m9sLr">新增</span></td>
+                      <td data-page-node-id="lHZDGwWg4bzmCnmNZ0cBg1"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="tmY7tENOgVHdiLLUrn0zuu">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="1U61s2tCCpS5nue2Q7kBlS">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="0VeWNlzPZGOYR3UEm4BMgS">
+                      <td data-page-node-id="mDtG6HYf6VCTN3cKTGBdjo"><div class="fname" data-page-node-id="zA8VUDyjKJXPZWjpyvWOmx"><b data-page-node-id="J7xi0khdfN1PoRNKNfVJti">工单号唯一性</b><span data-page-node-id="exGdw5nhPOS3nQsOPRKNbO">自动生成 · 来自模板</span><span class="ob-fsbadge f">字段级</span></div></td>
+                      <td data-page-node-id="rSEFExPR4jiSsMs6vcSV3v"><span class="dimtag" data-d="唯一性" data-page-node-id="milJMh09saPdasXxgLX8Ps">唯一性</span></td>
+                      <td data-page-node-id="ZyBBzZGZytbphkZz39rCHD"><span class="lv lv-s" data-page-node-id="DQs4nvRqAvOKTSB8ezTYGC">强</span></td>
+                      <td data-page-node-id="mKxfkeM2dAtN4Txwn4F2a4"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="y0Hkp099wAKVColKBOLV7C">= 0 重复</span></td>
+                      <td data-page-node-id="Da3NjdDCBkTtzyhla0RHt4"><span class="stt ok" data-page-node-id="3jkP95SIso7amTWHcLrl79">新增</span></td>
+                      <td data-page-node-id="7hVyOVRb2BkgkuYGCcXhxJ"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="1AqYGyiKvhgLXJtKKylZy6">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="70V3c9Vj95bIx2hJtgkfP5">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="IudQYvm6Zba57ftgYuFeyN">
+                      <td data-page-node-id="BO8Q2auUgfCsng6S8kCqbR"><div class="fname" data-page-node-id="ZET8BDqcZH79xuFIJxQrLf"><b data-page-node-id="lKTI4CVtM4263a5gbbgxG0">更新及时性 - SLA</b><span data-page-node-id="QoeZyuIm4Lrrs2kFIcWAhh">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="yYSy9ZBDZoyDoGLUqUzPBi"><span class="dimtag" data-d="及时性" data-page-node-id="3RjIdI9qAvqn9lO6atTDE2">及时性</span></td>
+                      <td data-page-node-id="wemzJyGdp3TlBYh4gNNBBy"><span class="lv lv-w" data-page-node-id="AxGv1042bEu9BDHW1cqGCw">弱</span></td>
+                      <td data-page-node-id="lPjhE9vgEieFkGfsqKEqnH"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="vd0Q4J6IkTZQgzFnYBNP6y">≤ 4h</span></td>
+                      <td data-page-node-id="trTyN0kO6jS0Gp839Ibh32"><span class="stt ok" data-page-node-id="dyJHd27yjwJG02L4iVvJHC">新增</span></td>
+                      <td data-page-node-id="042cTEKDnv2x7kFadjxkF1"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="AKuIEK1uDg5xaeNtZK0EZP">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="3CMVZ4w7pkbJxtKlw9XLaq">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="kgDbQCtPbJSmN8vcO0YRW7">
+                      <td data-page-node-id="q8kwOk8ZwTbw5r9Dt2aGDa"><div class="fname" data-page-node-id="u00jbXcNjPx2UVadw97hWL"><b data-page-node-id="1slXvY8WTPmuOSn9Z1O5mC">手机号 PII 脱敏校验</b><span data-page-node-id="vuoTufVGxVVW9Sn2YslJb8">自动生成 · 来自模板</span><span class="ob-fsbadge f">字段级</span></div></td>
+                      <td data-page-node-id="scvW2jHZepdXAh5ztQwoxX"><span class="dimtag" data-d="有效性" data-page-node-id="2VYQcFLCCc0GtKDHs31DpF">有效性</span></td>
+                      <td data-page-node-id="aBIJs4SarCSsQDExwpBOHX"><span class="lv lv-w" data-page-node-id="HX4hpUJ4ZJg0K31rpxs3W8">弱</span></td>
+                      <td data-page-node-id="6a2N953yGBJ1PctCEpHjP5"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="xxK1mcIa1lHmcQgCobHfuU">疑似 PII → 脱敏</span></td>
+                      <td data-page-node-id="jDr4Yf8vCI8z4fXVk50vVy"><span class="stt ok" data-page-node-id="m8wRFEAfVzfMDSBxVX2to8">新增</span></td>
+                      <td data-page-node-id="lRTmRphrDOyC9bYjIZGGMs"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="0NHhOPYaszovOyzfmZis1B">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="q3qSah4GEyS9HvkOOGAncf">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="49wrHbWhHnodqd7FQzsczs">
+                      <td data-page-node-id="LSRPAABTZPZwNEhhFmj0YJ"><div class="fname" data-page-node-id="CbZWb2B9Di5QY9RoEMn02V"><b data-page-node-id="2j42QwmkLr0CDj86mEQftt">工单状态枚举校验</b><span data-page-node-id="PgjNIocpfp3QA47lv4rbrd">自动生成 · 来自模板</span><span class="ob-fsbadge f">字段级</span></div></td>
+                      <td data-page-node-id="w9gp6z9pWFmsETTIjNIGFg"><span class="dimtag" data-d="有效性" data-page-node-id="MpGN0uD15B2dgITlnaBqn1">有效性</span></td>
+                      <td data-page-node-id="noLMCSGABBWIrOenlNHYzO"><span class="lv lv-w" data-page-node-id="hU4OyRuPxohFGcyPJQRUFa">弱</span></td>
+                      <td data-page-node-id="Wt7LHlvcAHCC3YAtQgyI0S"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="6zm39PMDFJ014JTDv7Lc73">8 类字典</span></td>
+                      <td data-page-node-id="y6EH3jmdn7K4qYbK5VUaB5"><span class="stt ok" data-page-node-id="vrOVAC7vpuldiH1J27OKSZ">新增</span></td>
+                      <td data-page-node-id="13QsiOJGll3mseNBNVZKBt"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="IRThBSGC1SX52LEs2DaKih">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="yBWzX5s4jKtm6vgfDJ0A5W">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="0fu1py9mQRIVCfgW6JNUWq">
+                      <td data-page-node-id="I6YqDE4EzSiygEnJELVLHX"><div class="fname" data-page-node-id="L0elCI0lLRF8lrE1cPmj01"><b data-page-node-id="ZBkgViR6LgEbrSOfRE2w5t">表行数 - 环比波动</b><span data-page-node-id="8gASWGyWEyoRGpRoZHwp7j">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="ElY8Q1xUbiuhDEzWjADjiX"><span class="dimtag" data-d="完整性" data-page-node-id="GwA0mfpY7pQup3oqGyC3Du">完整性</span></td>
+                      <td data-page-node-id="cTOirGODM1FB6gVQ9W4BrX"><span class="lv lv-w" data-page-node-id="WDZFDZ1uLEosdiBcTqYRQH">弱</span></td>
+                      <td data-page-node-id="jtItT74j74aNr2uf4WpMDS"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="fDAe275vmYyBj49nfXtnBA">≤ ±20%</span></td>
+                      <td data-page-node-id="6ZkBSzfUoVFBvqpMlFjtKV"><span class="stt ok" data-page-node-id="ZCgIPO3t3mUSuYHyuTnUsi">新增</span></td>
+                      <td data-page-node-id="H8XS5S75g0Rk3rMidp29Pi"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="4sjMXecTQmW4iEWA11AtHy">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="yYQ5SLGzM8DDoaEL8id4eY">移除</span></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="display:flex;align-items:center;padding:10px 2px 8px;font-size:11px;color:var(--ink-4);" data-page-node-id="gkZeY2OWr1XADdQSVCfstg">
+                  <span data-page-node-id="VyhIJ6l7ObPy5iJWHanHlT">已启用 <b>6</b> / 6 条 · 可编辑阈值与失败处理</span>
+                  <span style="margin-left:auto;display:flex;gap:10px;" data-page-node-id="HXkAju88AfAm2ayo5UKMwl"><span class="link" onclick="obRuleOpen()" data-page-node-id="YoJBeKD1ZAYML1xCXblp3P">＋ 新增规则（模板 / 原生 SQL）</span><span class="link" onclick="obCheckRun()" data-page-node-id="AzgQTSZ7jFJJ51flUsCDJZ">↻ 重新生成默认规则包</span></span>
+                </div>
+              </div>
+              <div class="card" id="pkg-ods_plm_bom_snapshot" style="display:none;" data-page-node-id="50MJIyp4YynRHFGlzQ2QtG">
+                <div class="tbl-wrap" data-page-node-id="kCNJUmFFJbEsCJMVVOS4Vg">
+                  <table class="tbl cfg-tbl" style="min-width:900px;table-layout:fixed;" data-page-node-id="MsdnmDCUA2ggTDfmrbmBvL">
+                    <colgroup data-page-node-id="ujfC2j5XMlLY5HuKCq0y8I"><col style="width:33.2%"><col style="width:10.9%"><col style="width:9.5%"><col style="width:22.5%"><col style="width:9.3%"><col style="width:14.6%"></colgroup>
+                    <thead data-page-node-id="Cy68gnfg6UZwZqhrnjYhoo"><tr data-page-node-id="tG3r88CusSwnoGo0qI35Wp"><th data-page-node-id="wo0tkqzCT9RkgS1AshQN1C">规则名称（自动生成）</th><th data-page-node-id="jTeknzkLdgO9BAEtERLCjU">维度</th><th data-page-node-id="UOmzqry1Lgmy1GbdQPztTG">强度</th><th data-page-node-id="yP5rz5oXDeA8pkKHrz908D">阈值</th><th data-page-node-id="mgFkQBDeI7yagIApFCxB0t">状态</th><th data-page-node-id="AGREKPDVlX9zDoY06ewOND">操作</th></tr></thead>
+                    <tbody data-page-node-id="i8Q4I6jvl14Xu6rF7AMcKp">
+                    <tr data-page-node-id="NQrlwA5xQ9YZTbdPNY17H4">
+                      <td data-page-node-id="NBQDY3ta4huNO1pUBdD2jv"><div class="fname" data-page-node-id="DKGzVMgDhcPzYvO6n5d4We"><b data-page-node-id="LBU6nIaim5lv4OLVZsjITK">表行数 - 大于 0</b><span data-page-node-id="dDC6AhQFO7dF3QX0tiC7Ey">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="GQkn7ym98GHua4y5dosQlw"><span class="dimtag" data-d="完整性" data-page-node-id="Jn96mm05XMWZG2JA1mka3a">完整性</span></td>
+                      <td data-page-node-id="thPUQHHNb12YL3u2rAuHqC"><span class="lv lv-s" data-page-node-id="1saWlhGTnZvoj8BWqbLKW2">强</span></td>
+                      <td data-page-node-id="7Y7vVrGrA2RrQNh8nFCelc"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="Q7K3FKDfXu2qcQKLovYH0Y">&gt; 0 行</span></td>
+                      <td data-page-node-id="VfnQYUOlywITAk3nzQF51z"><span class="stt ok" data-page-node-id="D3E0GkZ1F87gMgCh26wAa9">新增</span></td>
+                      <td data-page-node-id="n4t5EkDdGQ6IDEKzxRPGWQ"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="6fJGuz4hOoJKlQzvxdpy46">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="dhqyVLduLBLbfivp5iQJrt">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="I0gex01xmB0u9Anb3AyKnN">
+                      <td data-page-node-id="4kxzaOxp7GZgxeEHsIUM1a"><div class="fname" data-page-node-id="JizZpatNYCSvIDpZQIoGiD"><b data-page-node-id="z0wBNFn3FKjUumHZkUZs5X">字段备注覆盖率</b><span data-page-node-id="EBmAJ3IaD48PFAcw0HkTsw">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="9gwIaamzuzltjdXc5nuqsM"><span class="dimtag" data-d="完整性" data-page-node-id="vxXyUQt4Gjiry61jlwJTuK">完整性</span></td>
+                      <td data-page-node-id="bBD0NgNB08rdpwTxPA5202"><span class="lv lv-w" data-page-node-id="IIWl1xD0b0SClnwsU965l6">弱</span></td>
+                      <td data-page-node-id="VzCghoESz5DX1AG2uAdq5C"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="trDIxEdnfc8704sqxy12RF">覆盖率 ≥ 95%</span></td>
+                      <td data-page-node-id="nsGCt1cTSSjBwDngWPB8An"><span class="stt ok" data-page-node-id="zAThZtyHnKdI3eDwEw4xFr">新增</span></td>
+                      <td data-page-node-id="YIO8u26TonxbNC7ia0kt7d"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="igoHzNHLY1qTHnBLEHxfVG">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="RKVbwDxQTJ3W4iCPjt0201">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="sBHXiSoySDjR9WdiwMuM30">
+                      <td data-page-node-id="fAJigDQzSCKrSGAFozlpCl"><div class="fname" data-page-node-id="2hNhRZ3tWcDvG3IloifYZ8"><b data-page-node-id="HWxWgktsTMWhXS9L8N1MRK">字段全空检测</b><span data-page-node-id="tW1hVVUdPCAofatl9NkF8S">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="24vEeAIov9ETJZBntEa9Fa"><span class="dimtag" data-d="完整性" data-page-node-id="V83rGzijtr4RIp6Ct9057U">完整性</span></td>
+                      <td data-page-node-id="3m4GYwUhqKP0SapAM1wJh6"><span class="lv lv-w" data-page-node-id="ceRy0iAjeqX8MOccUOsGmY">弱</span></td>
+                      <td data-page-node-id="BNLrVYDOj7zaeVcqC7x9DP"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="GR260xd6yARJMPWuQqJ7Av">30 天无值 → 任务</span></td>
+                      <td data-page-node-id="DVAXbUALYXZtzZePvlriKC"><span class="stt ok" data-page-node-id="qSXI0DREznvFxz20g7mSWc">新增</span></td>
+                      <td data-page-node-id="u2a1JxSKLx6nqHekJfhT3S"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="iPKOm3i3kWQ1TaVfLp2EZq">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="W8t1FzUbQlE0ZR7yOvM4OD">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="9YdACWciA8Imvz5PehUy8Z">
+                      <td data-page-node-id="baiDdmqSMUpZUjiqxFPvRs"><div class="fname" data-page-node-id="bb5iGDZaxdS9lod8Kwsda0"><b data-page-node-id="wdOLTRSuoHudLcRoC4wITq">更新及时性 - SLA</b><span data-page-node-id="OOX5QmJzYdKeAfJHdqhiiG">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="wi2gCZdc2HC5niGPZtYVSN"><span class="dimtag" data-d="及时性" data-page-node-id="enBx41i0kRnPKA1Ek9piAZ">及时性</span></td>
+                      <td data-page-node-id="FtG3Bgu3j1LP3QFsgWhACS"><span class="lv lv-w" data-page-node-id="nLRHjVGrqFB3Boz3XnV0pD">弱</span></td>
+                      <td data-page-node-id="s5JqyPDGtjNH9SnjKkVouX"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="8Raek9omLKecvqNzeUaG4W">≤ 24h</span></td>
+                      <td data-page-node-id="BGAItTswQPXFDdsBJ6t1FI"><span class="stt ok" data-page-node-id="KzAAEqZE9UqxZXfNPtwwel">新增</span></td>
+                      <td data-page-node-id="B1WWBn5mHdlVeLgKQktpQL"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="hdRfSc6K1XpZywG8Az1EHv">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="lN0iir1iSbJihlVAp7ai0T">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="pZgMCQKA347mrWr0tJafPD">
+                      <td data-page-node-id="yNGhWBsAck1rhFaDGfWisd"><div class="fname" data-page-node-id="WNnSTd2jvNXDEJqJ66Js01"><b data-page-node-id="v5LzUZ1DyZ4pODzUKXTPzE">表行数 - 环比波动</b><span data-page-node-id="SCCxwyLaxQZt1Pru7tWPKE">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="s5HSqLFgkvLEaJUHVSCfpO"><span class="dimtag" data-d="完整性" data-page-node-id="yeBmzSnIaQAcFvD678fpfM">完整性</span></td>
+                      <td data-page-node-id="KuNGCR2z5bJWshCXGpEggi"><span class="lv lv-w" data-page-node-id="FNVeNfvNB4HKQvC8VAhDIt">弱</span></td>
+                      <td data-page-node-id="CZ8kUeoNxBAjbuC5a4Vwc5"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="gwNkU5NDAIBCNWeihqUDPd">≤ ±20%</span></td>
+                      <td data-page-node-id="SC3Irf4HgZLUvcHPL859qS"><span class="stt ok" data-page-node-id="LQYcDKItm00M5UZMMD7Hky">新增</span></td>
+                      <td data-page-node-id="QvAZn1c6V3K1LOLxBqDGUU"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="VPT4z0yZWYWVFNHDcCq7EL">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="czgrBjRDSoU6GSNVBaL7kv">移除</span></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="display:flex;align-items:center;padding:10px 2px 8px;font-size:11px;color:var(--ink-4);" data-page-node-id="w9yD2Rh6ZYePpbUnXNs6s0">
+                  <span data-page-node-id="xGCT0AOWTmkEs1QlzJaxtQ">已启用 <b>5</b> / 5 条 · 可编辑阈值与失败处理</span>
+                  <span style="margin-left:auto;display:flex;gap:10px;" data-page-node-id="ocOzatjsVRQYPB0SYCGUIw"><span class="link" onclick="obRuleOpen()" data-page-node-id="DLuWAGuKAqOphDkwU6IE0Q">＋ 新增规则（模板 / 原生 SQL）</span><span class="link" onclick="obCheckRun()" data-page-node-id="dEbv4dDHlTq2RHF9UTYRva">↻ 重新生成默认规则包</span></span>
+                </div>
+              </div>
+              <div class="card" id="pkg-ods_plm_route" style="display:none;" data-page-node-id="AsGo5LzvldvzrjUg6Essjb">
+                <div class="tbl-wrap" data-page-node-id="VvYiM09w4VBQTXh1SQk4ZL">
+                  <table class="tbl cfg-tbl" style="min-width:900px;table-layout:fixed;" data-page-node-id="UlEmEhzgG1vmAMA9mEjSBw">
+                    <colgroup data-page-node-id="P87ME2Hs7VrKRF8SEHDePZ"><col style="width:33.2%"><col style="width:10.9%"><col style="width:9.5%"><col style="width:22.5%"><col style="width:9.3%"><col style="width:14.6%"></colgroup>
+                    <thead data-page-node-id="qKR9cq9Vi4PZd6WdDogENd"><tr data-page-node-id="xFrJebJ2sV3UpW4OULXhwY"><th data-page-node-id="DdEo4KV5Ognzf0B5NGLmRa">规则名称（自动生成）</th><th data-page-node-id="UKKj2GfdFerEOtyB9NTAdh">维度</th><th data-page-node-id="OjwDjhdFohntA63wiHCnY6">强度</th><th data-page-node-id="ESLouDBuosMclqi8iTKjNF">阈值</th><th data-page-node-id="HBuWKaMYRSAXcxNEVttsc8">状态</th><th data-page-node-id="Yv1FETfKGJpKbNQWxHa8CD">操作</th></tr></thead>
+                    <tbody data-page-node-id="fQPp9yLuYN3jCclKse8CUU">
+                    <tr data-page-node-id="rDo0CCIcPJ0iti8qRpDOBn">
+                      <td data-page-node-id="YP5Fclp6IZxYNNDOxhnkrs"><div class="fname" data-page-node-id="dqaVYQUOAEHOPe7Xh4lCyS"><b data-page-node-id="Psp7GGdbaoWFADA2VZeZvk">表行数 - 大于 0</b><span data-page-node-id="Gg2hYTKVBhF27dgKoDb8ar">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="AG89459JzsCovjsZuHjLZX"><span class="dimtag" data-d="完整性" data-page-node-id="pSFeu2PKNMb5plitucU8EP">完整性</span></td>
+                      <td data-page-node-id="stuBxOcdzB8DCyeRvrros9"><span class="lv lv-s" data-page-node-id="BXbBlxQgOCieJLMW6uxJq4">强</span></td>
+                      <td data-page-node-id="LRPbt7tUGPvzcU06kKLcDH"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="BAY9I8Unmr85IZbzTAQD7D">&gt; 0 行</span></td>
+                      <td data-page-node-id="qKFBBioRaKsgomoRAVBNGU"><span class="stt ok" data-page-node-id="jTihpjBVdtRSoE3dkYVsRL">新增</span></td>
+                      <td data-page-node-id="00uhhvL15d8XP0uSaV9msR"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="Fno0CkuPW1ZCxE1w5WuXIv">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="37sJgjKO2lDJAC62aRkOoA">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="qm8dxJlHJAAX8V8tzQgGDn">
+                      <td data-page-node-id="9D4H7VOzxtgqkcxXaIvZfu"><div class="fname" data-page-node-id="WMyy2RfhkmwBP3WvmfpjEB"><b data-page-node-id="UcqaT7DknxkkHw3QjDo7Dg">工艺类型枚举校验</b><span data-page-node-id="23sX4vmeWyDaLX9SMiG8m3">自动生成 · 来自模板</span><span class="ob-fsbadge f">字段级</span></div></td>
+                      <td data-page-node-id="N2FxL0eGjl30Br70Wzjpwk"><span class="dimtag" data-d="有效性" data-page-node-id="syLhsPd228rvi9Hbys2Euy">有效性</span></td>
+                      <td data-page-node-id="7DIUMCR3bBfvHeaiiZYfWr"><span class="lv lv-s" data-page-node-id="M3XDwcBaXufKX1k7TVODg3">强</span></td>
+                      <td data-page-node-id="Usr9U80AqVmlExB8L3yxL3"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="WE1EkxktEGi11zghUWo9Ih">12 类字典</span></td>
+                      <td data-page-node-id="DgyOkytBHag5FyMcInT6Vv"><span class="stt ok" data-page-node-id="72hIsGonUPCufDb9I084PE">新增</span></td>
+                      <td data-page-node-id="SOCsQ3LQZGRtPoBUGhYtjG"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="yxFWqOZtBrGvX8cmYVOeWu">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="5wZosk0GjxHavcnPPzgcKV">移除</span></td>
+                    </tr>
+                    <tr data-page-node-id="8AFBebMVaEHiDDohXL3LPS">
+                      <td data-page-node-id="GkWi87B9oFAHwiJhj5IHYW"><div class="fname" data-page-node-id="GjTkN8WcoNmLH96GJvxtmZ"><b data-page-node-id="RROHJvFrd3csNfB9ndlsAj">更新及时性 - SLA</b><span data-page-node-id="8ZGWRdcGqOqYLSB3RNerGq">自动生成 · 来自模板</span><span class="ob-fsbadge t">表级</span></div></td>
+                      <td data-page-node-id="iOPS35WQ2E8Zw8q1uxtSsx"><span class="dimtag" data-d="及时性" data-page-node-id="iHI95wA1js0EkxZp4DR6g3">及时性</span></td>
+                      <td data-page-node-id="aOoY81HYPwZURNv4D8N6IG"><span class="lv lv-w" data-page-node-id="NvkbqyX9WGRxwQTcbq77Rh">弱</span></td>
+                      <td data-page-node-id="wxZqAHuLLEQAKLxkxIAt7R"><span style="font-family:var(--mono);font-size:10.5px;" data-page-node-id="JCKqcGrwfB9y2AyZBC7UUA">≤ 24h</span></td>
+                      <td data-page-node-id="9LHSdNh4EHntnNijABg4tY"><span class="stt ok" data-page-node-id="iS12r5343dkcfHCKvyDrO7">新增</span></td>
+                      <td data-page-node-id="qJevQhYlj3yX9FxFe59Fpr"><span class="link" onclick="toast('编辑规则阈值（示例）')" data-page-node-id="3hs9HwSVvklytH9Zc9pDDn">编辑</span> <span class="link" style="margin-left:8px;color:var(--ink-4);" onclick="toast('已移除（示例）')" data-page-node-id="Q4PCI4tAGCBGNu4BBwBvBp">移除</span></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="display:flex;align-items:center;padding:10px 2px 8px;font-size:11px;color:var(--ink-4);" data-page-node-id="Y2LxBtXFXCZM3FtUXsSZch">
+                  <span data-page-node-id="t0Xz4ACkSv8rM2NsOBYVSp">已启用 <b>3</b> / 3 条 · 可编辑阈值与失败处理</span>
+                  <span style="margin-left:auto;display:flex;gap:10px;" data-page-node-id="x9BwsNcj1p8tkKOp5I9oVH"><span class="link" onclick="obRuleOpen()" data-page-node-id="trAaaioq1yHzAaR49aqHkZ">＋ 新增规则（模板 / 原生 SQL）</span><span class="link" onclick="obCheckRun()" data-page-node-id="sTWBfgxH5UvQIElnJi5jO7">↻ 重新生成默认规则包</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+</div>
+<div style="width:1px;background:var(--line);flex:none;"></div>
+<div class="wz-pane" id="op2f" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">
+<div style="font-size:12.5px;font-weight:700;color:var(--ink);">字段维度规则<span class="faint" style="font-weight:400;font-size:11px;margin-left:8px;">非空 / 枚举 / 格式 / PII 等字段级规则</span></div>
+
+          <!-- 步骤 2 · 配置规则 · 右列：字段维度 -->
+<div class="card" id="op2fready" style="padding:34px 20px;text-align:center;">
+<div style="font-size:13px;font-weight:700;color:var(--ink);">字段维度规则 · 待生成</div>
+<div style="font-size:11px;color:var(--ink-3);margin:8px auto 16px;max-width:540px;line-height:1.7;">AI 将结合 DDL 与需求文档为已选表生成字段维度规则（非空、枚举、格式、PII 等），生成后可继续人工调整或新增规则；建议先生成左侧表维度规则，再生成字段维度规则。</div>
+<button class="btn-query" style="height:34px;padding:0 24px;" onclick="obFldRun()">⚡ AI 自动生成字段维度规则</button>
+</div>
+<div class="card" id="op2frun" style="padding:18px 20px;display:none;">
+<div style="font-size:13px;font-weight:700;color:var(--ink);" id="obFldRunTbl">正在生成字段维度规则包 · ods_plm_work_order 等 3 张表</div>
+<div class="ob-prog"><i id="obFldBar"></i></div>
+<div style="font-size:11px;color:var(--ink-3);" id="obFldTxt">正在生成字段维度规则…</div>
+</div>
+<div class="card" id="op2fdone" style="padding:14px 16px;display:none;">
+<div style="font-size:13px;font-weight:700;color:var(--ink);">字段维度规则包<span class="faint" style="font-weight:400;font-size:11px;margin-left:8px;">按表分拆 · 仅字段级</span></div>
+<div style="font-size:11px;color:var(--ink-4);margin:4px 0 2px;">字段级规则（非空 / 枚举 / 格式 / PII）由 AI 结合 DDL 与需求文档生成，可编辑阈值与失败处理；新增规则将同步「通用规则配置」字段级页签。</div>
+<div id="obFldPkg"></div>
+<div style="display:flex;align-items:center;padding-top:10px;margin-top:6px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-4);">
+<span id="obFldCnt"></span>
+<span style="margin-left:auto;display:flex;gap:10px;"><span class="link" onclick="obRuleOpen()">＋ 新增规则（模板 / 原生 SQL）</span><span class="link" onclick="obFldRun()">↻ 重新生成字段规则</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 步骤 3 · 体检试跑 · 查看结果 -->
+          <div class="wz-pane" id="op3">
+<div class="card" id="op4run" style="padding:18px 20px;display:none;">
+<div style="font-size:13px;font-weight:700;color:var(--ink);" id="obTrialTbl">试跑 · ods_plm_work_order</div>
+<div class="ob-prog"><i id="obTrialBar"></i></div>
+<div style="font-size:11px;color:var(--ink-3);" id="obTrialTxt">对抽样分区执行全部已启用规则（只读）…</div>
+</div>
+<div id="op4done" style="display:none;"><div id="op4rpt"></div></div>
+</div>
+<!-- 步骤 4 · 规则沉淀 & 任务配置 -->
+          <div class="wz-pane" id="opSettle">
+            <div class="st-page">
+              <div class="st-head">
+                <div>
+                  <div class="t">规则沉淀 &amp; 任务配置</div>
+                  <div class="s">按表查看规则数量；逐表开启「同步规则库」与「定时任务」，也可一键开启全部定时监控。</div>
+                </div>
+                <div class="acts">
+                  <span class="st-sum" id="stSum">—</span>
+                  <button class="btn-query" onclick="stSyncAllRules()">同步规则库</button>
+                  <button class="btn-query" onclick="stCronAllOpen()">定时监控</button>
+                </div>
+              </div>
+              <div class="card" style="padding:0;overflow:hidden;">
+                <div class="tbl-wrap">
+                  <table class="tbl st-tb" style="table-layout:fixed;">
+                    <colgroup><col style="width:16.2%"><col style="width:21.9%"><col style="width:10.5%"><col style="width:10.5%"><col style="width:13.3%"><col style="width:13.3%"><col style="width:14.3%"></colgroup>
+                    <thead><tr><th>表中文名</th><th>表英文名</th><th>表级规则数</th><th>字段级规则数</th><th>同步规则库</th><th>定时任务</th><th>操作</th></tr></thead>
+                    <tbody id="stTree"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="st-footbar"><span id="stFootTxt">点击「查看规则明细」可逐条查看规则说明与阈值；开关即生效。</span></div>
+            </div>
+          </div>
+
+          <!-- 步骤 5 · 配置定时任务 -->
+          <div class="wz-pane" id="opCron">
+            <div class="ob-split">
+
+              <!-- 左：监控规则范围 -->
+              <section class="ob-tree-panel">
+                <div class="ob-tp-head">
+                  <div class="ob-tp-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.4V12l3.2 2"></path></svg>
+                    监控规则范围
+                  </div>
+                  <span class="ob-tp-cnt">14 条</span>
+                </div>
+                <div class="ob-tp-body" id="stScope"></div>
+                <div class="ob-tp-foot">
+                  <span>已沉淀 <b>14</b> 条 · 全部纳入监控</span>
+                </div>
+              </section>
+
+              <!-- 右：任务配置 -->
+              <section class="ob-right">
+                <div class="ob-view on" id="stCronView">
+
+                  <div class="ob-hero">
+                    <div class="ob-hero-top">
+                      <div class="ob-hero-ic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.4" width="16.8" height="15" rx="2.4"></rect><path d="M3.6 10h16.8M8 3.4v4M16 3.4v4"></path></svg>
+                      </div>
+                      <div class="ob-hero-main">
+                        <div class="ob-hero-name" style="width:100%;">
+                          <input class="st-name-input" id="stTaskName" value="生产工单等 3 张表 · 质量监控">
+                        </div>
+                        <div class="ob-hero-en" id="stTaskEn">mon_onboard_20261110 · 关联体检批次 YJTJ20261110143025</div>
+                        <div class="ob-hero-desc">定时执行已沉淀的 14 条规则，异常进入「告警列表」，并自动同步「监控任务管理」。</div>
+                      </div>
+                    </div>
+                    <div class="st-kpis">
+                      <div class="st-kpi"><div class="v" id="stCronKpiRules">14</div><div class="k">纳入规则</div></div>
+                      <div class="st-kpi"><div class="v" id="stCronKpiFreq">每日</div><div class="k">调度频率</div></div>
+                      <div class="st-kpi"><div class="v" id="stCronKpiNext">11-11 07:00</div><div class="k">下次执行</div></div>
+                    </div>
+                  </div>
+
+                  <div class="ob-cfg-grid">
+                    <div class="card">
+                      <div class="ob-sec-h"><span class="dot"></span>调度配置<span class="hint">Asia/Shanghai</span></div>
+
+                      <div class="ob-field">
+                        <span class="fl" data-req>调度频率</span>
+                        <div class="fv">
+                          <div class="ob-flexline" id="stFreqWrap">
+                            <span class="ob-tf" onclick="stFreq(this,'hour')">每小时</span>
+                            <span class="ob-tf on" onclick="stFreq(this,'day')">每天</span>
+                            <span class="ob-tf" onclick="stFreq(this,'week')">每周</span>
+                            <span class="ob-tf" onclick="stFreq(this,'month')">每月</span>
+                          </div>
+                          <div class="st-week" id="stWeekWrap" style="margin-top:8px;">
+                            <span class="ob-tf on" data-w="1" onclick="stWeek(this,1)">周一</span>
+                            <span class="ob-tf" data-w="2" onclick="stWeek(this,2)">周二</span>
+                            <span class="ob-tf" data-w="3" onclick="stWeek(this,3)">周三</span>
+                            <span class="ob-tf" data-w="4" onclick="stWeek(this,4)">周四</span>
+                            <span class="ob-tf" data-w="5" onclick="stWeek(this,5)">周五</span>
+                            <span class="ob-tf" data-w="6" onclick="stWeek(this,6)">周六</span>
+                            <span class="ob-tf" data-w="0" onclick="stWeek(this,0)">周日</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ob-field">
+                        <span class="fl" data-req>执行时间</span>
+                        <div class="fv">
+                          <div class="ob-flexline">
+                            <input class="ob-inp" id="obTblTime" type="time" value="07:00" style="width:130px;font-family:var(--mono);">
+                            <span class="fh" style="margin:0;">建议在上游同步完成（06:00）后 1 小时执行</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="st-cron">
+                        <span class="expr" id="stCronTxt">0 0 7 * * ?</span>
+                        <span class="txt" id="stCronDesc">每天 07:00 执行</span>
+                        <span class="next" id="stCronNext">下次：11-11 07:00</span>
+                      </div>
+                    </div>
+
+                    <div class="card">
+                      <div class="ob-sec-h"><span class="dot"></span>执行与告警<span class="hint">只读扫描 · 抽样</span></div>
+
+                      <div class="ob-field">
+                        <span class="fl">数据范围</span>
+                        <div class="fv">
+                          <div class="ob-flexline">
+                            <select class="filter-select" id="stRange" style="height:32px;flex:1;" onchange="stToasts()">
+                              <option>近 1 天（增量）</option>
+                              <option selected>近 7 天</option>
+                              <option>近 30 天</option>
+                            </select>
+                            <input class="ob-inp" id="stSample" value="10000" style="width:92px;">
+                            <span style="font-size:10.5px;color:var(--ink-4);white-space:nowrap;">条抽样上限</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ob-field">
+                        <span class="fl">失败处理</span>
+                        <div class="fv">
+                          <div class="ob-flexline">
+                            <select class="filter-select" id="stRetry" style="height:32px;flex:1;">
+                              <option selected>失败重试 2 次（间隔 5 分钟）</option>
+                              <option>失败重试 3 次（间隔 10 分钟）</option>
+                              <option>不重试，直接告警</option>
+                            </select>
+                            <input class="ob-inp" id="stTimeout" value="30" style="width:76px;">
+                            <span style="font-size:10.5px;color:var(--ink-4);white-space:nowrap;">分钟超时</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ob-field">
+                        <span class="fl">告警阈值</span>
+                        <div class="fv">
+                          <div class="ob-flexline">
+                            <span style="font-size:11.5px;color:var(--ink-2);">质量分低于</span>
+                            <input class="ob-inp" id="stScore" value="70" style="width:66px;font-family:var(--mono);">
+                            <span style="font-size:11.5px;color:var(--ink-2);">分，或强规则不通过时告警</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="ob-field">
+                        <span class="fl">通知渠道</span>
+                        <div class="fv">
+                          <div class="ob-flexline" style="gap:14px;">
+                            <span class="st-switch on" onclick="stSwitch(this)"><i></i>飞书群</span>
+                            <span class="st-switch" onclick="stSwitch(this)"><i></i>邮件</span>
+                            <span class="st-switch on" onclick="stSwitch(this)"><i></i>生成工单</span>
+                          </div>
+                          <div class="fh">接收人：马海容 · 数据治理组（可在告警配置中调整）</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card st-task-table">
+                    <div class="ob-sec-h"><span class="dot"></span>已创建任务<span class="hint">创建后同步「监控任务管理」</span></div>
+                    <div class="tbl-wrap" id="stTaskTableWrap" style="border:1px solid var(--line-2);border-radius:9px;display:none;">
+                      <table class="tbl" style="table-layout:fixed;min-width:640px;">
+                        <colgroup><col style="width:27.7%"><col style="width:9.7%"><col style="width:16.7%"><col style="width:11.1%"><col style="width:18.1%"><col style="width:16.7%"></colgroup>
+                        <thead><tr><th>任务名称</th><th>规则数</th><th>调度</th><th>状态</th><th>下次执行</th><th>操作</th></tr></thead>
+                        <tbody id="stTaskRows"></tbody>
+                      </table>
+                    </div>
+                    <div class="st-task-empty" id="stTaskEmpty">还没有从本次体检创建的任务<br>配置完成后点击下方按钮，任务将立即生效并出现在「监控任务管理」中</div>
+                    <div class="st-action">
+                      <span class="msg">创建即启用：首次执行会按所选数据范围跑一遍，结果进入体检档案与告警列表。</span>
+                      <button class="btn-ghost" id="stGotoMon" style="display:none;" onclick="showPage('monitor')">前往监控任务管理</button>
+                      <button class="btn-query" id="stCreateBtn" onclick="stCreateTask()">创建并启用定时任务</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+<div class="wz-foot" data-page-node-id="J0IECYKqim2uhEwqzmrjkO">
+            <span style="font-size:11px;color:var(--ink-4);" id="obHint" data-page-node-id="PBtlbIQj0m8HXVARNFYifZ">步骤 1 / 4 · 选择表 · 基础信息</span>
+            <button class="btn-ghost" style="margin-left:auto;visibility:hidden;" id="obPrev" onclick="obGo(-1)" data-page-node-id="6xGr7GMwdIhGXwtQw4T8Pl">上一步</button>
+            <button class="btn-query" id="obNext" onclick="obGo(1)" data-page-node-id="EcjaxFPWVdk67f4Ad8jgPc">下一步：规则配置</button>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>

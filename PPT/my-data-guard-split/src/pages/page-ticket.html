@@ -1,0 +1,40 @@
+<div class="page" id="page-ticket">
+    <div class="app">
+      <aside class="sidebar"><div class="side-panel"></div></aside>
+      <div class="main">
+        <header class="topbar"><div class="crumb">工单管理 <span style="color:var(--ink-4);">/</span> <b>工单列表</b></div><div class="tb-right"><div class="tb-ic" onclick="toast('配置（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><span>配置</span></div><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+        <div class="content">
+          <div class="sel-chips" style="margin:0 0 12px;" id="tkChips">
+            <span class="filter-select on tk-filt" data-f="all" onclick="tkFilter(this,'all')">全部工单 <b id="tkNall">8</b></span>
+            <span class="filter-select tk-filt" data-f="待处理" onclick="tkFilter(this,'待处理')">待处理 <b id="tkNwait">4</b></span>
+            <span class="filter-select tk-filt" data-f="处理中" onclick="tkFilter(this,'处理中')">处理中 <b id="tkNdoing">2</b></span>
+            <span class="filter-select tk-filt" data-f="已完成" onclick="tkFilter(this,'已完成')">已完成 <b id="tkNdone">2</b></span>
+            <span class="filter-select tk-filt" data-f="已复验" onclick="tkFilter(this,'已复验')">已复验 <b id="tkNver">0</b></span>
+            <span class="filter-select tk-filt" data-f="数据中台" onclick="tkFilter(this,'数据中台')">归因-数据中台 3</span>
+            <span class="filter-select tk-filt" data-f="源头系统" onclick="tkFilter(this,'源头系统')">归因-源头系统 5</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--ink-4);">告警归因 → 工单处理 → 复验通过 → 表质量提升 · 全链路闭环</span>
+          </div>
+          <div class="card" style="padding:0 14px 4px;">
+            <div style="display:flex;align-items:center;padding:12px 2px 10px;">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">工单列表</div>
+              <div style="margin-left:auto;display:flex;gap:8px;">
+                <button class="btn-ghost" style="height:28px;font-size:11px;" onclick="tkNew()">＋ 新建工单</button>
+                <button class="btn-query" style="height:28px;font-size:11px;" onclick="tkMine()">我的工单</button>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl" style="min-width:1250px;table-layout:fixed;">
+                <colgroup><col style="width:11.5%"><col style="width:11.5%"><col style="width:9.2%"><col style="width:14.5%"><col style="width:17.3%"><col style="width:6.1%"><col style="width:6.9%"><col style="width:6.9%"><col style="width:9.2%"><col style="width:6.9%"></colgroup>
+                <thead><tr><th>工单号</th><th>关联告警</th><th>归因方</th><th>问题表</th><th>问题标题</th><th>优先级</th><th>状态</th><th>处理人</th><th>创建时间</th><th>操作</th></tr></thead>
+                <tbody id="tkBody"></tbody>
+              </table>
+            </div>
+            <div style="display:flex;align-items:center;padding:10px 2px 8px;font-size:11px;color:var(--ink-4);">
+              <span>工单由告警自动归因生成：数据中台问题分派数据治理组，源头系统问题分派对应业务系统责任团队</span>
+              <span style="margin-left:auto;display:flex;gap:6px;"><span class="pg-btn">‹</span><span class="pg-btn on">1</span><span class="pg-btn">2</span><span class="pg-btn">›</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,19 @@
+<div id="obRulePop" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;background:#fff;border-radius:12px;z-index:91;box-shadow:0 18px 48px rgba(15,23,42,.22);">
+  <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;">
+    <b style="font-size:13px;color:var(--ink);">新增体检规则</b>
+    <span style="font-size:10.5px;color:var(--ink-4);margin-left:10px;">保存后同步「通用规则配置」对应页签</span>
+    <span class="link" style="margin-left:auto;font-size:16px;color:var(--ink-4);cursor:pointer;" onclick="obRuleClose()">✕</span>
+  </div>
+  <div style="padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;">
+    <div style="grid-column:1/-1;"><label class="f-lab" data-req>规则名称</label><input class="ob-inp" id="obRName" placeholder="例如：联系人手机号 PII 脱敏校验"></div>
+    <div><label class="f-lab">规则级别</label><select class="filter-select" id="obRLvl" style="height:32px;" onchange="document.getElementById('obRFldWrap').style.display=this.value==='字段级'?'':'none'"><option>字段级</option><option>表级</option></select></div>
+    <div id="obRFldWrap"><label class="f-lab" data-req>目标字段</label><input class="ob-inp" id="obRFld" placeholder="例如 contact_phone"></div>
+    <div><label class="f-lab" data-req>维度</label><select class="filter-select" id="obRDim" style="height:32px;"><option>完整性</option><option>唯一性</option><option>有效性</option><option>及时性</option><option>准确性</option><option>一致性</option></select></div>
+    <div><label class="f-lab">失败处理</label><select class="filter-select" id="obRStr" style="height:32px;"><option>仅告警（不阻断下游）</option><option>阻断下游（下游业务表停止更新）</option><option>失败重试（自动重试）</option></select></div>
+    <div style="grid-column:1/-1;"><label class="f-lab" data-req>阈值 / 规则内容</label><input class="ob-inp" id="obRThr" placeholder="例如：正则 ^1[3-9]\d{9}$ · 空值率 ≤ 0.5%"></div>
+  </div>
+  <div style="padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;">
+    <button class="btn-ghost" onclick="obRuleClose()">取消</button>
+    <button class="btn-query" onclick="obRuleSave()">保存并同步「通用规则配置」</button>
+  </div>
+</div>

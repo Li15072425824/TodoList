@@ -1,0 +1,709 @@
+{
+ "source": "/Users/lixing/Downloads/DataGuard-质量档案-原型-v3.html",
+ "source_sha256": "69f9c0baa7967eddc3d8a7d1fbafc48e8ea2c5ce3fa5bf2b2451b3a3aeb93e5f",
+ "source_bytes": 1594341,
+ "source_lines": 20444,
+ "marker_tpl": "<!--@@DG:{rel}@@-->",
+ "counts": {
+  "style": 15,
+  "script": 23,
+  "page": 23,
+  "block": 21
+ },
+ "files": [
+  {
+   "file": "js/inline-L00002.js",
+   "kind": "script",
+   "src_line": 2,
+   "tag": "<script>",
+   "lines": 1,
+   "bytes": 90,
+   "title": ""
+  },
+  {
+   "file": "css/inline-L00009.css",
+   "kind": "style",
+   "src_line": 9,
+   "tag": "<style>",
+   "lines": 1124,
+   "bytes": 92038,
+   "title": "应用框架"
+  },
+  {
+   "file": "css/dm_no_drag_style.css",
+   "kind": "style",
+   "src_line": 1133,
+   "tag": "<style id=\"__dm_no_drag_style__\">",
+   "lines": 1,
+   "bytes": 82,
+   "title": ""
+  },
+  {
+   "file": "css/dm_bindable_badge_style.css",
+   "kind": "style",
+   "src_line": 1133,
+   "tag": "<style id=\"__dm_bindable_badge_style__\">",
+   "lines": 248,
+   "bytes": 19334,
+   "title": "屏幕自适应（覆盖式，放在样式表末尾）"
+  },
+  {
+   "file": "css/v24nav.css",
+   "kind": "style",
+   "src_line": 1380,
+   "tag": "<style id=\"v24nav\">",
+   "lines": 131,
+   "bytes": 9717,
+   "title": "v24b 目录栏 · 严格参照截图样式"
+  },
+  {
+   "file": "css/lantu.css",
+   "kind": "style",
+   "src_line": 1511,
+   "tag": "<style data-src=\"styles/lantu.css\">",
+   "lines": 537,
+   "bytes": 26711,
+   "title": "v33 · 回补第24次定稿：全站主蓝"
+  },
+  {
+   "file": "css/settle.css",
+   "kind": "style",
+   "src_line": 2048,
+   "tag": "<style data-src=\"styles/settle.css\">",
+   "lines": 149,
+   "bytes": 7062,
+   "title": "步骤 4/5 与步骤 1 一致：外层不滚，左右面板内部滚动"
+  },
+  {
+   "file": "css/rules.css",
+   "kind": "style",
+   "src_line": 2197,
+   "tag": "<style data-src=\"styles/rules.css\">",
+   "lines": 209,
+   "bytes": 10322,
+   "title": "步骤 2：左栏加宽"
+  },
+  {
+   "file": "css/onboard2.css",
+   "kind": "style",
+   "src_line": 2406,
+   "tag": "<style data-src=\"styles/onboard2.css\">",
+   "lines": 160,
+   "bytes": 8358,
+   "title": "搜不到表：是否一键提单"
+  },
+  {
+   "file": "css/v4.css",
+   "kind": "style",
+   "src_line": 2566,
+   "tag": "<style data-src=\"styles/v4.css\">",
+   "lines": 623,
+   "bytes": 35294,
+   "title": "步骤 1 · 右侧上传区"
+  },
+  {
+   "file": "css/it2.css",
+   "kind": "style",
+   "src_line": 3189,
+   "tag": "<style data-src=\"styles/it2.css\">",
+   "lines": 166,
+   "bytes": 12571,
+   "title": "通用：左树 + 右侧主区"
+  },
+  {
+   "file": "css/lantutweaks.css",
+   "kind": "style",
+   "src_line": 3355,
+   "tag": "<style id=\"lantutweaks\">",
+   "lines": 1,
+   "bytes": 91,
+   "title": ""
+  },
+  {
+   "file": "css/dg33.theme.css",
+   "kind": "style",
+   "src_line": 3356,
+   "tag": "<style id=\"dgV33Theme\" data-src=\"styles/dg33.theme.css\">",
+   "lines": 948,
+   "bytes": 76775,
+   "title": "v33 · 风格层：完整沿用 v32 基线（蓝色设计语言 / 蓝底方块 logo / 侧栏间距 / 窄视口响应式）"
+  },
+  {
+   "file": "css/dg33.css",
+   "kind": "style",
+   "src_line": 4304,
+   "tag": "<style data-src=\"styles/dg33.css\">",
+   "lines": 813,
+   "bytes": 71143,
+   "title": "v33v · 步骤2：删除左侧表维度目录树，规则区占满整行"
+  },
+  {
+   "file": "css/inline-L05117.css",
+   "kind": "style",
+   "src_line": 5117,
+   "tag": "<style>",
+   "lines": 346,
+   "bytes": 27044,
+   "title": "v36"
+  },
+  {
+   "file": "css/dgStdDialog.css",
+   "kind": "style",
+   "src_line": 5463,
+   "tag": "<style id=\"dgStdDialog\">",
+   "lines": 524,
+   "bytes": 48346,
+   "title": "v95 · 标准弹窗（图1规范：左上标题 / 右上关闭 / 中间文字或操作区 / 底部按钮）"
+  },
+  {
+   "file": "js/inline-L08689.js",
+   "kind": "script",
+   "src_line": 8689,
+   "tag": "<script>",
+   "lines": 2594,
+   "bytes": 168198,
+   "title": "页面切换"
+  },
+  {
+   "file": "js/inline-L11425.js",
+   "kind": "script",
+   "src_line": 11425,
+   "tag": "<script>",
+   "lines": 108,
+   "bytes": 17232,
+   "title": "岚小图风格侧栏：图标栏 + 导航面板"
+  },
+  {
+   "file": "js/onboard.js",
+   "kind": "script",
+   "src_line": 11693,
+   "tag": "<script data-src=\"scripts/onboard.js\">",
+   "lines": 579,
+   "bytes": 26010,
+   "title": "左侧目录树"
+  },
+  {
+   "file": "js/pertable.js",
+   "kind": "script",
+   "src_line": 12272,
+   "tag": "<script data-src=\"scripts/pertable.js\">",
+   "lines": 501,
+   "bytes": 22920,
+   "title": "表清单渲染"
+  },
+  {
+   "file": "js/rules.js",
+   "kind": "script",
+   "src_line": 12773,
+   "tag": "<script data-src=\"scripts/rules.js\">",
+   "lines": 843,
+   "bytes": 40020,
+   "title": "v76 · 质量档案 8 表全部支持按表配置"
+  },
+  {
+   "file": "js/home.js",
+   "kind": "script",
+   "src_line": 13616,
+   "tag": "<script data-src=\"scripts/home.js\">",
+   "lines": 109,
+   "bytes": 4430,
+   "title": "与接入流程对接"
+  },
+  {
+   "file": "js/reqrec.js",
+   "kind": "script",
+   "src_line": 13725,
+   "tag": "<script data-src=\"scripts/reqrec.js\">",
+   "lines": 416,
+   "bytes": 18794,
+   "title": "v41 · 数据表中文名（与报告/档案口径一致，用于「数据表中文名」列）"
+  },
+  {
+   "file": "js/settle.js",
+   "kind": "script",
+   "src_line": 14141,
+   "tag": "<script data-src=\"scripts/settle.js\">",
+   "lines": 427,
+   "bytes": 19944,
+   "title": "第一层：表清单"
+  },
+  {
+   "file": "js/report.js",
+   "kind": "script",
+   "src_line": 14568,
+   "tag": "<script data-src=\"scripts/report.js\">",
+   "lines": 764,
+   "bytes": 39004,
+   "title": "字段演示数据：中文名 / 英文名 / 类型 / 是否主键 / 空值率 / 通过规则数 / 规则总数"
+  },
+  {
+   "file": "js/it2.data.js",
+   "kind": "script",
+   "src_line": 15456,
+   "tag": "<script data-src=\"scripts/it2.data.js\">",
+   "lines": 221,
+   "bytes": 30827,
+   "title": "六性（标准写法：准确性）"
+  },
+  {
+   "file": "js/it2.js",
+   "kind": "script",
+   "src_line": 15677,
+   "tag": "<script data-src=\"scripts/it2.js\">",
+   "lines": 1757,
+   "bytes": 134535,
+   "title": "v44 · 重要程度枚举统一为「强规则 / 弱规则」（历史三档归一）"
+  },
+  {
+   "file": "js/intake.js",
+   "kind": "script",
+   "src_line": 17434,
+   "tag": "<script data-src=\"scripts/intake.js\">",
+   "lines": 290,
+   "bytes": 20166,
+   "title": "演示数据"
+  },
+  {
+   "file": "js/dg33.js",
+   "kind": "script",
+   "src_line": 17724,
+   "tag": "<script data-src=\"scripts/dg33.js\">",
+   "lines": 1159,
+   "bytes": 63811,
+   "title": "右栏标题对齐第30次定稿：「中文名 · 表/字段维度规则」"
+  },
+  {
+   "file": "js/ckrpt.js",
+   "kind": "script",
+   "src_line": 18883,
+   "tag": "<script data-src=\"scripts/ckrpt.js\">",
+   "lines": 487,
+   "bytes": 27669,
+   "title": "v37q · 指标卡内等级胶囊（复用 rp-gd 色阶）"
+  },
+  {
+   "file": "js/inline-L19392.js",
+   "kind": "script",
+   "src_line": 19392,
+   "tag": "<script>",
+   "lines": 16,
+   "bytes": 576,
+   "title": "v81 兜底：任何预览环境确保至少一页可见 + 强制回顶部，避免停在空白滚动区"
+  },
+  {
+   "file": "js/inline-L19431.js",
+   "kind": "script",
+   "src_line": 19431,
+   "tag": "<script>",
+   "lines": 61,
+   "bytes": 2961,
+   "title": "v82 飞书扫码登录 demo 交互"
+  },
+  {
+   "file": "js/inline-L19493.js",
+   "kind": "script",
+   "src_line": 19493,
+   "tag": "<script>",
+   "lines": 159,
+   "bytes": 14973,
+   "title": "P0 · 工单处理闭环 + 治理成效回流"
+  },
+  {
+   "file": "js/inline-L19653.js",
+   "kind": "script",
+   "src_line": 19653,
+   "tag": "<script>",
+   "lines": 133,
+   "bytes": 8721,
+   "title": "P1-1 · 标准校验服务 POST /validate + 符合度评分"
+  },
+  {
+   "file": "js/inline-L19787.js",
+   "kind": "script",
+   "src_line": 19787,
+   "tag": "<script>",
+   "lines": 102,
+   "bytes": 7727,
+   "title": "P1-2 · 标准→规则一键生成 + 变更影响分析"
+  },
+  {
+   "file": "js/inline-L19890.js",
+   "kind": "script",
+   "src_line": 19890,
+   "tag": "<script>",
+   "lines": 78,
+   "bytes": 5515,
+   "title": "P1-3 · 调用反哺：高频违规 → 数据源整改工单"
+  },
+  {
+   "file": "js/inline-L19969.js",
+   "kind": "script",
+   "src_line": 19969,
+   "tag": "<script>",
+   "lines": 147,
+   "bytes": 11934,
+   "title": "P2 · 告警/工单配置 + MCP服务 + 标准版本灰度"
+  },
+  {
+   "file": "js/inline-L20117.js",
+   "kind": "script",
+   "src_line": 20117,
+   "tag": "<script>",
+   "lines": 326,
+   "bytes": 25044,
+   "title": "新手指引全套 L0~L4 · 自包含，不改现有页面结构"
+  },
+  {
+   "file": "pages/page-login.html",
+   "kind": "page",
+   "src_line": 23,
+   "lines": 30,
+   "bytes": 32170,
+   "title": "登录页"
+  },
+  {
+   "file": "pages/page-home.html",
+   "kind": "page",
+   "src_line": 405,
+   "lines": 79,
+   "bytes": 9316,
+   "title": ""
+  },
+  {
+   "file": "pages/page-list.html",
+   "kind": "page",
+   "src_line": 499,
+   "lines": 183,
+   "bytes": 24209,
+   "title": "表质量档案 · 事实层优先"
+  },
+  {
+   "file": "blocks/01-qlMask.html",
+   "kind": "block",
+   "src_line": 770,
+   "lines": 6,
+   "bytes": 216,
+   "title": ""
+  },
+  {
+   "file": "pages/page-detail.html",
+   "kind": "page",
+   "src_line": 777,
+   "lines": 52,
+   "bytes": 21404,
+   "title": "表质量档案 / 车型主数据（dwd_plm_vehicle_model）"
+  },
+  {
+   "file": "pages/page-ckrpt.html",
+   "kind": "page",
+   "src_line": 1034,
+   "lines": 54,
+   "bytes": 6545,
+   "title": "体检记录 / 表维度"
+  },
+  {
+   "file": "pages/page-checkup.html",
+   "kind": "page",
+   "src_line": 1118,
+   "lines": 120,
+   "bytes": 25928,
+   "title": "体检记录"
+  },
+  {
+   "file": "pages/page-alerts.html",
+   "kind": "page",
+   "src_line": 1430,
+   "lines": 123,
+   "bytes": 15007,
+   "title": "告警列表"
+  },
+  {
+   "file": "pages/page-monitor.html",
+   "kind": "page",
+   "src_line": 1674,
+   "lines": 48,
+   "bytes": 10426,
+   "title": "监控任务管理"
+  },
+  {
+   "file": "pages/page-alertcfg.html",
+   "kind": "page",
+   "src_line": 1871,
+   "lines": 33,
+   "bytes": 3257,
+   "title": "告警配置"
+  },
+  {
+   "file": "pages/page-ticket.html",
+   "kind": "page",
+   "src_line": 1934,
+   "lines": 40,
+   "bytes": 4565,
+   "title": "工单列表"
+  },
+  {
+   "file": "pages/page-ticketcfg.html",
+   "kind": "page",
+   "src_line": 2010,
+   "lines": 33,
+   "bytes": 3329,
+   "title": "工单配置"
+  },
+  {
+   "file": "pages/page-verify.html",
+   "kind": "page",
+   "src_line": 2078,
+   "lines": 24,
+   "bytes": 2166,
+   "title": "复验记录"
+  },
+  {
+   "file": "pages/page-templates.html",
+   "kind": "page",
+   "src_line": 2115,
+   "lines": 219,
+   "bytes": 29373,
+   "title": "规则模板与分组"
+  },
+  {
+   "file": "pages/page-standards.html",
+   "kind": "page",
+   "src_line": 2680,
+   "lines": 118,
+   "bytes": 37106,
+   "title": "标准库 / — 标准定义"
+  },
+  {
+   "file": "pages/page-intake.html",
+   "kind": "page",
+   "src_line": 3249,
+   "lines": 9,
+   "bytes": 1900,
+   "title": "接入治理"
+  },
+  {
+   "file": "pages/page-stdsvc.html",
+   "kind": "page",
+   "src_line": 3279,
+   "lines": 79,
+   "bytes": 8905,
+   "title": "标准服务"
+  },
+  {
+   "file": "pages/page-stdsvc2.html",
+   "kind": "page",
+   "src_line": 3391,
+   "lines": 167,
+   "bytes": 14949,
+   "title": "标准服务"
+  },
+  {
+   "file": "pages/page-tablecfg.html",
+   "kind": "page",
+   "src_line": 3540,
+   "lines": 382,
+   "bytes": 58758,
+   "title": "通用规则配置"
+  },
+  {
+   "file": "pages/page-templatecfg.html",
+   "kind": "page",
+   "src_line": 4240,
+   "lines": 254,
+   "bytes": 34760,
+   "title": "业务规则配置"
+  },
+  {
+   "file": "pages/page-onboard.html",
+   "kind": "page",
+   "src_line": 4587,
+   "lines": 592,
+   "bytes": 58044,
+   "title": "一键体检"
+  },
+  {
+   "file": "blocks/02-obRuleMask.html",
+   "kind": "block",
+   "src_line": 5269,
+   "lines": 1,
+   "bytes": 137,
+   "title": ""
+  },
+  {
+   "file": "blocks/03-obRulePop.html",
+   "kind": "block",
+   "src_line": 5271,
+   "lines": 19,
+   "bytes": 2461,
+   "title": ""
+  },
+  {
+   "file": "blocks/04-ckMask.html",
+   "kind": "block",
+   "src_line": 5306,
+   "lines": 1,
+   "bytes": 226,
+   "title": ""
+  },
+  {
+   "file": "blocks/05-stMask.html",
+   "kind": "block",
+   "src_line": 5308,
+   "lines": 22,
+   "bytes": 1366,
+   "title": ""
+  },
+  {
+   "file": "blocks/06-stCronMask.html",
+   "kind": "block",
+   "src_line": 5317,
+   "lines": 41,
+   "bytes": 1861,
+   "title": ""
+  },
+  {
+   "file": "blocks/07-reqMask.html",
+   "kind": "block",
+   "src_line": 5341,
+   "lines": 69,
+   "bytes": 3646,
+   "title": ""
+  },
+  {
+   "file": "blocks/08-block.html",
+   "kind": "block",
+   "src_line": 5403,
+   "lines": 1,
+   "bytes": 27,
+   "title": ""
+  },
+  {
+   "file": "blocks/09-tblRptModal.html",
+   "kind": "block",
+   "src_line": 5405,
+   "lines": 1,
+   "bytes": 125,
+   "title": ""
+  },
+  {
+   "file": "blocks/10-obRptMask.html",
+   "kind": "block",
+   "src_line": 5407,
+   "lines": 14,
+   "bytes": 587,
+   "title": ""
+  },
+  {
+   "file": "blocks/11-obNewMask.html",
+   "kind": "block",
+   "src_line": 5414,
+   "lines": 1,
+   "bytes": 69,
+   "title": ""
+  },
+  {
+   "file": "blocks/12-obNewModal.html",
+   "kind": "block",
+   "src_line": 5415,
+   "lines": 60,
+   "bytes": 3262,
+   "title": ""
+  },
+  {
+   "file": "blocks/13-rlMask.html",
+   "kind": "block",
+   "src_line": 5446,
+   "lines": 1,
+   "bytes": 59,
+   "title": ""
+  },
+  {
+   "file": "blocks/14-rlModal.html",
+   "kind": "block",
+   "src_line": 5447,
+   "lines": 79,
+   "bytes": 3574,
+   "title": ""
+  },
+  {
+   "file": "blocks/15-stCronAllMask.html",
+   "kind": "block",
+   "src_line": 5487,
+   "lines": 51,
+   "bytes": 2620,
+   "title": ""
+  },
+  {
+   "file": "blocks/16-rrMask.html",
+   "kind": "block",
+   "src_line": 5514,
+   "lines": 6,
+   "bytes": 222,
+   "title": ""
+  },
+  {
+   "file": "blocks/17-dgBuildBadge.html",
+   "kind": "block",
+   "src_line": 5517,
+   "lines": 1,
+   "bytes": 333,
+   "title": ""
+  },
+  {
+   "file": "pages/page-rulelist.html",
+   "kind": "page",
+   "src_line": 5520,
+   "lines": 46,
+   "bytes": 6648,
+   "title": "规则列表"
+  },
+  {
+   "file": "pages/page-tableq.html",
+   "kind": "page",
+   "src_line": 5580,
+   "lines": 9,
+   "bytes": 1521,
+   "title": "表质量详情"
+  },
+  {
+   "file": "pages/page-newmon.html",
+   "kind": "page",
+   "src_line": 5593,
+   "lines": 9,
+   "bytes": 1524,
+   "title": "新建质量监控"
+  },
+  {
+   "file": "blocks/18-fdMask.html",
+   "kind": "block",
+   "src_line": 5612,
+   "lines": 6,
+   "bytes": 216,
+   "title": ""
+  },
+  {
+   "file": "blocks/19-tkMask.html",
+   "kind": "block",
+   "src_line": 5613,
+   "lines": 6,
+   "bytes": 241,
+   "title": ""
+  },
+  {
+   "file": "blocks/20-rkMask.html",
+   "kind": "block",
+   "src_line": 5616,
+   "lines": 6,
+   "bytes": 237,
+   "title": ""
+  },
+  {
+   "file": "blocks/21-fsMask.html",
+   "kind": "block",
+   "src_line": 5619,
+   "lines": 21,
+   "bytes": 1660,
+   "title": ""
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+<div class="page" id="page-stdsvc2">
+  <div class="app">
+    <aside class="sidebar"><div class="side-panel"></div></aside>
+    <div class="main">
+      <header class="topbar"><div class="crumb">质量资产 <span style="color:var(--ink-4);">/</span> <b>标准服务</b></div><div class="tb-right"><div class="tb-ic" onclick="toast('配置（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><span>配置</span></div><div class="tb-ic" onclick="toast('帮助（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M6.3 6.2a1.8 1.8 0 1 1 2.6 1.7c-.6.3-.9.7-.9 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path><circle cx="8" cy="11.6" r=".9" fill="currentColor"></circle></svg><span>帮助</span></div><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+      <div class="content">
+        <!-- 列表视图 -->
+        <div id="svc2List">
+          <div class="tabbar">
+            <div class="tab on" id="tabS2Api" onclick="svc2Tab(this,'api')">接口服务</div>
+            <div class="tab" id="tabS2Mcp" onclick="svc2Tab(this,'mcp')">MCP服务<span class="svc-new">NEW</span></div>
+            <div style="margin-left:auto;align-self:center;font-size:11px;color:var(--ink-4);" id="svc2CatNow">当前分类：全部接口</div>
+            <div class="svc2-search"><input id="svc2Search" type="text" placeholder="搜索接口名称 / 路径 / 方法" oninput="svc2OnSearch(this.value)"><span class="x" id="svc2SearchX" title="清空" onclick="svc2ClearSearch()" style="display:none;">×</span></div>
+          </div>
+          <!-- 接口服务 pane -->
+          <div id="paneS2Api" class="svc2-wrap">
+            <div class="svc2-layout">
+              <div class="svc2-side">
+                <div class="svc2-side-h">API 分类目录</div>
+                <div id="svc2Cats"></div>
+                <div class="svc2-side-foot"><i class="tdot" style="background:var(--green-deep)"></i> 已启用　<i class="tdot" style="background:var(--ink-4)"></i> 已停用</div>
+              </div>
+              <div class="svc2-body">
+                <div class="svc-sec-h" style="margin-top:0;">接口清单 <span class="sub" id="svc2ApiCnt">共 4 个 · AppKey 鉴权 · 点击接口查看详情</span></div>
+                <div class="svc-grid" id="svc2ApiGrid"></div>
+                <div class="svc2-tip">点击任一接口卡片进入详情页，查看请求参数、说明文档、在线调试与一键调用。</div>
+              </div>
+            </div>
+          </div>
+          <!-- MCP服务 pane（占位） -->
+          <div id="paneS2Mcp" class="svc2-wrap" style="display:none;">
+            <div class="svc2-placeholder">
+              <div class="ico">M</div>
+              <h3>MCP 服务</h3>
+              <p>面向大模型与智能体的 Model Context Protocol 服务目录，正在建设中。</p>
+              <div class="ph-tags"><span>Tools 工具</span><span>Resources 资源</span><span>Prompts 提示词</span></div>
+              <div class="svc2-tip" style="margin-top:18px;">当前版本请继续使用「接口服务」。MCP 服务上线后，标准查询、代码集查询等能力将以工具形式对智能体开放。</div>
+            </div>
+          </div>
+        </div>
+        <!-- 接口详情视图 -->
+        <div id="svc2Detail" style="display:none;">
+          <div class="crumb crumb-back"><span class="link" onclick="svc2Back()">标准服务</span> <span style="color:var(--ink-4);">/</span> <span class="link" onclick="svc2Back()">接口服务</span> <span style="color:var(--ink-4);">/</span> <b id="svc2DetailCrumb">接口详情</b></div>
+          <div class="svc2-detail-card">
+            <div class="svc2-detail-hd">
+              <div class="svc2-detail-title"><span class="m" id="svc2dM">GET</span><code id="svc2dPath">/data-elements</code><span class="badge on" id="svc2dBadge">已启用</span></div>
+              <button class="svc-mini" onclick="svc2Back()">‹ 返回接口清单</button>
+            </div>
+            <div class="svc2-detail-desc" id="svc2dDesc">—</div>
+            <div class="svc2-stats" id="svc2dStats"></div>
+          </div>
+          <div class="tabbar svc2-detail-tabs">
+            <div class="tab on" id="dtabP" onclick="svc2DTab(this,'p')">请求参数</div>
+            <div class="tab" id="dtabDoc" onclick="svc2DTab(this,'doc')">API说明文档</div>
+            <div class="tab" id="dtabTry" onclick="svc2DTab(this,'try')">在线调试</div>
+            <div class="tab" id="dtabCall" onclick="svc2DTab(this,'call')">一键调用</div>
+            <div class="tab" id="dtabCallData" onclick="svc2DTab(this,'calldata')">调用数据</div>
+          </div>
+          <div id="dpaneP" class="svc2-detail-pane">
+            <div class="svc2-sec-h">请求参数 <span class="sub" id="svc2ParamCnt">—</span></div>
+            <div class="svc2-ptblwrap"><table class="svc2-ptbl"><thead><tr><th>参数名</th><th>位置</th><th>必填</th><th>说明</th></tr></thead><tbody id="svc2ParamBody"></tbody></table></div>
+            <div class="svc2-sec-h">响应示例</div>
+            <pre class="svc2-code" id="svc2RespDoc">// 点击「在线调试 → 发送请求」查看响应</pre>
+          </div>
+          <div id="dpaneDoc" class="svc2-detail-pane" style="display:none;">
+            <div class="svc2-doc" id="svc2Doc"></div>
+          </div>
+          <div id="dpaneTry" class="svc2-detail-pane" style="display:none;">
+            <div class="svc2-dbg">
+              <div class="svc2-dbg-bar">
+                <span class="m get" id="svc2TryM">GET</span>
+                <code class="svc2-dbg-url" id="svc2TryPath">/data-elements</code>
+                <button class="svc-mini solid" onclick="svc2TrySend()">发送请求</button>
+                <span class="dbg-tip">模拟调用 · 不产生真实请求</span>
+              </div>
+              <div class="svc2-dbg-grid">
+                <div class="svc2-dbg-col">
+                  <div class="svc2-call-h">请求入参 <span class="svc2-hint">示例值，可直接编辑</span></div>
+                  <textarea id="svc2TryIn" class="svc2-dbg-input" rows="7">{}</textarea>
+                  <div class="svc2-dbg-auth"><label>鉴权</label><code>X-AppKey: dg_live_••••</code><span class="svc2-hint">Header 传递</span></div>
+                </div>
+                <div class="svc2-dbg-col">
+                  <div class="svc2-call-h">调用样例
+                    <div class="svc2-langs"><span class="on" data-lang="curl" onclick="svc2Lang(this,'curl')">cURL</span><span data-lang="js" onclick="svc2Lang(this,'js')">JavaScript</span><span data-lang="py" onclick="svc2Lang(this,'py')">Python</span></div>
+                    <button class="svc-mini" onclick="svc2CopyCall()">复制</button>
+                  </div>
+                  <pre class="svc2-code svc2-dbg-code" id="svc2CallCode"></pre>
+                  <div class="svc2-hint" style="margin-top:8px;">复制即可接入 · AppKey 走 Header 鉴权</div>
+                </div>
+              </div>
+              <div class="svc2-dbg-resph"><b>响应结果</b><span class="svc2-hint" id="svc2TryMeta">等待发送请求</span><button class="svc-mini" onclick="svc2CopyText('svc2TryOut','响应结果')">复制结果</button></div>
+              <pre id="svc2TryOut" class="svc2-dbg-out">// 点击「发送请求」查看模拟响应</pre>
+            </div>
+          </div>
+          <div id="dpaneCall" class="svc2-detail-pane" style="display:none;">
+            <div class="svc2-quick">
+              <div class="svc2-quick-hero">
+                <div>
+                  <div class="svc2-quick-title">一键调用 <span class="svc2-quick-badge">免配置 · 示例入参</span></div>
+                  <div class="svc2-quick-desc">无需填写参数，使用预置示例立即发起调用，快速查看接口返回。完整调试请前往「在线调试」。</div>
+                </div>
+                <div class="svc2-quick-ops">
+                  <select id="svc2CallScene" title="模拟场景">
+                    <option value="success">成功 200</option>
+                    <option value="401">鉴权失败 401</option>
+                    <option value="429">限流 429</option>
+                    <option value="400">参数错误 400</option>
+                  </select>
+                  <button class="svc-mini solid svc2-quick-btn" onclick="svc2TrySend()">发起调用</button>
+                </div>
+              </div>
+              <div class="svc2-quick-meta">
+                <span class="m get" id="svc2CallM">GET</span>
+                <code>https://api.dataguard.local/v1/standards</code><code id="svc2CallPath">/data-elements</code>
+                <span class="svc2-hint">AppKey 鉴权</span>
+              </div>
+              <div class="svc2-quick-body">
+                <div class="svc2-quick-body-h"><b>本次请求入参</b><span class="svc2-hint">示例值 · 只读</span><button class="svc-mini" onclick="svc2CopyText('svc2CallBody','请求入参')">复制入参</button></div>
+                <pre class="svc2-code" id="svc2CallBody">{}</pre>
+              </div>
+              <div class="svc2-quick-res">
+                <div class="svc2-quick-res-h"><b>调用结果</b><span class="svc2-hint" id="svc2CallStatus">尚未调用</span><button class="svc-mini" onclick="svc2CopyText('svc2CallResult','调用结果')">复制结果</button></div>
+                <div class="svc2-quick-meta2" id="svc2CallMeta2" style="display:none;"></div>
+                <pre class="svc2-code" id="svc2CallResult" style="min-height:150px;">// 点击「发起调用」查看模拟返回结果</pre>
+              </div>
+              <div class="svc2-quick-h">最近调用 <span class="svc2-hint">原型演示记录 · 点击可回填</span><button class="svc-mini" onclick="svc2ClearCallLog()">清空记录</button></div>
+              <div class="svc2-ptblwrap"><table class="svc2-ptbl"><thead><tr><th>调用时间</th><th>接口</th><th>状态</th><th>耗时</th></tr></thead><tbody id="svc2CallLog"><tr><td colspan="4" style="text-align:center;color:var(--ink-4);">暂无调用记录，点击「发起调用」试试</td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div id="dpaneCallData" class="svc2-detail-pane" style="display:none;">
+            <div class="svc2-sec-h" style="margin-top:0;">调用洞察 <span class="sub">近 7 天高频被调用对象 · 驱动标准与规则优化</span></div>
+            <div class="svc-insight">
+              <div class="svc-ins">
+                <h4>TOP 被调用数据元 <span class="hint">近 7 天</span></h4>
+                <div class="row"><span class="nm">de_gender_code<em>性别代码</em></span><span class="bar"><i style="width:100%"></i></span><span class="v"><b>412</b> 次</span></div>
+                <div class="row"><span class="nm">de_uscc<em>统一社会信用代码</em></span><span class="bar"><i style="width:70%"></i></span><span class="v"><b>288</b> 次</span></div>
+                <div class="row"><span class="nm">de_person_name<em>人员姓名</em></span><span class="bar"><i style="width:43%"></i></span><span class="v"><b>176</b> 次</span></div>
+                <div class="foot-note">高调用数据元优先保障质量与更新时效</div>
+              </div>
+              <div class="svc-ins">
+                <h4>TOP 被调用代码集 <span class="hint">近 7 天</span></h4>
+                <div class="row"><span class="nm">cs_gb22611<em>性别代码</em></span><span class="bar"><i class="g" style="width:100%"></i></span><span class="v"><b>386</b> 次</span></div>
+                <div class="row"><span class="nm">cs_region_code<em>行政区划</em></span><span class="bar"><i class="g" style="width:63%"></i></span><span class="v"><b>243</b> 次</span></div>
+                <div class="row"><span class="nm">cs_gb12406<em>币种代码</em></span><span class="bar"><i class="g" style="width:41%"></i></span><span class="v"><b>158</b> 次</span></div>
+                <div class="foot-note">代码集一次更新，查询与校验同步生效</div>
+              </div>
+            </div>
+            <div class="svc2-sec-h">调用概览 <span class="sub">最近 30 天 · 全部接入系统</span></div>
+            <div class="svc2-stats svc2-cd-stats">
+              <div class="svc2-stat"><div class="l">总调用</div><div class="v">1,284</div></div>
+              <div class="svc2-stat"><div class="l">成功率</div><div class="v green">99.6%</div></div>
+              <div class="svc2-stat"><div class="l">平均响应</div><div class="v">23 <span style="font-size:11px;font-weight:400;">ms</span></div></div>
+              <div class="svc2-stat"><div class="l">接入系统</div><div class="v">6 <span style="font-size:11px;font-weight:400;">个</span></div></div>
+            </div>
+            <div class="svc2-sec-h">调用健康度 <span class="sub">6 个调用方 · 按成功率排序</span></div>
+            <div class="svc2-hl">
+              <div class="svc2-hl-row"><span class="nm">PLM 系统</span><span class="bar"><i style="width:99.8%;background:var(--green-deep);"></i></span><b>99.8%</b></div>
+              <div class="svc2-hl-row"><span class="nm">ERP 系统</span><span class="bar"><i style="width:98.1%;background:var(--green-deep);"></i></span><b>98.1%</b></div>
+              <div class="svc2-hl-row"><span class="nm">MES 系统</span><span class="bar"><i style="width:89.3%;background:#F59E0B;"></i></span><b class="warn">89.3%</b></div>
+            </div>
+            <div class="svc2-hl-note">MES 提取异常，了解标准版本未同步，建议快捷接入。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

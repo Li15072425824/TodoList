@@ -1,0 +1,46 @@
+<div class="page" id="page-rulelist">
+  <div class="app">
+    <aside class="sidebar"><div class="side-panel"></div></aside>
+    <div class="main">
+      <header class="topbar"><div class="crumb">规则管理 <span style="color:var(--ink-4);">/</span> <b>规则列表</b></div><div class="tb-right"><div class="tb-ic" onclick="toast('配置（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><span>配置</span></div><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+      <div class="content" style="position:relative;">
+        <div class="tabbar svc-tabbar"><div class="tab on" onclick="rlApiTab(this,'list')">规则列表</div><div class="tab" onclick="rlApiTab(this,'api')">校验服务<span class="svc-new">NEW</span></div></div>
+        <div id="paneRuleList"><div id="ruleListView"></div></div>
+        <div id="paneRuleApi" style="display:none;">
+          <div class="svc-wrap">
+            <div class="svc-banner warn"><b>只告警模式</b><span>命中规则仅生成告警记录并通知，不阻断业务写入。当前未启用强拦截，便于先在业务侧观察规则命中情况。</span></div>
+            <div class="svc-addr"><span class="k">服务地址</span><code>POST https://api.dataguard.local/v1/validate</code><span class="run">运行中</span></div>
+            <div class="svc-stats">
+              <div class="svc-stat"><div class="l">今日校验</div><div class="v">8,532</div></div>
+              <div class="svc-stat"><div class="l">命中告警</div><div class="v a">274</div></div>
+              <div class="svc-stat"><div class="l">平均响应</div><div class="v">18 ms</div></div>
+              <div class="svc-stat"><div class="l">告警率</div><div class="v a">3.2%</div></div>
+            </div>
+            <div class="svc-sec-h">校验集 <span class="sub">勾选规则打包为校验集 · 仅字段级规则参与前置校验</span></div>
+            <div class="svc-grid">
+              <div class="svc-card"><label class="svc-flag"><input type="checkbox" checked> 标准库编码比对</label><div class="meta">一致性 · 高 · 未落标行数 = 0</div></div>
+              <div class="svc-card"><label class="svc-flag"><input type="checkbox" checked> 手机号格式校验</label><div class="meta">有效性 · 高 · 正则校验</div></div>
+              <div class="svc-card"><label class="svc-flag"><input type="checkbox" checked> 统一社会信用代码校验</label><div class="meta">有效性 · 高 · 含校验位</div></div>
+              <div class="svc-card"><label class="svc-flag"><input type="checkbox"> 空值占比校验</label><div class="meta">完整性 · 中 · 阈值可配</div></div>
+            </div>
+            <div class="svc-sec-h">校验接口 <span class="sub">共 3 个 · AppKey 鉴权 · 只告警</span></div>
+            <div class="svc-grid">
+              <div class="svc-card"><div class="top"><span class="m post">POST</span><span class="path">/validate/single</span></div><div class="desc">单条记录校验：传表名与字段值，返回命中规则与告警明细。</div><div class="meta">仅字段级规则</div><div class="foot"><button class="svc-mini solid" onclick="svcTry('val_single')">调试</button><button class="svc-mini" onclick="toast('返回示例（示例）')">返回示例</button></div></div>
+              <div class="svc-card"><div class="top"><span class="m post">POST</span><span class="path">/validate/batch</span></div><div class="desc">批量校验：传记录数组，逐行返回通过 / 告警；strict=true 时强规则违规阻断写入（拦截），弱规则仅告警放行。</div><div class="meta">异步返回 · 上限 1000 行</div><div class="foot"><button class="svc-mini solid" onclick="svcTry('val_batch')">调试</button><button class="svc-mini" onclick="toast('返回示例（示例）')">返回示例</button></div></div>
+              <div class="svc-card"><div class="top"><span class="m get">GET</span><span class="path">/validate/ruleset/{table}</span></div><div class="desc">取规则集：返回某表参与的校验规则与维度，供业务侧对齐。</div><div class="meta">按表配置复用</div><div class="foot"><button class="svc-mini solid" onclick="svcTry('val_ruleset')">调试</button><button class="svc-mini" onclick="toast('返回示例（示例）')">返回示例</button></div></div>
+            </div>
+            <div class="svc-sec-h">调用凭证 <span class="sub">AppKey 鉴权 · 仅原型展示</span></div>
+            <div class="svc-key"><span style="font-size:11px;color:var(--ink-3)">AppKey</span><code id="valAppKey">dg_live_2b91f7c4••••8a3d</code><button class="svc-mini" onclick="svcCopyKey('valAppKey')">复制</button><button class="svc-mini" onclick="svcRotate('valAppKey')">轮换</button><span style="font-size:10.5px;color:var(--ink-4)">上次轮换 2026-11-02</span></div>
+            <div class="svc-test">
+              <div class="hd">在线调试 <span style="font-weight:400;color:var(--ink-4);font-size:11px">　输入记录 JSON → 返回告警结果（不拦截）</span></div>
+              <div class="bd">
+                <div><label>入参（JSON）</label><textarea id="valTestIn" rows="5">{"table":"dwd_plm_vehicle_model","row":{"vehicle_model_code":"VM-X0099","mobile":"1380009"}}</textarea><div style="margin-top:8px"><button class="svc-mini solid" onclick="svcTry('val_single')">发送请求</button></div></div>
+                <div><label>响应</label><pre id="valTestOut">// 点击「发送请求」查看模拟响应</pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

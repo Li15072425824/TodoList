@@ -1,0 +1,79 @@
+<div class="rl-modal" id="rlModal" role="dialog" aria-modal="true">
+  <div class="hd"><b id="rlModalTitle">新增规则</b><span class="x" onclick="rlClose()">✕</span></div>
+  <div class="bd">
+    <div class="rl-2col">
+      <div class="rl-f">
+        <span class="l">规则来源<i>模板快速建 / 自定义写 SQL</i></span>
+        <div class="rl-chips" id="rlMMode">
+          <span data-k="tpl" onclick="rlMPickMode('tpl')">规则模板</span>
+          <span data-k="sql" onclick="rlMPickMode('sql')">自定义</span>
+        </div>
+      </div>
+      <div class="rl-f">
+        <span class="l">规则层级</span>
+        <div class="rl-chips" id="rlMLvl">
+          <span data-k="t" onclick="rlMPickLvl('t')">表级</span>
+          <span data-k="f" onclick="rlMPickLvl('f')">字段级</span>
+        </div>
+      </div>
+    </div>
+    <div class="rl-2col">
+      <div class="rl-f">
+        <span class="l">表名<i>规则作用的数据表</i></span>
+        <select id="rlMTbl" onchange="rlMTblChange(this.value)"></select>
+      </div>
+      <div class="rl-f">
+        <span class="l">规则名称</span>
+        <input id="rlMName" placeholder="例如：工单号唯一性校验">
+      </div>
+    </div>
+    <div class="rl-f" id="rlMScope">
+      <span class="l">关联范围<i>与表名联动：选定具体表后可多选字段</i></span>
+      <div class="rl-fbox">
+        <div class="fb-hd">
+          <input id="rlMFQ" placeholder="搜索中文字段名 / 英文字段名" oninput="rlMFilter(this.value)">
+          <span class="cnt" id="rlMFCnt">已选 0</span>
+        </div>
+        <div class="fb-list" id="rlMFList"></div>
+      </div>
+    </div>
+    <div id="rlMTplWrap">
+      <div class="rl-f">
+        <span class="l">规则模板</span>
+        <select id="rlMTpl" onchange="rlMTplChange()"></select>
+      </div>
+      <div class="rl-f">
+        <span class="l">监控阈值配置</span>
+        <input id="rlMThr" placeholder="例如：空值率 ≤ 1% / 重复 = 0 / 时延 ≤ 4 小时">
+      </div>
+    </div>
+    <div id="rlMSqlWrap" style="display:none;">
+      <div class="rl-f">
+        <span class="l">规则描述</span>
+        <input id="rlMDesc" placeholder="一句话说明这条规则校验什么，例如：工单号不允许重复">
+      </div>
+      <div class="rl-f">
+        <span class="l">SQL<i>可执行校验语句，返回异常行数 / 明细</i></span>
+        <textarea id="rlMSql" rows="4" placeholder="SELECT COUNT(1) AS bad FROM s3voyah.ods_plm.ods_plm_work_order WHERE work_order_id IS NULL"></textarea>
+      </div>
+    </div>
+    <div class="rl-2col">
+      <div class="rl-f">
+        <span class="l">重要程度</span>
+        <div class="rl-chips" id="rlMStrong">
+          <span data-k="1" onclick="rlMPickStrong('1')">强规则 · 阻断下游</span>
+          <span data-k="0" onclick="rlMPickStrong('0')">弱规则 · 仅告警</span>
+        </div>
+      </div>
+      <div class="rl-f">
+        <span class="l">维度<i>根据规则模板 / SQL 自动生成，无需手选</i></span>
+        <div class="rl-dimro"><span class="rl-lvl t" id="rlMDimTxt">完整性</span><span class="hint">自动识别</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">
+    <span class="msg" id="rlMFoot">编辑、删除请在列表右侧「操作」列操作</span>
+    <button class="btn-ghost" onclick="rlClose()">取消</button>
+    <button class="btn-query" onclick="rlSaveRule()">保存规则</button>
+  </div>
+</div>

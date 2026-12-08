@@ -1,0 +1,33 @@
+<div class="page" id="page-alertcfg">
+    <div class="app">
+      <aside class="sidebar"><div class="side-panel"></div></aside>
+      <div class="main">
+        <header class="topbar"><div class="crumb">告警中心 <span style="color:var(--ink-4);">/</span> <b>告警配置</b></div><div class="tb-right"><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+        <div class="content">
+          <div class="sel-chips" style="margin:0 0 12px;">
+            <span class="filter-select on">全部规则 <b id="acN">5</b></span>
+            <span style="margin-left:auto;font-size:11px;color:var(--ink-4);">A25 · 告警规则 / 阈值 / 通知接收人</span>
+          </div>
+          <div class="card" style="padding:0 16px 14px;">
+            <div style="display:flex;align-items:center;padding:14px 2px 10px;">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">全局设置</div>
+            </div>
+            <div class="cfg-row"><span class="lb">告警聚合窗口</span><div class="val">同一表同类型 30 分钟内合并推送</div></div>
+            <div class="cfg-row"><span class="lb">升级策略</span><div class="val">P0 超 SLA 2h 自动升级至负责人</div></div>
+            <div class="cfg-row"><span class="lb">静默时段</span><div class="val">周末 00:00-08:00 仅记录不推送</div></div>
+          </div>
+          <div class="card" style="padding:0 16px 14px;margin-top:12px;">
+            <div style="display:flex;align-items:center;padding:14px 2px 10px;">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">告警规则 · <span id="acRuleN">5</span> 条</div>
+              <div style="margin-left:auto;display:flex;gap:8px;">
+                <button class="btn-ghost" style="height:28px;font-size:11px;" onclick="toast('已重置为默认配置（演示）')">重置默认</button>
+                <button class="btn-query" style="height:28px;font-size:11px;" onclick="cfgSave('告警')">保存告警配置</button>
+              </div>
+            </div>
+            <div class="tbl-wrap"><table class="cfg-tbl" style="min-width:700px;"><thead><tr><th>告警类型</th><th>阈值</th><th>通知渠道</th><th>负责人</th><th>启用</th></tr></thead><tbody id="acBody"></tbody></table></div>
+          </div>
+          <div style="margin-top:12px;font-size:11px;color:var(--ink-4);background:#F7F9FB;padding:10px 12px;border-radius:8px;">配置变更后对新产生的告警即时生效；历史告警仍按原规则归档。</div>
+        </div>
+      </div>
+    </div>
+  </div>

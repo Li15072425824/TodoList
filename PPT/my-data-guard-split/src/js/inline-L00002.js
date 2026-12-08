@@ -1,0 +1,1 @@
+window.onerror=function(m,u,l,c){document.title="JSERR:"+m+" @line "+l;};

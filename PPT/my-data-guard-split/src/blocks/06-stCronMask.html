@@ -1,0 +1,41 @@
+<div class="st-mask" id="stCronMask" onclick="if(event.target===this)stCloseCron()">
+  <div class="st-modal cron">
+    <div class="mh">
+      <span class="cn">定时任务配置</span>
+      <span class="en" id="stCronRule">—</span>
+      <span class="x" onclick="stCloseCron()">✕</span>
+    </div>
+    <div class="st-form">
+      <div>
+        <span class="f-lb" data-req>调度频率</span>
+        <div class="st-seg" id="stFreqSeg">
+          <span data-v="hour" onclick="stPickFreq('hour')">每小时</span>
+          <span class="on" data-v="day" onclick="stPickFreq('day')">每日</span>
+          <span data-v="week" onclick="stPickFreq('week')">每周</span>
+          <span data-v="month" onclick="stPickFreq('month')">每月</span>
+        </div>
+      </div>
+      <div class="st-2col">
+        <div id="stCronWeekWrap" style="display:none;">
+          <span class="f-lb" data-req>执行日</span>
+          <select id="stPeriod" onchange="stCronPreview()">
+            <option>周一</option><option>周二</option><option>周三</option><option>周四</option>
+            <option>周五</option><option>周六</option><option>周日</option>
+          </select>
+        </div>
+        <div id="stCronMonthWrap" style="display:none;">
+          <span class="f-lb" data-req>起始日期</span>
+          <input type="date" id="stDay" class="st-date" value="2026-11-08" onchange="stCronPreview()">
+        </div>
+        <div>
+          <span class="f-lb" data-req>执行时间</span>
+          <input type="time" id="stTime" value="07:00" oninput="stCronPreview()">
+        </div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn-ghost" onclick="stCloseCron()">取消</button>
+      <button class="btn-query" onclick="stSaveCron()">保存并开启</button>
+    </div>
+  </div>
+</div>

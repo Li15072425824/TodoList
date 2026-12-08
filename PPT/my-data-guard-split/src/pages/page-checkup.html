@@ -1,0 +1,120 @@
+<div class="page" id="page-checkup" data-page-node-id="FRoRK8BG67zG8atvEzvw8U">
+  <div class="app" data-page-node-id="YrtWjM5NisAeLQNW6rFU7a">
+    <aside class="sidebar"><div class="side-panel"></div></aside>
+    <div class="main" data-page-node-id="DqYkfdBBsJS3LsGYEYcYf6">
+      <header class="topbar"><div class="crumb">质量体检 <span style="color:var(--ink-4);">/</span> <b>体检记录</b></div><div class="tb-right"><div class="tb-ic" onclick="toast('配置（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><span>配置</span></div><div class="tb-ic" onclick="toast('帮助（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M6.3 6.2a1.8 1.8 0 1 1 2.6 1.7c-.6.3-.9.7-.9 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path><circle cx="8" cy="11.6" r=".9" fill="currentColor"></circle></svg><span>帮助</span></div><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+      <div class="content" data-page-node-id="A1hm43zyXFp85CNpPyHsa2">
+  <div class="tabbar">
+    <div class="tab on" id="ckTabRec" onclick="ckTab(this,'rec')">记录维度</div>
+    <div class="tab" id="ckTabAcc" onclick="ckTab(this,'acc')">表维度</div>
+  </div>
+
+  <!-- 体检记录 -->
+  <div id="ck-rec" style="margin-top:14px;">
+    <div class="card" style="padding:12px 16px;margin-bottom:12px;">
+      <div class="f-row">
+        <div class="f-item"><span class="f-lab">搜索表名</span><div class="filter-input"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.6" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"></circle><path d="M9.6 9.6 13 13" stroke="rgba(0,0,0,0.25)" stroke-width="1.5" stroke-linecap="round"></path></svg><input id="ckQ" placeholder="表名 / 中文名，如：工单" oninput="ckRecFilter()"></div></div>
+        <div class="f-item"><span class="f-lab">申请人</span><select class="filter-select" id="ckU" onchange="ckRecFilter()"><option>全部</option><option>马海容</option><option>王倩</option><option>陈晓东</option></select></div>
+        <div class="f-item" style="flex:0 0 auto;"><span class="f-lab">体检时间</span><input type="date" id="ckD1" class="ck-date" onchange="ckRecFilter()"><span style="color:var(--ink-4);margin:0 2px;">~</span><input type="date" id="ckD2" class="ck-date" onchange="ckRecFilter()"></div>
+        <button class="btn-query" style="height:32px;flex:none;" onclick="ckRecFilter()">查询</button>
+        <button class="btn-ghost" style="height:32px;flex:none;" onclick="ckRecClear()">清空</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;">
+      <div class="tbl-wrap"><table class="tbl ck-rec-tb" style="table-layout:fixed;">
+        <colgroup><col style="width:18%"><col style="width:8%"><col style="width:28%"><col style="width:15%"><col style="width:10%"><col style="width:9%"><col style="width:12%"></colgroup>
+        <thead><tr><th>体检ID</th><th>体检表个数</th><th>体检表名</th><th>体检时间</th><th>申请人</th><th>体检状态</th><th>体检报告</th></tr></thead>
+        <tbody id="ckRecRows">
+          <tr data-tbl="生产工单 bom快照 工艺路线 ods_plm_work_order ods_plm_bom_snapshot ods_plm_route" data-u="马海容" data-d="2026-11-10" onclick="ckOpenRpt('YJTJ20261110143025')"><td class="mono-cell">YJTJ20261110143025</td><td>3</td><td>生产工单、BOM 快照、工艺路线</td><td class="mono-cell">2026-11-10 14:30</td><td>马海容</td><td><span class="stt ok">已完成</span></td><td><span class="link" onclick="event.stopPropagation();ckOpenRpt('YJTJ20261110143025')">查看</span></td></tr>
+          <tr data-tbl="质检缺陷记录 ods_qms_defect_record" data-u="王倩" data-d="2026-11-09" onclick="ckOpenRpt('YJTJ20261109101533')"><td class="mono-cell">YJTJ20261109101533</td><td>1</td><td>质检缺陷记录</td><td class="mono-cell">2026-11-09 10:15</td><td>王倩</td><td><span class="stt ok">已完成</span></td><td><span class="link" onclick="event.stopPropagation();ckOpenRpt('YJTJ20261109101533')">查看</span></td></tr>
+          <tr data-tbl="设备台账 车型主数据 ods_mes_equipment dim_plm_vehicle_model" data-u="陈晓东" data-d="2026-11-08" onclick="toast('该体检进行中，报告生成后可查看')"><td class="mono-cell">YJTJ20261108164210</td><td>2</td><td>设备台账、车型主数据</td><td class="mono-cell">2026-11-08 16:42</td><td>陈晓东</td><td><span class="stt miss">进行中</span></td><td style="color:var(--ink-4);">—</td></tr>
+          <tr data-tbl="生产工单 工艺路线 bom快照 质检缺陷记录 设备台账 ods_plm_work_order ods_plm_route ods_plm_bom_snapshot ods_qms_defect_record ods_mes_equipment" data-u="马海容" data-d="2026-11-07" onclick="ckOpenRpt('YJTJ20261107112308')"><td class="mono-cell">YJTJ20261107112308</td><td>5</td><td>生产工单、工艺路线、BOM 快照、质检缺陷记录、设备台账</td><td class="mono-cell">2026-11-07 11:23</td><td>马海容</td><td><span class="stt ok">已完成</span></td><td><span class="link" onclick="event.stopPropagation();ckOpenRpt('YJTJ20261107112308')">查看</span></td></tr>
+          <tr data-tbl="车型主数据 dim_plm_vehicle_model" data-u="王倩" data-d="2026-11-05" onclick="ckOpenRpt('YJTJ20261105174902')"><td class="mono-cell">YJTJ20261105174902</td><td>1</td><td>车型主数据</td><td class="mono-cell">2026-11-05 17:49</td><td>王倩</td><td><span class="stt ok">已完成</span></td><td><span class="link" onclick="event.stopPropagation();ckOpenRpt('YJTJ20261105174902')">查看</span></td></tr>
+          <tr data-step="2" data-tbl="bom快照 质检缺陷记录 工艺路线 设备台账 ods_plm_bom_snapshot ods_qms_defect_record ods_plm_route ods_mes_equipment" data-u="马海容" data-d="2026-11-04" onclick="ckEditDraft('YJTJ20261104093015')"><td class="mono-cell">YJTJ20261104093015</td><td>4</td><td>BOM 快照、质检缺陷记录、工艺路线、设备台账</td><td class="mono-cell">2026-11-04 09:30</td><td>马海容</td><td><span class="stt wait">草稿</span></td><td><span class="link" onclick="event.stopPropagation();ckEditDraft('YJTJ20261104093015')">编辑</span></td></tr>
+          <tr id="ckRecEmpty" style="display:none;"><td colspan="7" style="text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;">未找到匹配的体检记录</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pagination" id="ckRecPager">
+            <span style="margin-right:auto;">共 <b id="ckRecPTotal">126</b> 条<b id="ckRecPCnt" style="display:none">126</b></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">每页显示 <select id="ckRecPSize" onchange="ckRecPgSize(+this.value)" style="height:26px;border:1px solid var(--line);border-radius:5px;padding:0 4px;font-size:12px;color:var(--ink);background:#fff;cursor:pointer;"><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select> 条</span>
+            <span id="ckRecPNav" style="display:inline-flex;gap:4px;align-items:center;"></span>
+            <span class="pg-pages" id="ckRecPPages">1 / 13 页</span>
+            <span class="pg-jump">到第 <input id="ckRecPJump" type="text" onkeydown="if(event.key===\'Enter\')ckRecPgJump()"> 页<button class="pg-ok" onclick="ckRecPgJump()">确定</button></span>
+          </div>
+      <div style="padding:9px 16px;font-size:10.5px;color:var(--ink-4);border-top:1px solid var(--line);">体检ID 生成规则：YJTJ + 时间戳（精确到秒）；点击「查看」进入报告明细页（分表 Tab + 六性字段明细，顶部可筛选，点击彩色数字下钻规则明细）</div>
+    </div>
+  </div>
+
+    <!-- 体检表维度（按表视角） -->
+  <div id="ck-acc" style="display:none;margin-top:14px;">
+    <div class="card" style="padding:12px 16px;margin-bottom:12px;">
+      <div class="f-row">
+        <div class="f-item"><span class="f-lab">搜索表名</span><div class="filter-input"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.6" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"></circle><path d="M9.6 9.6 13 13" stroke="rgba(0,0,0,0.25)" stroke-width="1.5" stroke-linecap="round"></path></svg><input id="ckTQ" placeholder="表名 / 中文名，如：工单" oninput="cktFilter()"></div></div>
+        <div class="f-item"><span class="f-lab">申请人</span><select class="filter-select" id="ckTU" onchange="cktFilter()"><option>全部</option><option>马海容</option><option>王倩</option><option>陈晓东</option></select></div>
+        <div class="f-item"><span class="f-lab">体检状态</span><select class="filter-select" id="ckTS" onchange="cktFilter()"><option>全部</option><option>已体检</option><option>进行中</option></select></div>
+        <button class="btn-query" style="height:32px;flex:none;" onclick="cktFilter()">查询</button>
+        <button class="btn-ghost" style="height:32px;flex:none;" onclick="cktClear()">清空</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;">
+      <div class="tbl-wrap"><table class="tbl" style="table-layout:fixed;">
+        <colgroup><col style="width:21%"><col style="width:6%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:12%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:7%"></colgroup>
+        <thead><tr><th class="th-sort" data-ft="表名" onclick="dgSortCol(this)">表名<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="质量等级" onclick="dgSortCol(this)">质量等级<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="规则通过率" onclick="dgSortCol(this)">规则通过率<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="规则总数" onclick="dgSortCol(this)" title="该表体检时配置的规则总数，点击数字查看规则清单">规则总数<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="表级异常" onclick="dgSortCol(this)">表级异常<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="字段级异常" onclick="dgSortCol(this)">字段级异常<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="最近体检时间" onclick="dgSortCol(this)">最近体检时间<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="申请人" onclick="dgSortCol(this)">申请人<span class="th-arrow">↕</span><span class="th-filter" onclick="event.stopPropagation();dgFilterCol(this)" title="按该列筛选"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z" fill="currentColor"></path></svg></span></th><th class="th-sort" data-ft="状态" onclick="dgSortCol(this)">状态<span class="th-arrow">↕</span><span class="th-filter" onclick="event.stopPropagation();dgFilterCol(this)" title="按该列筛选"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z" fill="currentColor"></path></svg></span></th><th class="th-sort" data-ft="所属体检记录" onclick="dgSortCol(this)">所属体检记录<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="报告" onclick="dgSortCol(this)">报告<span class="th-arrow">↕</span></th></tr></thead>
+        <tbody id="ckTblDimRows">
+          <tr data-tbl="ods_plm_work_order 生产工单" data-lv="ods" data-u="马海容" data-st="已体检" data-rid="YJTJ20261110143025" onclick="ckOpenTblRpt('YJTJ20261110143025','ods_plm_work_order')"><td><div class="sub" style="font-size:11.5px;color:var(--ink);font-weight:600;">生产工单</div><div class="en" style="font-family:var(--mono);font-size:10px;color:var(--ink-3);">ods_plm_work_order</div></td><td class="ck-dim-grade">—</td><td class="ck-dim-rate">—</td><td><span style="font-size:11.5px;color:var(--ink-3);" title="点击查看该表的体检规则清单"><span class="rk-num" onclick="event.stopPropagation();ckRuleView('ods_plm_work_order','生产工单','已体检')">21</span> 条</span></td><td class="ck-dim-tbad">—</td><td class="ck-dim-fbad">—</td><td class="mono-cell">2026-11-10 14:30</td><td>马海容</td><td><span class="stt ok">已体检</span></td><td class="mono-cell">YJTJ20261110143025</td><td><span class="link" onclick="event.stopPropagation();ckOpenTblRpt('YJTJ20261110143025','ods_plm_work_order')">查看</span></td></tr>
+          <tr data-tbl="ods_plm_bom_snapshot bom 快照" data-lv="ods" data-u="马海容" data-st="已体检" data-rid="YJTJ20261110143025" onclick="ckOpenTblRpt('YJTJ20261110143025','ods_plm_bom_snapshot')"><td><div class="sub" style="font-size:11.5px;color:var(--ink);font-weight:600;">BOM 快照</div><div class="en" style="font-family:var(--mono);font-size:10px;color:var(--ink-3);">ods_plm_bom_snapshot</div></td><td class="ck-dim-grade">—</td><td class="ck-dim-rate">—</td><td><span style="font-size:11.5px;color:var(--ink-3);" title="点击查看该表的体检规则清单"><span class="rk-num" onclick="event.stopPropagation();ckRuleView('ods_plm_bom_snapshot','BOM 快照','已体检')">18</span> 条</span></td><td class="ck-dim-tbad">—</td><td class="ck-dim-fbad">—</td><td class="mono-cell">2026-11-10 14:30</td><td>马海容</td><td><span class="stt ok">已体检</span></td><td class="mono-cell">YJTJ20261110143025</td><td><span class="link" onclick="event.stopPropagation();ckOpenTblRpt('YJTJ20261110143025','ods_plm_bom_snapshot')">查看</span></td></tr>
+          <tr data-tbl="ods_plm_route 工艺路线" data-lv="ods" data-u="马海容" data-st="已体检" data-rid="YJTJ20261110143025" onclick="ckOpenTblRpt('YJTJ20261110143025','ods_plm_route')"><td><div class="sub" style="font-size:11.5px;color:var(--ink);font-weight:600;">工艺路线</div><div class="en" style="font-family:var(--mono);font-size:10px;color:var(--ink-3);">ods_plm_route</div></td><td class="ck-dim-grade">—</td><td class="ck-dim-rate">—</td><td><span style="font-size:11.5px;color:var(--ink-3);" title="点击查看该表的体检规则清单"><span class="rk-num" onclick="event.stopPropagation();ckRuleView('ods_plm_route','工艺路线','已体检')">15</span> 条</span></td><td class="ck-dim-tbad">—</td><td class="ck-dim-fbad">—</td><td class="mono-cell">2026-11-10 14:30</td><td>马海容</td><td><span class="stt ok">已体检</span></td><td class="mono-cell">YJTJ20261110143025</td><td><span class="link" onclick="event.stopPropagation();ckOpenTblRpt('YJTJ20261110143025','ods_plm_route')">查看</span></td></tr>
+          <tr data-tbl="ods_qms_defect_record 质检缺陷记录" data-lv="ods" data-u="王倩" data-st="已体检" data-rid="YJTJ20261109101533" onclick="ckOpenTblRpt('YJTJ20261109101533','ods_qms_defect_record')"><td><div class="sub" style="font-size:11.5px;color:var(--ink);font-weight:600;">质检缺陷记录</div><div class="en" style="font-family:var(--mono);font-size:10px;color:var(--ink-3);">ods_qms_defect_record</div></td><td class="ck-dim-grade">—</td><td class="ck-dim-rate">—</td><td><span style="font-size:11.5px;color:var(--ink-3);" title="点击查看该表的体检规则清单"><span class="rk-num" onclick="event.stopPropagation();ckRuleView('ods_qms_defect_record','质检缺陷记录','已体检')">20</span> 条</span></td><td class="ck-dim-tbad">—</td><td class="ck-dim-fbad">—</td><td class="mono-cell">2026-11-09 10:15</td><td>王倩</td><td><span class="stt ok">已体检</span></td><td class="mono-cell">YJTJ20261109101533</td><td><span class="link" onclick="event.stopPropagation();ckOpenTblRpt('YJTJ20261109101533','ods_qms_defect_record')">查看</span></td></tr>
+          <tr data-tbl="ods_mes_equipment 设备台账" data-lv="ods" data-u="陈晓东" data-st="进行中" data-rid="YJTJ20261108164210" onclick="toast('该体检进行中，报告生成后可查看')"><td><div class="sub" style="font-size:11.5px;color:var(--ink);font-weight:600;">设备台账</div><div class="en" style="font-family:var(--mono);font-size:10px;color:var(--ink-3);">ods_mes_equipment</div></td><td class="ck-dim-grade">—</td><td class="ck-dim-rate">—</td><td><span style="font-size:11.5px;color:var(--ink-3);" title="点击查看该表的体检规则清单"><span class="rk-num" onclick="event.stopPropagation();ckRuleView('ods_mes_equipment','设备台账','进行中')">16</span> 条</span></td><td class="ck-dim-tbad">—</td><td class="ck-dim-fbad">—</td><td class="mono-cell">2026-11-08 16:42</td><td>陈晓东</td><td><span class="stt miss">进行中</span></td><td class="mono-cell">YJTJ20261108164210</td><td style="color:var(--ink-4);">—</td></tr>
+          <tr data-tbl="dim_plm_vehicle_model 车型主数据" data-lv="dim" data-u="王倩" data-st="已体检" data-rid="YJTJ20261105174902" onclick="ckOpenTblRpt('YJTJ20261105174902','dim_plm_vehicle_model')"><td><div class="sub" style="font-size:11.5px;color:var(--ink);font-weight:600;">车型主数据</div><div class="en" style="font-family:var(--mono);font-size:10px;color:var(--ink-3);">dim_plm_vehicle_model</div></td><td class="ck-dim-grade">—</td><td class="ck-dim-rate">—</td><td><span style="font-size:11.5px;color:var(--ink-3);" title="点击查看该表的体检规则清单"><span class="rk-num" onclick="event.stopPropagation();ckRuleView('dim_plm_vehicle_model','车型主数据','已体检')">38</span> 条</span></td><td class="ck-dim-tbad">—</td><td class="ck-dim-fbad">—</td><td class="mono-cell">2026-11-05 17:49</td><td>王倩</td><td><span class="stt ok">已体检</span></td><td class="mono-cell">YJTJ20261105174902</td><td><span class="link" onclick="event.stopPropagation();ckOpenTblRpt('YJTJ20261105174902','dim_plm_vehicle_model')">查看</span></td></tr>
+          <tr id="cktEmpty" style="display:none;"><td colspan="11" style="text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;">未找到匹配的体检表</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pagination" id="ckAccPager">
+            <span style="margin-right:auto;">共 <b id="ckAccPTotal">126</b> 条<b id="ckAccPCnt" style="display:none">126</b></span>
+            <span style="display:inline-flex;align-items:center;gap:5px;">每页显示 <select id="ckAccPSize" onchange="ckAccPgSize(+this.value)" style="height:26px;border:1px solid var(--line);border-radius:5px;padding:0 4px;font-size:12px;color:var(--ink);background:#fff;cursor:pointer;"><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select> 条</span>
+            <span id="ckAccPNav" style="display:inline-flex;gap:4px;align-items:center;"></span>
+            <span class="pg-pages" id="ckAccPPages">1 / 13 页</span>
+            <span class="pg-jump">到第 <input id="ckAccPJump" type="text" onkeydown="if(event.key===\'Enter\')ckAccPgJump()"> 页<button class="pg-ok" onclick="ckAccPgJump()">确定</button></span>
+          </div>
+      <div style="padding:9px 16px;font-size:10.5px;color:var(--ink-4);border-top:1px solid var(--line);">表维度：按「表」聚合历次体检结论；质量等级 / 规则通过率 / 表级·字段级异常与该表报告同源；点击「规则总数」数字查看规则清单，点击「查看」进入该表的报告明细页（点击六性数字可下钻规则明细）。</div>
+    </div>
+  </div>
+
+<!-- 表接入记录 -->
+  <div id="ck-req" style="display:none;margin-top:14px;">
+    <div class="card" style="padding:12px 16px;margin-bottom:12px;">
+      <div class="f-row">
+        <div class="f-item"><span class="f-lab">搜索表名</span><div class="filter-input"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.6" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"></circle><path d="M9.6 9.6 13 13" stroke="rgba(0,0,0,0.25)" stroke-width="1.5" stroke-linecap="round"></path></svg><input id="ckAQ" placeholder="表名，如 qms_defect_record" oninput="ckAccFilter()"></div></div>
+        <div class="f-item"><span class="f-lab">申请人</span><select class="filter-select" id="ckAA" onchange="ckAccFilter()"><option>全部</option><option>马海容</option><option>王倩</option><option>陈晓东</option></select></div>
+        <div class="f-item"><span class="f-lab">紧急程度</span><select class="filter-select" id="ckAU" onchange="ckAccFilter()"><option>全部</option><option>普通</option><option>紧急</option><option>特急</option></select></div>
+        <div class="f-item"><span class="f-lab">优先级</span><select class="filter-select" id="ckAP" onchange="ckAccFilter()"><option>全部</option><option>高</option><option>中</option><option>低</option></select></div>
+        <div class="f-item"><span class="f-lab">状态</span><select class="filter-select" id="ckAS" onchange="ckAccFilter()"><option>全部</option><option>需求提出</option><option>接入中</option><option>接入完成</option><option>已体检</option></select></div>
+        <div class="f-item" style="flex:0 0 auto;"><span class="f-lab">申请时间</span><input type="date" id="ckAD1" class="ck-date" onchange="ckAccFilter()"><span style="color:var(--ink-4);margin:0 2px;">~</span><input type="date" id="ckAD2" class="ck-date" onchange="ckAccFilter()"></div>
+        <span style="margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;">
+          <button class="btn-query" style="height:32px;flex:none;" onclick="ckAccFilter()">查询</button>
+          <button class="btn-ghost" style="height:32px;flex:none;" onclick="ckAccClear()">清空</button>
+        </span>
+      </div>
+    </div>
+    <div class="card" style="padding:0;">
+      <div class="tbl-wrap"><table class="tbl" style="table-layout:fixed;">
+        <colgroup><col style="width:8%"><col style="width:16%"><col style="width:9%"><col style="width:21%"><col style="width:10%"><col style="width:5%"><col style="width:6%"><col style="width:11%"><col style="width:8%"><col style="width:6%"></colgroup>
+        <thead><tr><th class="th-sort" data-ft="单号" onclick="dgSortCol(this)">单号<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="需求描述" onclick="dgSortCol(this)">需求描述<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="业务库" onclick="dgSortCol(this)">业务库<span class="th-arrow">↕</span><span class="th-filter" onclick="event.stopPropagation();dgFilterCol(this)" title="按该列筛选"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z" fill="currentColor"></path></svg></span></th><th class="th-sort" data-ft="数据表" onclick="dgSortCol(this)">数据表<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="期望实现时间" onclick="dgSortCol(this)">期望实现时间<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="优先级" onclick="dgSortCol(this)">优先级<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="紧急程度" onclick="dgSortCol(this)">紧急程度<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="状态" onclick="dgSortCol(this)">状态<span class="th-arrow">↕</span><span class="th-filter" onclick="event.stopPropagation();dgFilterCol(this)" title="按该列筛选"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z" fill="currentColor"></path></svg></span></th><th class="th-sort" data-ft="申请人" onclick="dgSortCol(this)">申请人<span class="th-arrow">↕</span></th><th class="th-sort" data-ft="跟进人" onclick="dgSortCol(this)">跟进人<span class="th-arrow">↕</span><span class="th-filter" onclick="event.stopPropagation();dgFilterCol(this)" title="按该列筛选"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z" fill="currentColor"></path></svg></span></th></tr></thead>
+        <tbody id="ckAccRows">
+          
+          
+          
+          
+          
+          
+          <tr id="ckAccEmpty" style="display:none;"><td colspan="10" style="text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;">未找到匹配的接入申请</td></tr>
+        </tbody>
+      </table></div>
+      <div style="padding:9px 16px;font-size:10.5px;color:var(--ink-4);border-top:1px solid var(--line);">状态流转：需求提出 → 接入中 → 接入完成（已接入）；已接入 / 已暂停不允许再次暂停，已申请（需求提出）、接入中支持暂停，暂停后支持再次启动流程，已结束（已体检）不可操作；已接入的表会展示在对应 Schema 的表清单中。</div>
+    </div>
+  </div>
+</div>
+      </div>
+    </div>
+</div>

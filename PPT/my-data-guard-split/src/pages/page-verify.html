@@ -1,0 +1,24 @@
+<div class="page" id="page-verify">
+    <div class="app">
+      <aside class="sidebar"><div class="side-panel"></div></aside>
+      <div class="main">
+        <header class="topbar"><div class="crumb">工单管理 <span style="color:var(--ink-4);">/</span> <b>复验记录</b></div><div class="tb-right"><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+        <div class="content">
+          <div class="sel-chips" style="margin:0 0 12px;">
+            <span class="filter-select on">全部复验 <b id="vfN">0</b></span>
+            <span style="margin-left:auto;font-size:11px;color:var(--ink-4);">工单处理完成后触发复验，复验通过则回写表质量分与规则命中率</span>
+          </div>
+          <div class="card" style="padding:0 14px 4px;">
+            <div style="display:flex;align-items:center;padding:12px 2px 10px;">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">复验记录</div>
+              <div style="margin-left:auto;font-size:11px;color:var(--ink-4);">复验口径：重跑关联规则，对比治理前后质量分</div>
+            </div>
+            <div class="tbl-wrap"><table class="tbl" style="min-width:900px;">
+              <thead><tr><th>工单号</th><th>问题表</th><th>归因方</th><th>处理结果</th><th>治理前分</th><th>治理后分</th><th>提升</th><th>复验结论</th><th>复验人 / 时间</th></tr></thead>
+              <tbody id="vfBody"><tr><td colspan="9" style="text-align:center;color:var(--ink-4);padding:24px;">暂无复验记录 · 工单处理完成后在此触发复验</td></tr></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

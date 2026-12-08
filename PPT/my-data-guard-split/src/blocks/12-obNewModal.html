@@ -1,0 +1,60 @@
+<div class="rl-modal" id="obNewModal" role="dialog" aria-modal="true">
+  <div class="hd"><b>新建规则</b><span class="x" onclick="obNewRuleClose()">✕</span></div>
+  <div class="bd">
+    <div class="rl-f">
+      <span class="l">规则来源<span class="rl-tip" title="规则来源决定可用的规则模板，并自动带出阈值与维度">i</span></span>
+      <select id="obNrSrc" onchange="obNewRuleSrc()">
+        <option>AI 生成</option><option>手工新增</option><option>规则库</option><option>需求文档</option>
+      </select>
+    </div>
+    <div class="rl-f">
+      <span class="l">规则名称<span class="rl-tip" title="规则名称即列表中的「规则描述」；可填写自定义描述">i</span></span>
+      <input id="obNrName" placeholder="例如：工单号唯一性校验">
+    </div>
+    <div class="rl-2col">
+      <div class="rl-f">
+        <span class="l">表名<span class="rl-tip" title="规则作用的数据表，默认当前查看的表">i</span></span>
+        <select id="obNrTbl"></select>
+      </div>
+      <div class="rl-f">
+        <span class="l">规则层级<span class="rl-tip" title="表级规则作用于整张表；字段级规则作用于单个字段">i</span></span>
+        <div class="rl-chips" id="obNrLvl">
+          <span data-k="t" class="on" onclick="obNrLvlPick('t')">表级</span>
+          <span data-k="f" onclick="obNrLvlPick('f')">字段级</span>
+        </div>
+      </div>
+    </div>
+    <div class="rl-f">
+      <span class="l">重要程度<span class="rl-tip" title="强规则：阻断下游任务；弱规则：仅告警不阻断">i</span></span>
+      <div class="rl-chips" id="obNrImp">
+        <span data-k="0" class="on" onclick="obNrImpPick(0)">弱规则</span>
+        <span data-k="1" onclick="obNrImpPick(1)">强规则</span>
+      </div>
+    </div>
+    <div id="obNrMore">
+      <div class="rl-f">
+        <span class="l">规则模板<span class="rl-tip" title="选择模板后自动带出阈值与所属维度">i</span></span>
+        <select id="obNrTpl" onchange="obNewRuleTpl()"></select>
+      </div>
+      <div class="rl-2col">
+        <div class="rl-f">
+          <span class="l">阈值配置<span class="rl-tip" title="规则命中阈值时的判定条件">i</span></span>
+          <input id="obNrThr" placeholder="例如：空值率 ≤ 1%">
+        </div>
+        <div class="rl-f">
+          <span class="l">维度<span class="rl-tip" title="维度由规则来源与模板自动识别">i</span></span>
+          <input id="obNrDim" readonly style="background:#F7F9FA;color:var(--ink-3);">
+        </div>
+      </div>
+    </div>
+    <div class="rl-f">
+      <span class="l">SQL<span class="rl-tip" title="可选：自定义校验 SQL；其余字段为必填项">i</span></span>
+      <textarea id="obNrSql" rows="2" placeholder="可选，例如：select count(*) from t where ..."></textarea>
+    </div>
+  </div>
+  <div class="mf">
+    <span style="font-size:10.5px;color:var(--ink-4);" id="obNrFoot">除 SQL 外均为必填项</span>
+    <button class="btn-ghost" onclick="obNewRuleClose()">取消</button>
+    <button class="btn-query" onclick="obNewRuleSave()">保存规则</button>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="st-mask" id="stCronAllMask" onclick="if(event.target===this)stCronAllClose()">
+  <div class="st-modal wide">
+    <div class="mh">
+      <span class="cn">一键开启定时监控</span>
+      <span class="en" id="stAllEn">全部表 · 可选统一或按表配置</span>
+      <span class="x" onclick="stCronAllClose()">✕</span>
+    </div>
+    <div class="st-form">
+      <div>
+        <span class="f-lb" data-req>配置方式</span>
+        <div class="st-seg" id="stAllMode">
+          <span data-v="same" class="on" onclick="stAllModePick('same')">统一配置</span>
+          <span data-v="each" onclick="stAllModePick('each')">按表分别配置</span>
+        </div>
+      </div>
+      <div id="stAllSame">
+        <div>
+          <span class="f-lb" data-req>调度频率</span>
+          <div class="st-seg" id="stAllFreq">
+            <span data-v="hour" onclick="stAllFreqPick('hour')">每小时</span>
+            <span data-v="day" class="on" onclick="stAllFreqPick('day')">每日</span>
+            <span data-v="week" onclick="stAllFreqPick('week')">每周</span>
+            <span data-v="month" onclick="stAllFreqPick('month')">每月</span>
+          </div>
+        </div>
+        <div class="st-2col">
+          <div id="stAllWeekWrap" style="display:none;"><span class="f-lb" data-req>执行日</span>
+            <select id="stAllPeriod" onchange="stAllPreview()">
+              <option>周一</option><option>周二</option><option>周三</option><option>周四</option>
+              <option>周五</option><option>周六</option><option>周日</option>
+            </select>
+          </div>
+          <div id="stAllMonthWrap" style="display:none;"><span class="f-lb" data-req>起始日期</span>
+            <input type="date" id="stAllDay" class="st-date" value="2026-11-08" onchange="stAllPreview()">
+          </div>
+          <div><span class="f-lb" data-req>执行时间</span><input type="time" id="stAllTime" value="07:00" oninput="stAllPreview()"></div>
+        </div>
+      </div>
+      <div id="stAllEach" style="display:none;">
+        <span class="f-lb" data-req>按表配置调度</span>
+        <div class="ck-rowbox" id="stAllRows"></div>
+      </div>
+      <div class="st-note" id="stAllPreview">cron 表达式 —</div>
+    </div>
+    <div class="mf">
+      <span id="stAllFoot" style="font-size:10.5px;color:var(--ink-4);"></span>
+      <button class="btn-ghost" onclick="stCronAllClose()">取消</button>
+      <button class="btn-query" onclick="stCronAllApply()">确定并开启</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="st-mask" id="reqMask" onclick="if(event.target===this)reqClose()">
+  <div class="st-modal req">
+    <div class="mh">
+      <span class="cn">提数据表接入需求</span>
+      <span class="en">未纳入中台的表 · 一次多表 / 跨多个业务库</span>
+      <span class="x" onclick="reqClose()">✕</span>
+    </div>
+    <div class="st-form">
+      <div>
+        <span class="f-lb" data-req>需求描述</span>
+        <textarea id="reqDesc" rows="2" placeholder="例如：MES 工单过程数据、PLM 变更记录需接入用于质量体检"></textarea>
+      </div>
+
+      <div class="rq-block">
+        <div class="rq-head">
+          <span class="f-lb">数据表清单 <i>（可一次提交多张表 / 跨多个业务库）</i></span>
+          <span class="rl-finfo rq-info" data-tip="· 每行对应一个业务库，同库下可填多张表，用逗号 / 分号 / 空格分隔&#10;· 需要跨业务库时，点「＋ 添加业务库」新增一行&#10;· 提交后按业务库进入接表需求记录，紧急需求自动飞书提醒开发" title="查看填写说明">i</span>
+          <span class="rq-sum" id="reqSum">0 个业务库 · 0 张表</span>
+        </div>
+        <div class="rq-thead"><span data-req>业务库</span><span data-req>数据表名称</span><span></span></div>
+        <div class="rq-rows" id="reqRows">
+          <div class="rq-row">
+            <select id="reqLib" class="rq-lib" onchange="reqLibFilter(this)">
+              <option value="">选择业务库</option>
+              <option value="ods_plm">ods_plm（PLM 生产库）</option>
+              <option value="ods_mes">ods_mes（MES 生产库）</option>
+              <option value="ods_qms">ods_qms（QMS 质量库）</option>
+              <option value="ods_srm">ods_srm（SRM 采购库）</option>
+              <option value="ods_wms">ods_wms（WMS 库存库）</option>
+              <option value="dim_plm">dim_plm（维表库）</option>
+            </select>
+            <input id="reqTbl" class="rq-tbl" placeholder="例如：mes_work_order_process，多个用逗号分隔">
+            <button type="button" class="rq-del" title="删除这一行" onclick="reqRmRow(this)">✕</button>
+          </div>
+        </div>
+        <button type="button" class="rq-add" onclick="reqAddRow()">＋ 添加业务库</button>
+      </div>
+
+      <div class="st-3col">
+        <div>
+          <span class="f-lb">期望实现时间</span>
+          <input type="date" id="reqEta" value="2026-11-25">
+        </div>
+        <div>
+          <span class="f-lb">优先级</span>
+          <div class="st-seg" id="reqPri">
+            <span data-v="高" onclick="reqPick('reqPri','高')">高</span>
+            <span class="on" data-v="中" onclick="reqPick('reqPri','中')">中</span>
+            <span data-v="低" onclick="reqPick('reqPri','低')">低</span>
+          </div>
+        </div>
+        <div>
+          <span class="f-lb">紧急程度</span>
+          <div class="st-seg" id="reqUrg">
+            <span class="on" data-v="普通" onclick="reqPick('reqUrg','普通')">普通</span>
+            <span data-v="紧急" onclick="reqPick('reqUrg','紧急')">紧急</span>
+            <span data-v="特急" onclick="reqPick('reqUrg','特急')">特急</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mf">
+      <span id="reqFoot">申请人：马海容</span>
+      <button class="btn-ghost" onclick="reqClose()">取消</button>
+      <button class="btn-query" onclick="reqSubmit()">提交需求</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="dw-mask" id="obRptMask" onclick="if(event.target===this)obRptClose()">
+  <div class="ob-rpt" role="dialog" aria-modal="true">
+    <div class="ob-rpt-hd">
+      <b id="obRptTitle">—</b>
+      <span class="stt ok">已完成</span>
+      <span class="link dw-x" onclick="obRptClose()">✕</span>
+    </div>
+    <div class="ob-rpt-bd" id="obRptBody"></div>
+    <div class="ob-rpt-ft">
+      <button class="btn-ghost" onclick="obRptClose()">关闭</button>
+      <button class="btn-query" onclick="obRptDetail()">查看详情 ›</button>
+    </div>
+  </div>
+</div>

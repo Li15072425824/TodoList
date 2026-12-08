@@ -1,0 +1,79 @@
+<div class="page" id="page-stdsvc">
+    <div class="app">
+<aside class="sidebar"><div class="side-panel"></div></aside>
+    <div class="main">
+      <header class="topbar"><div class="crumb">质量服务 <span style="color:var(--ink-4);">/</span> <b>标准服务</b></div><div class="tb-right"><div class="tb-ic" onclick="toast('配置（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg><span>配置</span></div><div class="tb-ic" onclick="toast('帮助（示例）')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"></circle><path d="M6.3 6.2a1.8 1.8 0 1 1 2.6 1.7c-.6.3-.9.7-.9 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path><circle cx="8" cy="11.6" r=".9" fill="currentColor"></circle></svg><span>帮助</span></div><div class="tb-bell" title="通知" onclick="toast('通知（示例）')"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 2a5 5 0 0 1 5 5v3l1.6 2.4H2.4L4 10V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M7.3 14.5a1.8 1.8 0 0 0 3.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg><span class="dot"></span></div><div class="tb-user" title="马海容 · 数据治理组（点击退出登录）" onclick="showPage('login');toast('已退出登录 · 演示环境');"><div class="ava dg-ava"></div><div><div class="nm">马海容</div><div class="rl">数据治理组</div></div></div></div></header>
+      <div class="content">
+<div id="paneStdApi" style="padding-top:12px;">
+              <div class="svc-wrap">
+                <div class="svc-stats">
+                  <div class="svc-stat"><div class="l">今日调用</div><div class="v">1,284</div></div>
+                  <div class="svc-stat"><div class="l">成功率</div><div class="v g">99.6%</div></div>
+                  <div class="svc-stat"><div class="l">平均响应</div><div class="v">23 ms</div></div>
+                  <div class="svc-stat"><div class="l">调用方</div><div class="v">6 个</div></div>
+                </div>
+                <div class="svc-sec-h">调用洞察 <span class="sub">近 7 天真实调用回流 · 驱动标准与规则优化</span></div>
+                <div class="svc-insight">
+                  <div class="svc-ins">
+                    <h4>TOP 被调用数据元 <span class="hint">近 7 天</span></h4>
+                    <div class="row"><span class="nm">de_gender_code<em>性别代码</em></span><span class="bar"><i style="width:100%"></i></span><span class="v"><b>412</b> 次</span></div>
+                    <div class="row"><span class="nm">de_uscc<em>统一社会信用代码</em></span><span class="bar"><i style="width:70%"></i></span><span class="v"><b>288</b> 次</span></div>
+                    <div class="row"><span class="nm">de_person_name<em>人员姓名</em></span><span class="bar"><i style="width:43%"></i></span><span class="v"><b>176</b> 次</span></div>
+                    <div class="foot-note">高调用数据元优先保障质量与更新时效</div>
+                  </div>
+                  <div class="svc-ins">
+                    <h4>TOP 被调用代码集 <span class="hint">近 7 天</span></h4>
+                    <div class="row"><span class="nm">cs_gb22611<em>性别代码</em></span><span class="bar"><i class="g" style="width:100%"></i></span><span class="v"><b>386</b> 次</span></div>
+                    <div class="row"><span class="nm">cs_region_code<em>行政区划</em></span><span class="bar"><i class="g" style="width:63%"></i></span><span class="v"><b>243</b> 次</span></div>
+                    <div class="row"><span class="nm">cs_gb12406<em>币种代码</em></span><span class="bar"><i class="g" style="width:41%"></i></span><span class="v"><b>158</b> 次</span></div>
+                    <div class="foot-note">代码集一次更新，查询与校验同步生效</div>
+                  </div>
+                  <div class="svc-ins">
+                    <h4>调用方健康度 <span class="hint">6 个调用方</span></h4>
+                    <div class="row"><span class="nm">PLM 系统</span><span class="bar"><i class="g" style="width:100%"></i></span><span class="v"><b>99.8%</b></span></div>
+                    <div class="row"><span class="nm">ERP 系统</span><span class="bar"><i class="g" style="width:98%"></i></span><span class="v"><b>98.1%</b></span></div>
+                    <div class="row"><span class="nm">MES 系统</span><span class="bar"><i class="a" style="width:89%"></i></span><span class="v"><b>89.3%</b></span></div>
+                    <div class="foot-note">MES 错误码集中为「标准版本未同步」，建议核查接入</div>
+                  </div>
+                </div>
+                <div class="svc-sec-h">接口清单 <span class="sub" id="svcApiCnt">共 4 个 · AppKey 鉴权</span><button class="svc-mini solid svc-add" onclick="svcAddApi()">＋ 新增接口</button></div>
+                <div class="svc-grid" id="svcApiGrid"></div>
+                <div class="svc-sec-h">调用凭证 <span class="sub">AppKey 鉴权 · 仅原型展示</span></div>
+                <div class="svc-key"><span style="font-size:11px;color:var(--ink-3)">AppKey</span><code id="stdAppKey">dg_live_7f3c9a21••••4e2b</code><button class="svc-mini" onclick="svcCopyKey('stdAppKey')">复制</button><button class="svc-mini" onclick="svcRotate('stdAppKey')">轮换</button><span style="font-size:10.5px;color:var(--ink-4)">上次轮换 2026-10-22</span></div>
+                <div class="svc-sec-h">接口调试 <span class="sub">左看调用样例 · 右做在线调试 · 返回为原型模拟数据</span></div>
+                <div class="svc-dbg">
+                  <div class="svc-test">
+                    <div class="hd">调用样例 <span style="font-weight:400;color:var(--ink-4);font-size:11px">　复制即可接入 · AppKey 走 Header 鉴权</span></div>
+                    <div class="bd one">
+                      <div class="dbg-row"><label>请求接口</label><div class="dbg-api"><span class="m get" id="stdSampleM">GET</span><code id="stdSamplePath">/data-elements</code></div></div>
+                      <div class="dbg-row"><label>请求样例</label><pre class="svc-sample" id="stdSampleCurl">curl -X GET "https://api.dataguard.local/v1/standards/data-elements?code=de_gender_code" \
+  -H "X-AppKey: dg_live_7f3c9a21••••4e2b"</pre></div>
+                      <div class="dbg-row"><label>参数说明</label>
+                        <table class="dbg-params"><thead><tr><th style="width:22%">参数</th><th style="width:16%">位置</th><th style="width:12%">必填</th><th>说明</th></tr></thead>
+                        <tbody id="stdSampleParams"><tr><td class="k">code</td><td>query</td><td>是</td><td>数据元编码，如 de_gender_code</td></tr></tbody></table>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="svc-test">
+                    <div class="hd">在线调试 <span style="font-weight:400;color:var(--ink-4);font-size:11px">　选择接口 → 填写入参 → 发送请求</span></div>
+                    <div class="bd one">
+                      <div class="dbg-row"><label>请求接口</label>
+                        <select id="stdTestApi" onchange="svcDbgPick(this.value,1)">
+                          <option value="std_de">GET /data-elements　数据元查询</option>
+                          <option value="std_cs">GET /code-sets/{code}/items　代码集值域</option>
+                          <option value="std_field">GET /fields/{field}/standard　字段反查标准</option>
+                          <option value="std_reg">GET /registries　标准登记清单</option>
+                        </select>
+                      </div>
+                      <div class="dbg-row"><label>入参（JSON）</label><textarea id="stdTestIn" rows="4">{"code":"de_gender_code"}</textarea></div>
+                      <div class="dbg-row"><button class="svc-mini solid" onclick="svcDbgSend()">发送请求</button><span class="dbg-tip">返回为模拟数据，不产生真实调用</span></div>
+                      <div class="dbg-row"><label>响应</label><pre id="stdTestOut">// 点击「发送请求」查看模拟响应</pre></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+      </div>
+    </div>
+  </div>
+</div>

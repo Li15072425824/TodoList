@@ -1,0 +1,148 @@
+
+/* ============================================================
+   DataGuard · 一键体检 步骤 4/5
+   一键沉淀规则 + 定时任务配置
+   ============================================================ */
+
+/* 步骤 4/5 与步骤 1 一致：外层不滚，左右面板内部滚动 */
+#page-onboard .wz-pane.on#opSettle,
+#page-onboard .wz-pane.on#opCron{overflow:hidden;display:flex;flex-direction:column;}
+
+/* ---------- 通用小节 ---------- */
+.st-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;}
+.st-kpis.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+.st-kpi{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#FDFEFE;min-width:0;}
+.st-kpi .v{
+  font-family:var(--mono);font-size:18px;font-weight:600;color:var(--primary-active);
+  line-height:1.2;letter-spacing:-.02em;
+}
+.st-kpi .v.gray{color:var(--ink-2);}
+.st-kpi .v.amber{color:var(--amber-deep);}
+.st-kpi .k{font-size:10.5px;color:var(--ink-4);margin-top:3px;white-space:nowrap;}
+
+.st-action{
+  display:flex;align-items:center;gap:12px;padding-top:13px;margin-top:14px;
+  border-top:1px solid var(--line-2);
+}
+.st-action .msg{font-size:10.5px;color:var(--ink-4);line-height:1.6;max-width:64%;}
+.st-action .btn-query{margin-left:auto;}
+
+.st-hint{
+  display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:9px;
+  background:#F7FAFF;border:1px solid #EDF3F3;font-size:11px;color:var(--ink-3);line-height:1.65;
+}
+.st-hint svg{width:14px;height:14px;color:var(--primary);flex:none;margin-top:1px;}
+
+/* ---------- 规则清单（左） ---------- */
+.st-filter{display:flex;gap:5px;padding:2px 12px 8px;flex-shrink:0;}
+.st-filter .f{
+  height:26px;padding:0 11px;border-radius:7px;border:1px solid var(--line);background:#fff;
+  font-size:11px;color:var(--ink-3);display:inline-flex;align-items:center;cursor:pointer;transition:.14s;
+  white-space:nowrap;
+}
+.st-filter .f:hover{border-color:var(--primary-line);color:var(--primary-active);}
+.st-filter .f.on{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary-active);font-weight:500;}
+.st-filter .f b{font-family:var(--mono);font-weight:600;font-size:10px;margin-left:4px;color:inherit;opacity:.75;}
+
+.st-ghead{
+  display:flex;align-items:center;gap:7px;padding:8px 9px 6px;margin-top:2px;
+  font-size:11px;font-weight:600;color:var(--ink-2);
+}
+.st-ghead .en{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);font-weight:500;}
+.st-ghead .cnt{margin-left:auto;font-size:10px;color:var(--ink-4);}
+
+.st-row{
+  display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border-radius:8px;
+  cursor:pointer;position:relative;transition:background .13s;
+}
+.st-row:hover{background:#F6F9FF;}
+.st-row.on{background:var(--primary-soft);}
+.st-row.on:before{
+  content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--primary);
+}
+.st-row .chk{
+  width:14px;height:14px;border-radius:4px;border:1.4px solid #CDD6D6;background:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;transition:.14s;
+}
+.st-row .chk svg{width:9px;height:9px;color:#fff;opacity:0;}
+.st-row.on .chk{background:var(--primary);border-color:var(--primary);}
+.st-row.on .chk svg{opacity:1;}
+.st-row .body{flex:1;min-width:0;line-height:1.4;}
+.st-row .nm{font-size:11.5px;font-weight:500;color:var(--ink);display:block;}
+.st-row.on .nm{color:var(--primary-active);font-weight:600;}
+.st-row .meta{display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap;}
+.st-row .thr{font-family:var(--mono);font-size:10px;color:var(--ink-4);}
+
+.st-flag{
+  font-size:9.5px;line-height:15px;padding:0 5px;border-radius:4px;flex:none;white-space:nowrap;
+}
+.st-flag.t{background:#EEF7F6;color:#127F80;}
+.st-flag.f{background:#F1ECFB;color:#6A4BB5;}
+.st-flag.dup{background:#FCF2E2;color:var(--amber-deep);}
+.st-flag.lv-s{background:#FDECEA;color:var(--red-deep);}
+.st-flag.lv-w{background:#F1F4FA;color:var(--ink-3);}
+
+/* ---------- 沉淀配置 ---------- */
+.st-preview .tbl th{padding:8px 10px;font-size:10.5px;}
+.st-preview .tbl td{padding:9px 10px;font-size:11.5px;}
+.st-preview .num{font-family:var(--mono);text-align:center;}
+
+/* 结果态 */
+.st-result-head{
+  display:flex;align-items:center;gap:12px;
+}
+.st-result-head .ok{
+  width:38px;height:38px;border-radius:50%;background:#E8F6EE;color:var(--green-deep);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.st-result-head .ok svg{width:19px;height:19px;}
+.st-result-head h3{font-size:15px;font-weight:600;color:var(--ink);}
+.st-result-head p{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.6;}
+
+/* ---------- 定时任务 ---------- */
+.st-name-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.st-name-input{
+  height:32px;border:1px solid var(--line);border-radius:8px;padding:0 10px;
+  font-size:14px;font-weight:600;color:var(--ink);font-family:inherit;min-width:300px;flex:1;
+  background:#fff;
+}
+.st-name-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,165,165,.1);outline:none;}
+
+.st-cron{
+  display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:9px;
+  background:#F7FAFF;border:1px dashed #DDE8E8;
+}
+.st-cron .expr{font-family:var(--mono);font-size:12px;color:var(--primary-active);font-weight:500;}
+.st-cron .txt{font-size:11px;color:var(--ink-3);}
+.st-cron .next{margin-left:auto;font-size:10.5px;color:var(--ink-4);white-space:nowrap;}
+
+.st-week{display:none;}
+.st-week.show{display:inline-flex;gap:5px;flex-wrap:wrap;}
+
+.st-switch{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;font-size:11.5px;color:var(--ink-2);}
+.st-switch i{
+  width:30px;height:17px;border-radius:99px;background:#DCE3E3;position:relative;transition:.16s;flex:none;
+}
+.st-switch i:after{
+  content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 2px rgba(20,28,33,.18);transition:.16s;
+}
+.st-switch.on i{background:var(--primary);}
+.st-switch.on i:after{left:15px;}
+
+.st-task-empty{
+  padding:26px 16px;text-align:center;border:1px dashed #DCE4E4;border-radius:10px;
+  font-size:11.5px;color:var(--ink-4);line-height:1.7;background:#FCFDFF;
+}
+.st-task-table .tbl th{font-size:10.5px;padding:8px 10px;}
+.st-task-table .tbl td{font-size:11.5px;padding:9px 10px;}
+
+/* 只读规则树（定时任务左侧） */
+.st-nodes{padding:0 12px 10px;}
+.st-node{
+  display:flex;align-items:center;gap:8px;padding:7px 2px;font-size:11px;color:var(--ink-3);
+}
+.st-node .dot2{width:4px;height:4px;border-radius:50%;background:#C9D6D6;flex:none;}
+.st-node .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);}
+.st-node .c{font-family:var(--mono);font-size:10px;color:var(--ink-4);flex:none;}
+
