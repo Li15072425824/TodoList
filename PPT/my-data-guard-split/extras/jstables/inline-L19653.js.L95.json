@@ -1,0 +1,17 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "vd-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "theadRaw": "<thead><tr><th>字段</th><th>数据元 / 标准</th><th>样例值</th><th>校验规则</th><th>违规说明</th></tr></thead>",
+ "name": "inline-L19653.js.L95",
+ "source": "src/js/inline-L19653.js"
+}

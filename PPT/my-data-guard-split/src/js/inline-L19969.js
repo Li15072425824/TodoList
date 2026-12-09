@@ -44,7 +44,7 @@
         +'<div class="cfg-row"><span class="lb">升级策略</span><div class="val">P0 超 SLA 2h 自动升级至负责人</div></div>'
         +'<div class="cfg-row"><span class="lb">静默时段</span><div class="val">周末 00:00-08:00 仅记录不推送</div></div></div>'
         +'<div class="cfg-sec"><h4>告警规则 · '+ALERT_CFG.length+' 条</h4>'
-        +'<table class="cfg-tbl"><thead><tr><th>告警类型</th><th>阈值</th><th>通知渠道</th><th>负责人</th><th>启用</th></tr></thead><tbody>'
+        +DGTable.head({"mode":"struct","attrs":[["class","cfg-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"theadRaw":"<thead><tr><th>告警类型</th><th>阈值</th><th>通知渠道</th><th>负责人</th><th>启用</th></tr></thead>"})
         +ALERT_CFG.map(function(a,i){return '<tr><td><b>'+a.n+'</b></td><td>'+a.thr+'</td><td>'+a.ch+'</td><td>'+a.owner+'</td><td><span class="sw'+(a.on?' on':'')+'" onclick="cfgToggle(\'alert\','+i+',this)"></span></td></tr>';}).join('')
         +'</tbody></table></div>'
         +'<div class="tk-btns"><button class="tk-btn" onclick="cfgClose()">取消</button><button class="tk-btn solid" onclick="cfgSave(\'告警\')">保存告警配置</button></div>';
@@ -55,7 +55,7 @@
         +'<div class="cfg-row"><span class="lb">复验要求</span><div class="val">工单完成后必须复验通过方可关闭</div></div>'
         +'<div class="cfg-row"><span class="lb">成效回流</span><div class="val">复验通过后自动回写表质量分与规则命中率</div></div></div>'
         +'<div class="cfg-sec"><h4>分派规则 · '+TICKET_CFG.length+' 条</h4>'
-        +'<table class="cfg-tbl"><thead><tr><th>问题类型</th><th>分派给</th><th>SLA</th><th>优先级</th><th>自动建单</th></tr></thead><tbody>'
+        +DGTable.head({"mode":"struct","attrs":[["class","cfg-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"theadRaw":"<thead><tr><th>问题类型</th><th>分派给</th><th>SLA</th><th>优先级</th><th>自动建单</th></tr></thead>"})
         +TICKET_CFG.map(function(a,i){return '<tr><td><b>'+a.n+'</b></td><td>'+a.assign+'</td><td>'+a.sla+'</td><td>'+a.pri+'</td><td><span class="sw'+(a.auto?' on':'')+'" onclick="cfgToggle(\'ticket\','+i+',this)"></span></td></tr>';}).join('')
         +'</tbody></table></div>'
         +'<div class="tk-btns"><button class="tk-btn" onclick="cfgClose()">取消</button><button class="tk-btn solid" onclick="cfgSave(\'工单\')">保存工单配置</button></div>';

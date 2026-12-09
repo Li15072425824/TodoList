@@ -1,0 +1,33 @@
+{
+ "name": "page-ticketcfg-00",
+ "source": "pages/page-ticketcfg.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "cfg-tbl"
+  ],
+  [
+   "style",
+   "min-width:700px;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "",
+  "post": ""
+ },
+ "body": "<tbody id=\"tcBody\"></tbody>",
+ "open": " class=\"cfg-tbl\" style=\"min-width:700px;\"",
+ "inner": "<thead><tr><th>问题类型</th><th>分派给</th><th>SLA</th><th>优先级</th><th>自动建单</th></tr></thead><tbody id=\"tcBody\"></tbody>",
+ "cls": "cfg-tbl",
+ "style": "min-width:700px;",
+ "head": [
+  "问题类型",
+  "分派给",
+  "SLA",
+  "优先级",
+  "自动建单"
+ ]
+}

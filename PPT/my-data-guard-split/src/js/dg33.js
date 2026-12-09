@@ -205,7 +205,7 @@
       ['RK-20261110-0033','—','更新时延超出 SLA 阈值']
     ]};
     var np=Math.ceil(b.rows.length/PGS)||1,cur=Math.min(PG[key]||0,np-1);PG[key]=cur;
-    var h='<table><thead><tr>'+b.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+    var h=DGTable.head({"mode":"struct","attrs":[],"seams":{"pre":"","mid1":"","mid2":"<thead><tr>"}})+b.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
     b.rows.slice(cur*PGS,(cur+1)*PGS).forEach(function(r){
       h+='<tr>'+r.map(function(v,i){return '<td'+(i===0?' style="font-family:var(--mono)"':'')+(i===r.length-1?' class="rd-iss"':'')+'>'+esc(v)+'</td>';}).join('')+'</tr>';
     });
@@ -302,10 +302,7 @@
     }).join('');
     return '<div class="rr-sec-t">表维度明细<span>未通过规则按六性维度分类统计；点击「查看明细」下钻到字段维度规则与异常样本</span></div>'
       +'<div class="tbl-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;">'
-      +'<table class="tbl rr-tb2" style="table-layout:fixed;">'
-      +'<colgroup><col style="width:13.6%"><col style="width:23.4%"><col style="width:9.7%"><col style="width:8.8%"><col style="width:10.7%"><col style="width:19.5%"><col style="width:14.3%"></colgroup>'
-      +'<thead><tr><th>表名（中文）</th><th>英文名</th><th>规则通过数</th><th>规则数</th><th>规则通过率</th><th>未通过规则分类个数</th><th>查看明细</th></tr></thead>'
-      +'<tbody>'+rows+'</tbody></table></div>';
+      +DGTable.head({"mode":"struct","attrs":[["class","tbl rr-tb2"],["style","table-layout:fixed;"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"colRaw":"<colgroup><col style=\"width:13.6%\"><col style=\"width:23.4%\"><col style=\"width:9.7%\"><col style=\"width:8.8%\"><col style=\"width:10.7%\"><col style=\"width:19.5%\"><col style=\"width:14.3%\"></colgroup>","theadRaw":"<thead><tr><th>表名（中文）</th><th>英文名</th><th>规则通过数</th><th>规则数</th><th>规则通过率</th><th>未通过规则分类个数</th><th>查看明细</th></tr></thead>"})+rows+'</tbody></table></div>';
   };
 })();
 /* v33p · 字段明细：六性数据 / 排序 / 规则抽屉 */
@@ -729,7 +726,7 @@
   }
   function xBody(key){
     var b=badRows(key),np=Math.ceil(b.rows.length/PGS)||1,cur=Math.min(PG[key]||0,np-1);PG[key]=cur;
-    var h='<table><thead><tr>'+b.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+    var h=DGTable.head({"mode":"struct","attrs":[],"seams":{"pre":"","mid1":"","mid2":"<thead><tr>"}})+b.cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
     b.rows.slice(cur*PGS,(cur+1)*PGS).forEach(function(r){
       h+='<tr>'+r.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';
     });
@@ -927,7 +924,7 @@
   }
   function xBody(key){
     var b=badRows(key),np=Math.ceil(b.rows.length/PGS)||1,cur=Math.min(PG[key]||0,np-1);PG[key]=cur;
-    var h='<table><thead><tr>'+b.cols.map(function(c){return'<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+    var h=DGTable.head({"mode":"struct","attrs":[],"seams":{"pre":"","mid1":"","mid2":"<thead><tr>"}})+b.cols.map(function(c){return'<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
     b.rows.slice(cur*PGS,(cur+1)*PGS).forEach(function(r){
       h+='<tr>'+r.map(function(v){return'<td>'+esc(v)+'</td>';}).join('')+'</tr>';
     });

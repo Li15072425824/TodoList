@@ -92,7 +92,7 @@
       +'<div class="it"><div class="l">通过 / 违规</div><div class="v"><span style="color:#0F6E56;">'+passed+'</span> / <span class="'+(violations.length?'bad':'')+'">'+violations.length+'</span></div></div>'
       +'<div class="it"><div class="l">引用标准</div><div class="v" style="font-size:11px;line-height:1.6;">'+resp.data.standards.map(function(x){return '<span class="vd-cat">'+esc(x)+'</span>';}).join(' ')+'</div></div>'
       +'</div></div>'
-      +(violations.length?'<table class="vd-tbl"><thead><tr><th>字段</th><th>数据元 / 标准</th><th>样例值</th><th>校验规则</th><th>违规说明</th></tr></thead><tbody>'
+      +(violations.length?DGTable.head({"mode":"struct","attrs":[["class","vd-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"theadRaw":"<thead><tr><th>字段</th><th>数据元 / 标准</th><th>样例值</th><th>校验规则</th><th>违规说明</th></tr></thead>"})
         +violations.map(function(v){return '<tr><td><b>'+v.field+'</b></td><td>'+esc(v.name)+' <span class="vd-cat">'+esc(v.std)+'</span></td><td><code>'+esc(v.value)+'</code></td><td>'+esc(v.rule)+'</td><td class="bad">'+esc(v.msg)+'</td></tr>';}).join('')
         +'</tbody></table>':'<div style="font-size:11.5px;color:#0F6E56;padding:8px 0;">✓ 全部字段符合引用标准约束</div>')
       +'<pre id="vdResult" style="display:none;">'+esc(JSON.stringify(resp,null,2))+'</pre>';

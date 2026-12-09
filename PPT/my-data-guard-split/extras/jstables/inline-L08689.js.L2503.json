@@ -1,0 +1,18 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "rpt-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody><tr><td>强规则（阻断）</td><td class=\"num\">"
+ },
+ "colRaw": "<colgroup><col style=\"width:17%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:9%\"><col style=\"width:10%\"><col style=\"width:48%\"></colgroup>",
+ "theadRaw": "<thead><tr><th>规则强度</th><th>总数</th><th>通过</th><th>未通过</th><th>通过率</th><th>执行说明</th></tr></thead>",
+ "name": "inline-L08689.js.L2503",
+ "source": "src/js/inline-L08689.js"
+}

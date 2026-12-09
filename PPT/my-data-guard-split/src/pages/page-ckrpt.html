@@ -25,24 +25,7 @@
           <div id="ckKpiRow" style="display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 12px;"></div>
           <div id="ckRptTabs" style="display:none;margin:2px 0 10px;"></div>
           <div class="tbl-wrap">
-            <table class="tbl ftbl" id="ckTbl" style="table-layout:fixed;">
-              <colgroup><col style="width:24%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>
-              <thead>
-                <tr>
-                  <th class="fd-sort" data-k="name" onclick="ckSort('name')">字段名<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="null" onclick="ckSort('null')" title="空值率（完整性维度未通过占比）">空值率<span class="sarrow">↕</span></th>
-                  <th class="fd-sort act" data-k="rate" title="默认按规则通过率升序（低的在前）" onclick="ckSort('rate')">规则通过率<span class="sarrow">↑</span></th>
-                  <th class="fd-sort" data-k="pass" onclick="ckSort('pass')" title="规则通过数">规则通过数<span class="sarrow">↕</span></th><th class="fd-sort" data-k="tot" onclick="ckSort('tot')" title="规则总数">规则总数<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="dim:准确性" onclick="ckSort('dim:准确性')">准确性<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="dim:完整性" onclick="ckSort('dim:完整性')">完整性<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="dim:一致性" onclick="ckSort('dim:一致性')">一致性<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="dim:及时性" onclick="ckSort('dim:及时性')">及时性<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="dim:唯一性" onclick="ckSort('dim:唯一性')">唯一性<span class="sarrow">↕</span></th>
-                  <th class="fd-sort" data-k="dim:有效性" onclick="ckSort('dim:有效性')">有效性<span class="sarrow">↕</span></th>
-                </tr>
-              </thead>
-              <tbody id="ckTbody"></tbody>
-            </table>
+            <!--@@DG-TABLE:tables/page-ckrpt-00.json@@-->
           </div>
           <div style="display:flex;align-items:center;padding:10px 2px 4px;font-size:11px;color:var(--ink-4);">
             <span>共 <span id="ckTotF">0</span> 字段 · 当前筛选 <span id="ckShowF">0</span> 条</span>

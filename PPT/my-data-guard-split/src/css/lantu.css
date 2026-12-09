@@ -55,7 +55,7 @@ body{
 .sidebar{width:216px;background:#fff;border-right:1px solid var(--line);}
 .topbar{height:56px;background:#fff;border-bottom:1px solid var(--line);padding:0 22px;}
 .topbar .crumb{font-size:12.5px;color:var(--ink-3);}
-.topbar .crumb b{color:var(--ink);font-weight:600;}
+
 .topbar .tb-ic{border-radius:8px;color:var(--ink-2);}
 .topbar .tb-ic:hover{background:#F3F5F8;color:var(--primary);}
 .topbar .tb-bell:hover{background:#F3F5F8;}
@@ -72,7 +72,7 @@ body{
 .logo-area .t{color:var(--ink);font-size:14.5px;font-weight:700;letter-spacing:.01em;line-height:1.15;}
 .logo-area .t small{font-size:9.5px;color:var(--ink-4);font-weight:400;margin-top:1px;letter-spacing:.02em;}
 .logo-area .collapse{color:var(--ink-4);}
-.logo-area .collapse:hover{color:var(--primary);}
+
 .side-search{padding:10px 12px 6px;}
 .side-search .box{height:32px;background:#F4F6FA;border-radius:8px;}
 .side-search .box:focus-within{background:#fff;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,165,165,.10);}
@@ -196,7 +196,7 @@ select.filter-select,select.ob-inp{padding-right:6px;}
 .wz-step .lb{font-size:12.5px;color:var(--ink-4);}
 .wz-step .lb small{font-size:10.5px;color:var(--ink-4);opacity:.9;margin-top:2px;}
 .wz-step.on .num{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(15,165,165,.28);}
-.wz-step.on .lb{color:var(--ink);font-weight:600;}
+
 .wz-step.on .lb small{color:var(--ink-3);}
 .wz-step.done .num{background:var(--primary-soft);color:var(--primary-active);}
 .wz-line{background:var(--line);height:1px;}

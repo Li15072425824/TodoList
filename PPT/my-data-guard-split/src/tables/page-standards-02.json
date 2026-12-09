@@ -1,0 +1,35 @@
+{
+ "name": "page-standards-02",
+ "source": "pages/page-standards.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl tpl-tbl"
+  ],
+  [
+   "style",
+   "min-width:1010px;table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n                    ",
+  "mid1": "\r\n                    ",
+  "mid2": "\r\n                    ",
+  "post": "\r\n                  "
+ },
+ "body": "<tbody><tr><td class=\"tname\"><b>个人基本信息分类与代码 · 人的性别代码</b><span>GB/T 2261.1-2003</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2003-01 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-06-12</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>法人和其他组织统一社会信用代码</b><span>GB 32100-2015</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2015-10 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-06-12</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>中华人民共和国行政区划代码</b><span>GB/T 2260-2007</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2007-04 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-07-03</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>中华人民共和国机动车号牌</b><span>GA 36-2018</span></td><td><span style=\"font-size:11px;font-weight:600;color:#0B8A8A;\">行业标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2018-01 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-07-03</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>表示货币和资金的代码</b><span>GB/T 12406-2022</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2022-11 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-08-20</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>车型主数据编码规范</b><span>Q/VOYAH 012-2025</span></td><td><span style=\"font-size:11px;font-weight:600;color:#047857;\">企业标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2025-03 发布</span></td><td class=\"num\">2</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-09-15</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>客户主数据管理规范</b><span>Q/VOYAH 018-2025</span></td><td><span style=\"font-size:11px;font-weight:600;color:#047857;\">企业标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2025-10 发布</span></td><td class=\"num\">0</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2026-10-28</span></td><td><span class=\"st confirm\">草稿</span></td></tr>\r\n                    </tbody>",
+ "open": " class=\"tbl tpl-tbl\" style=\"min-width:1010px;table-layout:fixed;\"",
+ "inner": "\r\n                    <colgroup><col style=\"width:46.5%\"><col style=\"width:7.9%\"><col style=\"width:14.9%\"><col style=\"width:7.9%\"><col style=\"width:14.9%\"><col style=\"width:7.9%\"></colgroup>\r\n                    <thead><tr>\r\n                      <th>标准名称 / 标准编号</th><th>标准类型</th><th>发布 / 实施</th><th>解构代码集</th><th>登记时间</th><th>状态</th>\r\n                    </tr></thead>\r\n                    <tbody><tr><td class=\"tname\"><b>个人基本信息分类与代码 · 人的性别代码</b><span>GB/T 2261.1-2003</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2003-01 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-06-12</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>法人和其他组织统一社会信用代码</b><span>GB 32100-2015</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2015-10 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-06-12</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>中华人民共和国行政区划代码</b><span>GB/T 2260-2007</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2007-04 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-07-03</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>中华人民共和国机动车号牌</b><span>GA 36-2018</span></td><td><span style=\"font-size:11px;font-weight:600;color:#0B8A8A;\">行业标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2018-01 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-07-03</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>表示货币和资金的代码</b><span>GB/T 12406-2022</span></td><td><span style=\"font-size:11px;font-weight:600;color:var(--primary);\">国家标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2022-11 实施</span></td><td class=\"num\">1</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-08-20</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>车型主数据编码规范</b><span>Q/VOYAH 012-2025</span></td><td><span style=\"font-size:11px;font-weight:600;color:#047857;\">企业标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2025-03 发布</span></td><td class=\"num\">2</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2025-09-15</span></td><td><span class=\"st ok\">已发布</span></td></tr><tr><td class=\"tname\"><b>客户主数据管理规范</b><span>Q/VOYAH 018-2025</span></td><td><span style=\"font-size:11px;font-weight:600;color:#047857;\">企业标准</span></td><td><span style=\"font-size:11.5px;color:var(--ink-2);\">2025-10 发布</span></td><td class=\"num\">0</td><td><span style=\"font-size:11.5px;color:var(--ink-3);\">2026-10-28</span></td><td><span class=\"st confirm\">草稿</span></td></tr>\r\n                    </tbody>\r\n                  ",
+ "cls": "tbl tpl-tbl",
+ "style": "min-width:1010px;table-layout:fixed;",
+ "cols": [
+  "46.5%",
+  "7.9%",
+  "14.9%",
+  "7.9%",
+  "14.9%",
+  "7.9%"
+ ],
+ "theadRaw": "<thead><tr>\r\n                      <th>标准名称 / 标准编号</th><th>标准类型</th><th>发布 / 实施</th><th>解构代码集</th><th>登记时间</th><th>状态</th>\r\n                    </tr></thead>"
+}

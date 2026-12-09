@@ -83,9 +83,37 @@ def score(pages, scripts, styles, ptxt, jtxt, ctxt):
     return res
 
 
+def table_index():
+    """tables/*.json → (文件名, 摘要)；摘要取 id / class / 表头首列，方便肉眼定位。"""
+    d, out = os.path.join(SRC, 'tables'), []
+    if not os.path.isdir(d):
+        return out
+    for n in sorted(os.listdir(d)):
+        if not n.endswith('.json'):
+            continue
+        s = json.load(open(os.path.join(d, n), encoding='utf-8'))
+        bits = [n[:-5]]
+        for k, v in s.get('attrs') or []:
+            if k == 'id' and v:
+                bits.append('#' + v)
+            elif k == 'class' and v:
+                bits.append('.' + v.replace(' ', '.'))
+        if s.get('head'):
+            bits.append('表头「%s…」' % ' '.join(str(s['head'][0]).split())[:16])
+        elif s.get('theadRaw'):
+            m = re.search(r'<th[^>]*>([\s\S]{1,40})</th>', s['theadRaw'])
+            if m:
+                txt = ' '.join(re.sub(r'<[^>]+>', '', m.group(1)).split())[:16]
+                if txt:
+                    bits.append('表头「%s…」' % txt)
+        out.append((n, ' · '.join(bits)))
+    return out
+
+
 def render(meta, files, pages, scripts, styles, blocks, res):
     idx_lines = files['index.html']['lines'] if 'index.html' in files else read(
         os.path.join(SRC, 'index.html')).count('\n') + 1
+    tables = table_index()
     L = ['# DataGuard 原型 · 改动定位速查', '',
          '> `lookup.py` 自动生成。要改哪页就读下面那一行的文件，**不要通读 `src/index.html`**（它只有 %d 行骨架+标记）。'
          % idx_lines, '']
@@ -107,8 +135,14 @@ def render(meta, files, pages, scripts, styles, blocks, res):
     for b in blocks:
         t = files[b].get('title', '')
         L.append('- `src/%s` — %d行%s' % (b, files[b]['lines'], (' · ' + t) if t else ''))
+    L += ['', '## 表格（规格在独立 JSON，页面里只有一行指令）']
+    for tbl_name, meta in tables:
+        L.append('- `src/tables/%s` — %s' % (tbl_name, meta))
+    L += ['', '> 改表头/列宽/整表样式 → 改 `src/tables/*.json`；',
+          '> 改行动态逻辑 → 改对应页面的 JS；组件 API 见 `README.md`「表格公共组件」。', '']
     L += ['', '## 全局', '- 入口壳 `src/index.html` — %d行' % idx_lines,
-          '- 全量清单 `manifest.json`（每片段的源行号/行数/字节数/标题）', '']
+          '- 全量清单 `manifest.json`（每片段的源行号/行数/字节数/标题）',
+          '- 表格组件 `extras/js/dg-table.js`（运行时 DGTable）/ 渲染器 `dg_table.py`', '']
     return '\n'.join(L)
 
 
@@ -144,11 +178,20 @@ def main():
             n = ctxt[s].lower().count(kw)
             if n:
                 hits.append((n, s))
+        tdir = os.path.join(SRC, 'tables')
+        if os.path.isdir(tdir):
+            for n in sorted(os.listdir(tdir)):
+                if n.endswith('.json'):
+                    c = read(os.path.join(tdir, n)).lower().count(kw)
+                    if c:
+                        hits.append((c, 'tables/' + n))
         if not hits:
             print('无命中：', kw)
             return
         for n, f in sorted(hits, key=lambda x: -x[0])[:12]:
-            print('%5d×  src/%s  %s' % (n, f, files[f].get('title', '')))
+            meta = files.get(f) or {}
+            print('%5d×  src/%s  %s' % (n, f, meta.get('title', '') or
+                                        ('表格 spec' if f.startswith('tables/') else '')))
         return
 
     with open(OUT, 'w', encoding='utf-8') as f:

@@ -1,0 +1,22 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl rk-cfg-tbl"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody><tr><td><div style=\"font-size:11.5px;font-weight:600;color:var(--ink);\">"
+ },
+ "colRaw": "<colgroup><col style=\"width:20%\"><col style=\"width:24%\"><col style=\"width:22%\"><col style=\"width:12%\"><col style=\"width:11%\"><col style=\"width:11%\"></colgroup>",
+ "theadRaw": "<thead><tr><th>表名</th><th>DDL</th><th>需求文档</th><th>时间字段</th><th>体检方式</th><th>数据量</th></tr></thead>",
+ "name": "ckrpt.js.L236",
+ "source": "src/js/ckrpt.js"
+}

@@ -1,0 +1,50 @@
+{
+ "name": "page-ticket-00",
+ "source": "pages/page-ticket.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl"
+  ],
+  [
+   "style",
+   "min-width:1250px;table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n                ",
+  "mid1": "\r\n                ",
+  "mid2": "\r\n                ",
+  "post": "\r\n              "
+ },
+ "body": "<tbody id=\"tkBody\"></tbody>",
+ "open": " class=\"tbl\" style=\"min-width:1250px;table-layout:fixed;\"",
+ "inner": "\r\n                <colgroup><col style=\"width:11.5%\"><col style=\"width:11.5%\"><col style=\"width:9.2%\"><col style=\"width:14.5%\"><col style=\"width:17.3%\"><col style=\"width:6.1%\"><col style=\"width:6.9%\"><col style=\"width:6.9%\"><col style=\"width:9.2%\"><col style=\"width:6.9%\"></colgroup>\r\n                <thead><tr><th>工单号</th><th>关联告警</th><th>归因方</th><th>问题表</th><th>问题标题</th><th>优先级</th><th>状态</th><th>处理人</th><th>创建时间</th><th>操作</th></tr></thead>\r\n                <tbody id=\"tkBody\"></tbody>\r\n              ",
+ "cls": "tbl",
+ "style": "min-width:1250px;table-layout:fixed;",
+ "cols": [
+  "11.5%",
+  "11.5%",
+  "9.2%",
+  "14.5%",
+  "17.3%",
+  "6.1%",
+  "6.9%",
+  "6.9%",
+  "9.2%",
+  "6.9%"
+ ],
+ "head": [
+  "工单号",
+  "关联告警",
+  "归因方",
+  "问题表",
+  "问题标题",
+  "优先级",
+  "状态",
+  "处理人",
+  "创建时间",
+  "操作"
+ ]
+}

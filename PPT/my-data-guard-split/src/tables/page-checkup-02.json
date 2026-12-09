@@ -1,0 +1,39 @@
+{
+ "name": "page-checkup-02",
+ "source": "pages/page-checkup.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n        ",
+  "mid1": "\r\n        ",
+  "mid2": "\r\n        ",
+  "post": "\r\n      "
+ },
+ "body": "<tbody id=\"ckAccRows\">\r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          <tr id=\"ckAccEmpty\" style=\"display:none;\"><td colspan=\"10\" style=\"text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;\">未找到匹配的接入申请</td></tr>\r\n        </tbody>",
+ "open": " class=\"tbl\" style=\"table-layout:fixed;\"",
+ "inner": "\r\n        <colgroup><col style=\"width:8%\"><col style=\"width:16%\"><col style=\"width:9%\"><col style=\"width:21%\"><col style=\"width:10%\"><col style=\"width:5%\"><col style=\"width:6%\"><col style=\"width:11%\"><col style=\"width:8%\"><col style=\"width:6%\"></colgroup>\r\n        <thead><tr><th class=\"th-sort\" data-ft=\"单号\" onclick=\"dgSortCol(this)\">单号<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"需求描述\" onclick=\"dgSortCol(this)\">需求描述<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"业务库\" onclick=\"dgSortCol(this)\">业务库<span class=\"th-arrow\">↕</span><span class=\"th-filter\" onclick=\"event.stopPropagation();dgFilterCol(this)\" title=\"按该列筛选\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z\" fill=\"currentColor\"></path></svg></span></th><th class=\"th-sort\" data-ft=\"数据表\" onclick=\"dgSortCol(this)\">数据表<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"期望实现时间\" onclick=\"dgSortCol(this)\">期望实现时间<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"优先级\" onclick=\"dgSortCol(this)\">优先级<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"紧急程度\" onclick=\"dgSortCol(this)\">紧急程度<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"状态\" onclick=\"dgSortCol(this)\">状态<span class=\"th-arrow\">↕</span><span class=\"th-filter\" onclick=\"event.stopPropagation();dgFilterCol(this)\" title=\"按该列筛选\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z\" fill=\"currentColor\"></path></svg></span></th><th class=\"th-sort\" data-ft=\"申请人\" onclick=\"dgSortCol(this)\">申请人<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"跟进人\" onclick=\"dgSortCol(this)\">跟进人<span class=\"th-arrow\">↕</span><span class=\"th-filter\" onclick=\"event.stopPropagation();dgFilterCol(this)\" title=\"按该列筛选\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z\" fill=\"currentColor\"></path></svg></span></th></tr></thead>\r\n        <tbody id=\"ckAccRows\">\r\n          \r\n          \r\n          \r\n          \r\n          \r\n          \r\n          <tr id=\"ckAccEmpty\" style=\"display:none;\"><td colspan=\"10\" style=\"text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;\">未找到匹配的接入申请</td></tr>\r\n        </tbody>\r\n      ",
+ "cls": "tbl",
+ "style": "table-layout:fixed;",
+ "cols": [
+  "8%",
+  "16%",
+  "9%",
+  "21%",
+  "10%",
+  "5%",
+  "6%",
+  "11%",
+  "8%",
+  "6%"
+ ],
+ "theadRaw": "<thead><tr><th class=\"th-sort\" data-ft=\"单号\" onclick=\"dgSortCol(this)\">单号<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"需求描述\" onclick=\"dgSortCol(this)\">需求描述<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"业务库\" onclick=\"dgSortCol(this)\">业务库<span class=\"th-arrow\">↕</span><span class=\"th-filter\" onclick=\"event.stopPropagation();dgFilterCol(this)\" title=\"按该列筛选\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z\" fill=\"currentColor\"></path></svg></span></th><th class=\"th-sort\" data-ft=\"数据表\" onclick=\"dgSortCol(this)\">数据表<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"期望实现时间\" onclick=\"dgSortCol(this)\">期望实现时间<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"优先级\" onclick=\"dgSortCol(this)\">优先级<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"紧急程度\" onclick=\"dgSortCol(this)\">紧急程度<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"状态\" onclick=\"dgSortCol(this)\">状态<span class=\"th-arrow\">↕</span><span class=\"th-filter\" onclick=\"event.stopPropagation();dgFilterCol(this)\" title=\"按该列筛选\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z\" fill=\"currentColor\"></path></svg></span></th><th class=\"th-sort\" data-ft=\"申请人\" onclick=\"dgSortCol(this)\">申请人<span class=\"th-arrow\">↕</span></th><th class=\"th-sort\" data-ft=\"跟进人\" onclick=\"dgSortCol(this)\">跟进人<span class=\"th-arrow\">↕</span><span class=\"th-filter\" onclick=\"event.stopPropagation();dgFilterCol(this)\" title=\"按该列筛选\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"none\"><path d=\"M1.5 2.2h9L7 6.3v3.2L5 10.6V6.3L1.5 2.2Z\" fill=\"currentColor\"></path></svg></span></th></tr></thead>"
+}

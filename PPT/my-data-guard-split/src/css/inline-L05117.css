@@ -114,8 +114,8 @@
 .dim-ok{color:var(--ink-4);font-family:var(--mono);font-size:11px;}
 /* ===== v41 · 等级 chip / 通过率 / 表头排序筛选 / 需求记录列 ===== */
 /* 重要程度：统一文字色，靠字重区分强弱 */
-.rk-imp{font-size:11px;color:var(--ink-2);}
-.rk-imp-s{font-weight:600;}
+
+
 /* 质量等级 chip（全局统一：浅底 + 彩边 + 彩字） */
 .gd-chip{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:5px;border:1px solid;font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1;}
 .gd-chip.g-A{background:#EAF7F0;border-color:#BCE4CE;color:#0E8A55;}
@@ -125,7 +125,7 @@
 .gd-chip.g-E{background:#FDECEC;border-color:#F2C6C6;color:#C0342F;}
 /* 规则通过率（等宽数字；<70% 标红） */
 .gd-rate{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink);}
-.gd-rate.low{color:#D93F3F;}
+
 /* 一键查看报告预览：指标卡同一行铺满 */
 .ob-rpt-kpi{display:flex;gap:10px;margin-bottom:12px;}
 .ob-rpt-kpi > div{height:81px;box-sizing:border-box;}

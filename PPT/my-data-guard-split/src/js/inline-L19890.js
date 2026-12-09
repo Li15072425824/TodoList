@@ -34,7 +34,7 @@
       +'<div class="fb-stat"><div class="l">高频违规字段</div><div class="n">'+VIOL.length+'</div></div>'
       +'<div class="fb-stat"><div class="l">涉及标准</div><div class="n">5</div></div>'
       +'<div class="fb-stat"><div class="l">已转整改工单</div><div class="n">'+done+'</div></div></div>'
-      +'<table class="fb-tbl"><thead><tr><th style="width:5%;">#</th><th>字段 / 数据元</th><th>引用标准</th><th>问题表</th><th>违规类型</th><th>归因方</th><th>调用违规数</th><th>操作</th></tr></thead><tbody>'
+      +DGTable.head({"mode":"struct","attrs":[["class","fb-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"theadRaw":"<thead><tr><th style=\"width:5%;\">#</th><th>字段 / 数据元</th><th>引用标准</th><th>问题表</th><th>违规类型</th><th>归因方</th><th>调用违规数</th><th>操作</th></tr></thead>"})
       +VIOL.map(function(v,i){
         var barW=Math.round(v.cnt/VIOL[0].cnt*90);
         return '<tr><td class="rank">'+(i+1)+'</td>'

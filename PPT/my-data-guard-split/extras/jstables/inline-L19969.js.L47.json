@@ -1,0 +1,17 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "cfg-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "theadRaw": "<thead><tr><th>告警类型</th><th>阈值</th><th>通知渠道</th><th>负责人</th><th>启用</th></tr></thead>",
+ "name": "inline-L19969.js.L47",
+ "source": "src/js/inline-L19969.js"
+}

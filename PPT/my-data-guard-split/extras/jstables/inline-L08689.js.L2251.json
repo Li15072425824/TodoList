@@ -1,0 +1,16 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "rd-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<thead><tr>"
+ },
+ "name": "inline-L08689.js.L2251",
+ "source": "src/js/inline-L08689.js"
+}

@@ -1,0 +1,27 @@
+{
+ "name": "page-stdsvc2-00",
+ "source": "pages/page-stdsvc2.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "svc2-ptbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "",
+  "post": ""
+ },
+ "body": "<tbody id=\"svc2ParamBody\"></tbody>",
+ "open": " class=\"svc2-ptbl\"",
+ "inner": "<thead><tr><th>参数名</th><th>位置</th><th>必填</th><th>说明</th></tr></thead><tbody id=\"svc2ParamBody\"></tbody>",
+ "cls": "svc2-ptbl",
+ "head": [
+  "参数名",
+  "位置",
+  "必填",
+  "说明"
+ ]
+}

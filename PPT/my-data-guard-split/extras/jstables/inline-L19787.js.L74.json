@@ -1,0 +1,17 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "ci-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody><tr><td>表</td><td>"
+ },
+ "theadRaw": "<thead><tr><th>影响对象</th><th>清单</th><th>状态</th><th>建议动作</th></tr></thead>",
+ "name": "inline-L19787.js.L74",
+ "source": "src/js/inline-L19787.js"
+}

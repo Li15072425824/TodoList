@@ -1,0 +1,32 @@
+[
+  {
+    "file": "it2.js.L1588.json",
+    "status": "FAILED",
+    "error": "Cannot read properties of undefined (reading 'head')"
+  },
+  {
+    "file": "report.js.L193.json",
+    "status": "FAILED",
+    "error": "Cannot read properties of undefined (reading 'head')"
+  },
+  {
+    "file": "report.js.L315.json",
+    "status": "FAILED",
+    "error": "Cannot read properties of undefined (reading 'head')"
+  },
+  {
+    "file": "report.js.L372.json",
+    "status": "FAILED",
+    "error": "Cannot read properties of undefined (reading 'head')"
+  },
+  {
+    "file": "report.js.L508.json",
+    "status": "FAILED",
+    "error": "Cannot read properties of undefined (reading 'head')"
+  },
+  {
+    "file": "rules.js.L456.json",
+    "status": "FAILED",
+    "error": "Cannot read properties of undefined (reading 'head')"
+  }
+]

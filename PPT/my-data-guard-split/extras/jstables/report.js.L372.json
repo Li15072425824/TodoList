@@ -1,0 +1,21 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl rm-tbl"
+  ],
+  [
+   "style",
+   "table-layout:fixed;min-width:620px;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<thead><tr><th class=\"rm-l\">表名</th><th class=\"rm-l\">字段</th>"
+ },
+ "colRaw": "<colgroup><col style=\"width:11%\"><col style=\"width:21.2%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"></colgroup>",
+ "name": "report.js.L372",
+ "source": "src/js/report.js"
+}

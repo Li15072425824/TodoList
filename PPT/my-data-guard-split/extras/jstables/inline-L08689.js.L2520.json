@@ -1,0 +1,18 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "rpt-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "colRaw": "<colgroup><col style=\"width:29%\"><col style=\"width:11%\"><col style=\"width:32%\"><col style=\"width:12%\"><col style=\"width:16%\"></colgroup>",
+ "theadRaw": "<thead><tr><th>字段</th><th>质量维度</th><th>客观检测值</th><th>影响行数</th><th>处理状态</th></tr></thead>",
+ "name": "inline-L08689.js.L2520",
+ "source": "src/js/inline-L08689.js"
+}

@@ -1,0 +1,22 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl rr-tb2"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "colRaw": "<colgroup><col style=\"width:13.6%\"><col style=\"width:23.4%\"><col style=\"width:9.7%\"><col style=\"width:8.8%\"><col style=\"width:10.7%\"><col style=\"width:19.5%\"><col style=\"width:14.3%\"></colgroup>",
+ "theadRaw": "<thead><tr><th>表名（中文）</th><th>英文名</th><th>规则通过数</th><th>规则数</th><th>规则通过率</th><th>未通过规则分类个数</th><th>查看明细</th></tr></thead>",
+ "name": "dg33.js.L305",
+ "source": "src/js/dg33.js"
+}

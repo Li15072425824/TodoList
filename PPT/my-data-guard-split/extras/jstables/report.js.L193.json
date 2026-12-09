@@ -1,0 +1,21 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl ftbl rp-ftbl"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<thead><tr><th>字段名</th><th>空值率</th><th>规则通过率</th><th>规则通过数</th><th>规则总数</th><th>问题类型</th>"
+ },
+ "colRaw": "<colgroup><col style=\"width:24%\"><col style=\"width:9%\"><col style=\"width:9%\"><col style=\"width:7%\"><col style=\"width:7%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"></colgroup>",
+ "name": "report.js.L193",
+ "source": "src/js/report.js"
+}

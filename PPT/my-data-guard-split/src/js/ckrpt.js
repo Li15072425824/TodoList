@@ -233,11 +233,7 @@
   function rkCfgHtml(en, cn) {
     var c = rkCfgOf(en);
     return '<div class="tbl-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;">'
-      + '<table class="tbl rk-cfg-tbl" style="table-layout:fixed;">'
-      + '<colgroup><col style="width:20%"><col style="width:24%"><col style="width:22%"><col style="width:12%"><col style="width:11%"><col style="width:11%"></colgroup>'
-      + '<thead><tr><th>表名</th><th>DDL</th><th>需求文档</th><th>时间字段</th><th>体检方式</th><th>数据量</th></tr></thead>'
-      + '<tbody><tr>'
-      + '<td><div style="font-size:11.5px;font-weight:600;color:var(--ink);">' + esc(cn) + '</div>'
+      + DGTable.head({"mode":"struct","attrs":[["class","tbl rk-cfg-tbl"],["style","table-layout:fixed;"]],"seams":{"pre":"","mid1":"","mid2":"<tbody><tr><td><div style=\"font-size:11.5px;font-weight:600;color:var(--ink);\">"},"colRaw":"<colgroup><col style=\"width:20%\"><col style=\"width:24%\"><col style=\"width:22%\"><col style=\"width:12%\"><col style=\"width:11%\"><col style=\"width:11%\"></colgroup>","theadRaw":"<thead><tr><th>表名</th><th>DDL</th><th>需求文档</th><th>时间字段</th><th>体检方式</th><th>数据量</th></tr></thead>"}) + esc(cn) + '</div>'
       + '<div style="font-family:var(--mono);font-size:10px;color:var(--ink-4);">' + esc(en) + '</div></td>'
       + '<td><span class="rk-file" title="' + esc(c.ddl) + '">' + esc(c.ddl) + '</span></td>'
       + '<td><span class="rk-file" title="' + esc(c.prd) + '">' + esc(c.prd) + '</span></td>'
@@ -289,10 +285,7 @@
   function rkRuleBody(v, en) {
     var rows = v.rows || [];
     var h = '<div class="tbl-wrap rk-rule-wrap">'
-      + '<table class="tbl rk-rule-tbl" style="table-layout:fixed;">'
-      + '<colgroup><col style="width:25%"><col style="width:8%"><col style="width:9%"><col style="width:13%"><col style="width:12%"><col style="width:16%"><col style="width:12%"><col style="width:5%"></colgroup>'
-      + '<thead><tr><th>ID / 规则名称</th><th>规则层级</th><th>重要程度</th><th>表名</th>'
-      + '<th>关联范围</th><th>规则模板</th><th>监控阈值</th><th>维度</th></tr></thead><tbody>';
+      + DGTable.head({"mode":"struct","attrs":[["class","tbl rk-rule-tbl"],["style","table-layout:fixed;"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"colRaw":"<colgroup><col style=\"width:25%\"><col style=\"width:8%\"><col style=\"width:9%\"><col style=\"width:13%\"><col style=\"width:12%\"><col style=\"width:16%\"><col style=\"width:12%\"><col style=\"width:5%\"></colgroup>","theadRaw":"<thead><tr><th>ID / 规则名称</th><th>规则层级</th><th>重要程度</th><th>表名</th><th>关联范围</th><th>规则模板</th><th>监控阈值</th><th>维度</th></tr></thead>"});
     if (!rows.length) {
       h += '<tr><td colspan="8" style="text-align:center;color:var(--ink-4);padding:24px 10px;font-size:11.5px;">该表暂无规则</td></tr>';
     }
@@ -438,9 +431,7 @@
     var rows = fieldsHtml(p, true);
     SORT = bakSort; DATA = bakData;
     return '<div class="tbl-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px;">'
-      + '<table class="tbl ftbl" style="table-layout:fixed;">'
-      + '<colgroup><col style="width:24%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>'
-      + '<thead><tr><th>字段名</th><th>空值率</th><th>规则通过率</th><th>规则通过数</th><th>规则总数</th><th>问题类型</th>'
+      + DGTable.head({"mode":"struct","attrs":[["class","tbl ftbl"],["style","table-layout:fixed;"]],"seams":{"pre":"","mid1":"","mid2":"<thead><tr><th>字段名</th><th>空值率</th><th>规则通过率</th><th>规则通过数</th><th>规则总数</th><th>问题类型</th>"},"colRaw":"<colgroup><col style=\"width:24%\"><col style=\"width:9%\"><col style=\"width:9%\"><col style=\"width:7%\"><col style=\"width:7%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"></colgroup>"})
       + DIMS.map(function (d) { return '<th>' + d + '</th>'; }).join('')
       + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }

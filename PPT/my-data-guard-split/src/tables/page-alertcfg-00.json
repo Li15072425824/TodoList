@@ -1,0 +1,33 @@
+{
+ "name": "page-alertcfg-00",
+ "source": "pages/page-alertcfg.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "cfg-tbl"
+  ],
+  [
+   "style",
+   "min-width:700px;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "",
+  "post": ""
+ },
+ "body": "<tbody id=\"acBody\"></tbody>",
+ "open": " class=\"cfg-tbl\" style=\"min-width:700px;\"",
+ "inner": "<thead><tr><th>告警类型</th><th>阈值</th><th>通知渠道</th><th>负责人</th><th>启用</th></tr></thead><tbody id=\"acBody\"></tbody>",
+ "cls": "cfg-tbl",
+ "style": "min-width:700px;",
+ "head": [
+  "告警类型",
+  "阈值",
+  "通知渠道",
+  "负责人",
+  "启用"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "name": "page-onboard-00",
+ "source": "pages/page-onboard.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n                        ",
+  "mid1": "\r\n                        ",
+  "mid2": "\r\n                        ",
+  "post": "\r\n                      "
+ },
+ "body": "<tbody id=\"pkRows\"></tbody>",
+ "open": " class=\"tbl\"",
+ "inner": "\r\n                        <colgroup><col style=\"width:15%\"><col style=\"width:12%\"><col style=\"width:10%\"><col style=\"width:15%\"><col style=\"width:8%\"><col style=\"width:15%\"><col style=\"width:20%\"><col style=\"width:5%\"></colgroup>\r\n                        <thead><tr><th>表名</th><th data-req>DDL</th><th>需求文档</th><th>体检方式</th><th>数据量</th><th>时间字段</th><th>时间范围</th><th>操作</th></tr></thead>\r\n                        <tbody id=\"pkRows\"></tbody>\r\n                      ",
+ "cls": "tbl",
+ "cols": [
+  "15%",
+  "12%",
+  "10%",
+  "15%",
+  "8%",
+  "15%",
+  "20%",
+  "5%"
+ ],
+ "theadRaw": "<thead><tr><th>表名</th><th data-req>DDL</th><th>需求文档</th><th>体检方式</th><th>数据量</th><th>时间字段</th><th>时间范围</th><th>操作</th></tr></thead>"
+}

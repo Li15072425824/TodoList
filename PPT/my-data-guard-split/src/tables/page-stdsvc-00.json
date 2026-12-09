@@ -1,0 +1,22 @@
+{
+ "name": "page-stdsvc-00",
+ "source": "pages/page-stdsvc.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "dbg-params"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "\r\n                        ",
+  "post": ""
+ },
+ "body": "<tbody id=\"stdSampleParams\"><tr><td class=\"k\">code</td><td>query</td><td>是</td><td>数据元编码，如 de_gender_code</td></tr></tbody>",
+ "open": " class=\"dbg-params\"",
+ "inner": "<thead><tr><th style=\"width:22%\">参数</th><th style=\"width:16%\">位置</th><th style=\"width:12%\">必填</th><th>说明</th></tr></thead>\r\n                        <tbody id=\"stdSampleParams\"><tr><td class=\"k\">code</td><td>query</td><td>是</td><td>数据元编码，如 de_gender_code</td></tr></tbody>",
+ "cls": "dbg-params",
+ "theadRaw": "<thead><tr><th style=\"width:22%\">参数</th><th style=\"width:16%\">位置</th><th style=\"width:12%\">必填</th><th>说明</th></tr></thead>"
+}

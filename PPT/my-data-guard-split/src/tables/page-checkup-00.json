@@ -1,0 +1,44 @@
+{
+ "name": "page-checkup-00",
+ "source": "pages/page-checkup.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl ck-rec-tb"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n        ",
+  "mid1": "\r\n        ",
+  "mid2": "\r\n        ",
+  "post": "\r\n      "
+ },
+ "body": "<tbody id=\"ckRecRows\">\r\n          <tr data-tbl=\"生产工单 bom快照 工艺路线 ods_plm_work_order ods_plm_bom_snapshot ods_plm_route\" data-u=\"马海容\" data-d=\"2026-11-10\" onclick=\"ckOpenRpt('YJTJ20261110143025')\"><td class=\"mono-cell\">YJTJ20261110143025</td><td>3</td><td>生产工单、BOM 快照、工艺路线</td><td class=\"mono-cell\">2026-11-10 14:30</td><td>马海容</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261110143025')\">查看</span></td></tr>\r\n          <tr data-tbl=\"质检缺陷记录 ods_qms_defect_record\" data-u=\"王倩\" data-d=\"2026-11-09\" onclick=\"ckOpenRpt('YJTJ20261109101533')\"><td class=\"mono-cell\">YJTJ20261109101533</td><td>1</td><td>质检缺陷记录</td><td class=\"mono-cell\">2026-11-09 10:15</td><td>王倩</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261109101533')\">查看</span></td></tr>\r\n          <tr data-tbl=\"设备台账 车型主数据 ods_mes_equipment dim_plm_vehicle_model\" data-u=\"陈晓东\" data-d=\"2026-11-08\" onclick=\"toast('该体检进行中，报告生成后可查看')\"><td class=\"mono-cell\">YJTJ20261108164210</td><td>2</td><td>设备台账、车型主数据</td><td class=\"mono-cell\">2026-11-08 16:42</td><td>陈晓东</td><td><span class=\"stt miss\">进行中</span></td><td style=\"color:var(--ink-4);\">—</td></tr>\r\n          <tr data-tbl=\"生产工单 工艺路线 bom快照 质检缺陷记录 设备台账 ods_plm_work_order ods_plm_route ods_plm_bom_snapshot ods_qms_defect_record ods_mes_equipment\" data-u=\"马海容\" data-d=\"2026-11-07\" onclick=\"ckOpenRpt('YJTJ20261107112308')\"><td class=\"mono-cell\">YJTJ20261107112308</td><td>5</td><td>生产工单、工艺路线、BOM 快照、质检缺陷记录、设备台账</td><td class=\"mono-cell\">2026-11-07 11:23</td><td>马海容</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261107112308')\">查看</span></td></tr>\r\n          <tr data-tbl=\"车型主数据 dim_plm_vehicle_model\" data-u=\"王倩\" data-d=\"2026-11-05\" onclick=\"ckOpenRpt('YJTJ20261105174902')\"><td class=\"mono-cell\">YJTJ20261105174902</td><td>1</td><td>车型主数据</td><td class=\"mono-cell\">2026-11-05 17:49</td><td>王倩</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261105174902')\">查看</span></td></tr>\r\n          <tr data-step=\"2\" data-tbl=\"bom快照 质检缺陷记录 工艺路线 设备台账 ods_plm_bom_snapshot ods_qms_defect_record ods_plm_route ods_mes_equipment\" data-u=\"马海容\" data-d=\"2026-11-04\" onclick=\"ckEditDraft('YJTJ20261104093015')\"><td class=\"mono-cell\">YJTJ20261104093015</td><td>4</td><td>BOM 快照、质检缺陷记录、工艺路线、设备台账</td><td class=\"mono-cell\">2026-11-04 09:30</td><td>马海容</td><td><span class=\"stt wait\">草稿</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckEditDraft('YJTJ20261104093015')\">编辑</span></td></tr>\r\n          <tr id=\"ckRecEmpty\" style=\"display:none;\"><td colspan=\"7\" style=\"text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;\">未找到匹配的体检记录</td></tr>\r\n        </tbody>",
+ "open": " class=\"tbl ck-rec-tb\" style=\"table-layout:fixed;\"",
+ "inner": "\r\n        <colgroup><col style=\"width:18%\"><col style=\"width:8%\"><col style=\"width:28%\"><col style=\"width:15%\"><col style=\"width:10%\"><col style=\"width:9%\"><col style=\"width:12%\"></colgroup>\r\n        <thead><tr><th>体检ID</th><th>体检表个数</th><th>体检表名</th><th>体检时间</th><th>申请人</th><th>体检状态</th><th>体检报告</th></tr></thead>\r\n        <tbody id=\"ckRecRows\">\r\n          <tr data-tbl=\"生产工单 bom快照 工艺路线 ods_plm_work_order ods_plm_bom_snapshot ods_plm_route\" data-u=\"马海容\" data-d=\"2026-11-10\" onclick=\"ckOpenRpt('YJTJ20261110143025')\"><td class=\"mono-cell\">YJTJ20261110143025</td><td>3</td><td>生产工单、BOM 快照、工艺路线</td><td class=\"mono-cell\">2026-11-10 14:30</td><td>马海容</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261110143025')\">查看</span></td></tr>\r\n          <tr data-tbl=\"质检缺陷记录 ods_qms_defect_record\" data-u=\"王倩\" data-d=\"2026-11-09\" onclick=\"ckOpenRpt('YJTJ20261109101533')\"><td class=\"mono-cell\">YJTJ20261109101533</td><td>1</td><td>质检缺陷记录</td><td class=\"mono-cell\">2026-11-09 10:15</td><td>王倩</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261109101533')\">查看</span></td></tr>\r\n          <tr data-tbl=\"设备台账 车型主数据 ods_mes_equipment dim_plm_vehicle_model\" data-u=\"陈晓东\" data-d=\"2026-11-08\" onclick=\"toast('该体检进行中，报告生成后可查看')\"><td class=\"mono-cell\">YJTJ20261108164210</td><td>2</td><td>设备台账、车型主数据</td><td class=\"mono-cell\">2026-11-08 16:42</td><td>陈晓东</td><td><span class=\"stt miss\">进行中</span></td><td style=\"color:var(--ink-4);\">—</td></tr>\r\n          <tr data-tbl=\"生产工单 工艺路线 bom快照 质检缺陷记录 设备台账 ods_plm_work_order ods_plm_route ods_plm_bom_snapshot ods_qms_defect_record ods_mes_equipment\" data-u=\"马海容\" data-d=\"2026-11-07\" onclick=\"ckOpenRpt('YJTJ20261107112308')\"><td class=\"mono-cell\">YJTJ20261107112308</td><td>5</td><td>生产工单、工艺路线、BOM 快照、质检缺陷记录、设备台账</td><td class=\"mono-cell\">2026-11-07 11:23</td><td>马海容</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261107112308')\">查看</span></td></tr>\r\n          <tr data-tbl=\"车型主数据 dim_plm_vehicle_model\" data-u=\"王倩\" data-d=\"2026-11-05\" onclick=\"ckOpenRpt('YJTJ20261105174902')\"><td class=\"mono-cell\">YJTJ20261105174902</td><td>1</td><td>车型主数据</td><td class=\"mono-cell\">2026-11-05 17:49</td><td>王倩</td><td><span class=\"stt ok\">已完成</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckOpenRpt('YJTJ20261105174902')\">查看</span></td></tr>\r\n          <tr data-step=\"2\" data-tbl=\"bom快照 质检缺陷记录 工艺路线 设备台账 ods_plm_bom_snapshot ods_qms_defect_record ods_plm_route ods_mes_equipment\" data-u=\"马海容\" data-d=\"2026-11-04\" onclick=\"ckEditDraft('YJTJ20261104093015')\"><td class=\"mono-cell\">YJTJ20261104093015</td><td>4</td><td>BOM 快照、质检缺陷记录、工艺路线、设备台账</td><td class=\"mono-cell\">2026-11-04 09:30</td><td>马海容</td><td><span class=\"stt wait\">草稿</span></td><td><span class=\"link\" onclick=\"event.stopPropagation();ckEditDraft('YJTJ20261104093015')\">编辑</span></td></tr>\r\n          <tr id=\"ckRecEmpty\" style=\"display:none;\"><td colspan=\"7\" style=\"text-align:center;color:var(--ink-4);padding:18px;font-size:11.5px;\">未找到匹配的体检记录</td></tr>\r\n        </tbody>\r\n      ",
+ "cls": "tbl ck-rec-tb",
+ "style": "table-layout:fixed;",
+ "cols": [
+  "18%",
+  "8%",
+  "28%",
+  "15%",
+  "10%",
+  "9%",
+  "12%"
+ ],
+ "head": [
+  "体检ID",
+  "体检表个数",
+  "体检表名",
+  "体检时间",
+  "申请人",
+  "体检状态",
+  "体检报告"
+ ]
+}

@@ -87,7 +87,7 @@
   .nav-grp-lb:hover .caret{opacity:.9;}
   .nav-group.collapsed .nav-grp-lb .caret{transform:rotate(-90deg);}
   .nav-group .nav-sub{display:block;}
-  .nav-group.collapsed .nav-sub{display:none;}
+  
   /* v33g · 整栏收起为图标窄条 */
   aside.sidebar{transition:width .18s ease;}
   aside.sidebar.mini{width:56px;min-width:56px;}

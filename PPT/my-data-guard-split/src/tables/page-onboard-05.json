@@ -1,0 +1,42 @@
+{
+ "name": "page-onboard-05",
+ "source": "pages/page-onboard.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl"
+  ],
+  [
+   "style",
+   "table-layout:fixed;min-width:640px;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n                        ",
+  "mid1": "\r\n                        ",
+  "mid2": "\r\n                        ",
+  "post": "\r\n                      "
+ },
+ "body": "<tbody id=\"stTaskRows\"></tbody>",
+ "open": " class=\"tbl\" style=\"table-layout:fixed;min-width:640px;\"",
+ "inner": "\r\n                        <colgroup><col style=\"width:27.7%\"><col style=\"width:9.7%\"><col style=\"width:16.7%\"><col style=\"width:11.1%\"><col style=\"width:18.1%\"><col style=\"width:16.7%\"></colgroup>\r\n                        <thead><tr><th>任务名称</th><th>规则数</th><th>调度</th><th>状态</th><th>下次执行</th><th>操作</th></tr></thead>\r\n                        <tbody id=\"stTaskRows\"></tbody>\r\n                      ",
+ "cls": "tbl",
+ "style": "table-layout:fixed;min-width:640px;",
+ "cols": [
+  "27.7%",
+  "9.7%",
+  "16.7%",
+  "11.1%",
+  "18.1%",
+  "16.7%"
+ ],
+ "head": [
+  "任务名称",
+  "规则数",
+  "调度",
+  "状态",
+  "下次执行",
+  "操作"
+ ]
+}

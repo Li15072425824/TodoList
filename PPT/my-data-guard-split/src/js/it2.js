@@ -1371,7 +1371,7 @@
   function csById(code){for(var i=0;i<CS.length;i++) if(CS[i].code===code) return CS[i]; return null;}
   window.__dgCsById=csById;
   function itemTable(cs){
-    var h='<table class="csd-items"><thead><tr><th style="width:22%">代码值</th><th style="width:34%">代码名称</th><th>说明</th></tr></thead><tbody>';
+    var h=DGTable.head({"mode":"struct","attrs":[["class","csd-items"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"theadRaw":"<thead><tr><th style=\"width:22%\">代码值</th><th style=\"width:34%\">代码名称</th><th>说明</th></tr></thead>"});
     cs.items.forEach(function(it){h+='<tr><td class="cv">'+esc(it[0])+'</td><td>'+esc(it[1])+'</td><td>'+esc(it[2]||'—')+'</td></tr>';});
     h+='</tbody></table>';
     if(cs.cnt>cs.items.length) h+='<div style="font-size:10.5px;color:var(--ink-4);margin-top:7px;">抽样展示 '+cs.items.length+' 项 · 全量 '+cs.cnt+' 项</div>';
@@ -1585,7 +1585,7 @@
   /* v112b：解构代码集按抽屉卡片直出（标题 + 来源标准/代码项/引用数据元 + 取值列表），不再有摘要表头 */
   function csItemTable(cs){
     var items=cs.items||[];
-    var h='<table class="csd-items"><thead><tr><th style="width:14%">代码值</th><th style="width:24%">代码名称</th><th>说明</th></tr></thead><tbody>';
+    var h=DGTable.head({"mode":"struct","attrs":[["class","csd-items"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"theadRaw":"<thead><tr><th style=\"width:14%\">代码值</th><th style=\"width:24%\">代码名称</th><th>说明</th></tr></thead>"});
     items.forEach(function(it){
       h+='<tr><td class="cv">'+esc(it[0])+'</td><td>'+esc(it[1])+'</td><td>'+esc(it[2]||'—')+'</td></tr>';
     });

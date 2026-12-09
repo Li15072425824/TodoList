@@ -190,9 +190,7 @@
     var h = '<div class="rr-sec-t">字段级列表<span>按规则通过率由低到高排列'
       + (ro ? '' : '；点击六性胶囊下钻规则明细') + '</span></div>'
       + '<div class="tbl-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;">'
-      + '<table class="tbl ftbl rp-ftbl" style="table-layout:fixed;">'
-      + '<colgroup><col style="width:24%"><col style="width:9%"><col style="width:9%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>'
-      + '<thead><tr><th>字段名</th><th>空值率</th><th>规则通过率</th><th>规则通过数</th><th>规则总数</th><th>问题类型</th>'
+      + DGTable.head({"mode":"struct","attrs":[["class","tbl ftbl rp-ftbl"],["style","table-layout:fixed;"]],"seams":{"pre":"","mid1":"","mid2":"<thead><tr><th>字段名</th><th>空值率</th><th>规则通过率</th><th>规则通过数</th><th>规则总数</th><th>问题类型</th>"},"colRaw":"<colgroup><col style=\"width:24%\"><col style=\"width:9%\"><col style=\"width:9%\"><col style=\"width:7%\"><col style=\"width:7%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:8%\"></colgroup>"})
       + RMX_DIMS.map(function (d) { return '<th>' + d + '</th>'; }).join('')
       + '</tr></thead><tbody>';
 
@@ -312,9 +310,7 @@
       + '<div class="xb-h"><span>异常明细行数据 · 未通过规则 <b>' + list.length + '</b> 条'
       + ' · 异常行 <b>' + hits.length + '</b> 行' + (pk ? '　主键 ' + esc(pk.en) : '') + '</span>'
       + '<span class="xb-ops">' + pager + '<button class="xb-fold" onclick="rpXFold(this)">收起 ▴</button></span></div>'
-      + '<table><colgroup><col style="width:13.5%"><col style="width:17.7%"><col style="width:18.7%"><col style="width:30.1%"><col style="width:20%"></colgroup>'
-      + '<thead><tr><th>主键</th><th>字段值</th><th>字段</th>'
-      + '<th>命中规则</th><th>当前值 / 阈值</th></tr></thead><tbody>'
+      + DGTable.head({"mode":"struct","attrs":[],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"colRaw":"<colgroup><col style=\"width:13.5%\"><col style=\"width:17.7%\"><col style=\"width:18.7%\"><col style=\"width:30.1%\"><col style=\"width:20%\"></colgroup>","theadRaw":"<thead><tr><th>主键</th><th>字段值</th><th>字段</th><th>命中规则</th><th>当前值 / 阈值</th></tr></thead>"})
       + rows + '</tbody></table></div>';
   }
   window.rpXPg = function (btn, d) {
@@ -369,9 +365,7 @@
   }
   window.rmxTable = function (rows) {
     var h = '<div class="tbl-wrap" style="border:1px solid var(--line);border-radius:10px;overflow:hidden;">'
-      + '<table class="tbl rm-tbl" style="table-layout:fixed;min-width:620px;">'
-      + '<colgroup><col style="width:11%"><col style="width:21.2%"><col style="width:11.3%"><col style="width:11.3%"><col style="width:11.3%"><col style="width:11.3%"><col style="width:11.3%"><col style="width:11.3%"></colgroup>'
-      + '<thead><tr><th class="rm-l">表名</th><th class="rm-l">字段</th>'
+      + DGTable.head({"mode":"struct","attrs":[["class","tbl rm-tbl"],["style","table-layout:fixed;min-width:620px;"]],"seams":{"pre":"","mid1":"","mid2":"<thead><tr><th class=\"rm-l\">表名</th><th class=\"rm-l\">字段</th>"},"colRaw":"<colgroup><col style=\"width:11%\"><col style=\"width:21.2%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"><col style=\"width:11.3%\"></colgroup>"})
       + RMX_DIMS.map(function (d) { return '<th>' + d + '</th>'; }).join('')
       + '</tr></thead><tbody>';
     rows.forEach(function (r) {
@@ -505,9 +499,7 @@
     return '<div class="rp-xb" data-pg="1"><div class="xb-h">'
       + '<span>未通过明细行 · 命中 <b>' + n + '</b> 行' + (pk ? '　主键 ' + esc(pk.en) : '') + '</span>'
       + '<span class="xb-ops">' + pager + '<button class="xb-fold" onclick="fdXFold(this)">收起 ▴</button></span></div>'
-      + '<table><colgroup><col style="width:13.5%"><col style="width:17.7%"><col style="width:18.7%"><col style="width:30.1%"><col style="width:20%"></colgroup>'
-      + '<thead><tr><th>主键</th><th>字段值</th><th>字段</th><th>命中规则</th><th>当前值 / 阈值</th></tr></thead>'
-      + '<tbody>' + rows + '</tbody></table></div>';
+      + DGTable.head({"mode":"struct","attrs":[],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"colRaw":"<colgroup><col style=\"width:13.5%\"><col style=\"width:17.7%\"><col style=\"width:18.7%\"><col style=\"width:30.1%\"><col style=\"width:20%\"></colgroup>","theadRaw":"<thead><tr><th>主键</th><th>字段值</th><th>字段</th><th>命中规则</th><th>当前值 / 阈值</th></tr></thead>"}) + rows + '</tbody></table></div>';
   }
   window.fdXFold = function (btn) {
     var box = btn.closest ? btn.closest('.fd-xbody') : null;

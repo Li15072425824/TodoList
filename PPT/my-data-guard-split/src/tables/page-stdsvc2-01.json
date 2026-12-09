@@ -1,0 +1,27 @@
+{
+ "name": "page-stdsvc2-01",
+ "source": "pages/page-stdsvc2.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "svc2-ptbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "",
+  "post": ""
+ },
+ "body": "<tbody id=\"svc2CallLog\"><tr><td colspan=\"4\" style=\"text-align:center;color:var(--ink-4);\">暂无调用记录，点击「发起调用」试试</td></tr></tbody>",
+ "open": " class=\"svc2-ptbl\"",
+ "inner": "<thead><tr><th>调用时间</th><th>接口</th><th>状态</th><th>耗时</th></tr></thead><tbody id=\"svc2CallLog\"><tr><td colspan=\"4\" style=\"text-align:center;color:var(--ink-4);\">暂无调用记录，点击「发起调用」试试</td></tr></tbody>",
+ "cls": "svc2-ptbl",
+ "head": [
+  "调用时间",
+  "接口",
+  "状态",
+  "耗时"
+ ]
+}

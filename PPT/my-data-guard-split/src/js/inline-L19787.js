@@ -71,8 +71,7 @@
       +STD_CHANGE.map(function(c){
         return '<div class="ci-sec"><h4>'+esc(c.name)+' · '+esc(c.std)+'</h4>'
           +'<div class="ci-std"><span class="code">'+esc(c.std)+'</span><span class="ver">'+esc(c.v1)+'</span><span style="color:var(--ink-4);">→</span><span class="ver new">'+esc(c.v2)+'</span><span class="nm">'+esc(c.impact)+'</span></div>'
-          +'<table class="ci-tbl"><thead><tr><th>影响对象</th><th>清单</th><th>状态</th><th>建议动作</th></tr></thead><tbody>'
-          +'<tr><td>表</td><td>'+c.tables.map(function(x){return '<code>'+x+'</code>';}).join(' · ')+'</td><td><span class="ci-tag aff">需回归</span></td><td>重跑体检报告</td></tr>'
+          +DGTable.head({"mode":"struct","attrs":[["class","ci-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody><tr><td>表</td><td>"},"theadRaw":"<thead><tr><th>影响对象</th><th>清单</th><th>状态</th><th>建议动作</th></tr></thead>"})+c.tables.map(function(x){return '<code>'+x+'</code>';}).join(' · ')+'</td><td><span class="ci-tag aff">需回归</span></td><td>重跑体检报告</td></tr>'
           +'<tr><td>字段</td><td>'+c.fields.map(function(x){return '<code>'+x+'</code>';}).join(' · ')+'</td><td><span class="ci-tag chg">待复核</span></td><td>核对新值域映射</td></tr>'
           +'<tr><td>规则</td><td>'+c.rules.map(function(x){return esc(x);}).join(' · ')+'</td><td><span class="ci-tag chg">待更新</span></td><td>同步规则阈值</td></tr>'
           +'</tbody></table>'

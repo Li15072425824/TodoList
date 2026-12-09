@@ -1,0 +1,20 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl rl-tbl3"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": ""
+ },
+ "name": "rules.js.L456",
+ "source": "src/js/rules.js"
+}

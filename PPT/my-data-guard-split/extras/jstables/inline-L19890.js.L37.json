@@ -1,0 +1,17 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "fb-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "theadRaw": "<thead><tr><th style=\"width:5%;\">#</th><th>字段 / 数据元</th><th>引用标准</th><th>问题表</th><th>违规类型</th><th>归因方</th><th>调用违规数</th><th>操作</th></tr></thead>",
+ "name": "inline-L19890.js.L37",
+ "source": "src/js/inline-L19890.js"
+}

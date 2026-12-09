@@ -1,0 +1,17 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "csd-items"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "theadRaw": "<thead><tr><th style=\"width:22%\">代码值</th><th style=\"width:34%\">代码名称</th><th>说明</th></tr></thead>",
+ "name": "it2.js.L1374",
+ "source": "src/js/it2.js"
+}

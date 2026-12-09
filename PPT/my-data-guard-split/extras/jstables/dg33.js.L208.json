@@ -1,0 +1,11 @@
+{
+ "mode": "struct",
+ "attrs": [],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<thead><tr>"
+ },
+ "name": "dg33.js.L208",
+ "source": "src/js/dg33.js"
+}

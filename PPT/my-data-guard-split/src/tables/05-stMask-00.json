@@ -1,0 +1,36 @@
+{
+ "name": "05-stMask-00",
+ "source": "blocks/05-stMask.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl st-rule-tb"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n          ",
+  "mid1": "\r\n          ",
+  "mid2": "\r\n          ",
+  "post": "\r\n        "
+ },
+ "body": "<tbody id=\"stRuleBody\"></tbody>",
+ "open": " class=\"tbl st-rule-tb\" style=\"table-layout:fixed;\"",
+ "inner": "\r\n          <colgroup><col style=\"width:8%\"><col style=\"width:13%\"><col style=\"width:15%\"><col style=\"width:28%\"><col style=\"width:12%\"><col style=\"width:12%\"><col style=\"width:12%\"></colgroup>\r\n          <thead><tr><th>级别</th><th>字段中文名</th><th>字段英文名</th><th>规则描述</th><th>阈值</th><th>重要程度<span class=\"st-mh-i rq-info\" data-tip=\"重要程度（规则命中阈值时执行）&#10;· 强规则：阻断下游任务，下游业务表停止更新&#10;· 弱规则：仅告警，不阻断下游任务，下游数据表照常产出\" title=\"查看重要程度说明\">i</span></th><th>状态</th></tr></thead>\r\n          <tbody id=\"stRuleBody\"></tbody>\r\n        ",
+ "cls": "tbl st-rule-tb",
+ "style": "table-layout:fixed;",
+ "cols": [
+  "8%",
+  "13%",
+  "15%",
+  "28%",
+  "12%",
+  "12%",
+  "12%"
+ ],
+ "theadRaw": "<thead><tr><th>级别</th><th>字段中文名</th><th>字段英文名</th><th>规则描述</th><th>阈值</th><th>重要程度<span class=\"st-mh-i rq-info\" data-tip=\"重要程度（规则命中阈值时执行）&#10;· 强规则：阻断下游任务，下游业务表停止更新&#10;· 弱规则：仅告警，不阻断下游任务，下游数据表照常产出\" title=\"查看重要程度说明\">i</span></th><th>状态</th></tr></thead>"
+}

@@ -1,0 +1,29 @@
+{
+ "name": "page-home-00",
+ "source": "pages/page-home.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "imp-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n      ",
+  "mid1": "",
+  "mid2": "\r\n      ",
+  "post": "\r\n    "
+ },
+ "body": "<tbody id=\"imBody\"><tr><td colspan=\"6\" style=\"text-align:center;color:var(--ink-4);padding:18px;\">暂无复验通过记录 · 完成工单复验后自动回填</td></tr></tbody>",
+ "open": " class=\"imp-tbl\"",
+ "inner": "\r\n      <thead><tr><th>问题表</th><th>关联工单</th><th>治理前</th><th>治理后</th><th>提升</th><th>结论</th></tr></thead>\r\n      <tbody id=\"imBody\"><tr><td colspan=\"6\" style=\"text-align:center;color:var(--ink-4);padding:18px;\">暂无复验通过记录 · 完成工单复验后自动回填</td></tr></tbody>\r\n    ",
+ "cls": "imp-tbl",
+ "head": [
+  "问题表",
+  "关联工单",
+  "治理前",
+  "治理后",
+  "提升",
+  "结论"
+ ]
+}

@@ -453,7 +453,7 @@
       + '</div>';
 
     h += '<div class="rl-table-wrap" style="border:none;border-radius:0;">'
-      + '<table class="tbl rl-tbl3" style="table-layout:fixed;">' + cols + '<thead>' + head + '</thead><tbody>';
+      + DGTable.head({"mode":"struct","attrs":[["class","tbl rl-tbl3"],["style","table-layout:fixed;"]],"seams":{"pre":"","mid1":"","mid2":""}}) + cols + '<thead>' + head + '</thead><tbody>';
 
     if (!rows.length) {
       h += '<tr><td colspan="10" style="padding:28px 10px;text-align:center;color:var(--ink-4);font-size:11.5px;">'

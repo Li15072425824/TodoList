@@ -1,0 +1,17 @@
+{
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "cfg-tbl"
+  ]
+ ],
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "<tbody>"
+ },
+ "theadRaw": "<thead><tr><th>问题类型</th><th>分派给</th><th>SLA</th><th>优先级</th><th>自动建单</th></tr></thead>",
+ "name": "inline-L19969.js.L58",
+ "source": "src/js/inline-L19969.js"
+}

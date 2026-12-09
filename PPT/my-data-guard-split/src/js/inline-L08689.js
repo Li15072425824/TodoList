@@ -2248,7 +2248,7 @@ function ckJumpRec(tbl){
     var b=BADROWS[key];
     var np=Math.ceil(b.rows.length/ISS_PGPS)||1;
     var cur=Math.min(ISS_PG[key]||0,np-1);ISS_PG[key]=cur;
-    var h='<table class="rd-tbl"><thead><tr>'+b.cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+    var h=DGTable.head({"mode":"struct","attrs":[["class","rd-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<thead><tr>"}})+b.cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
     b.rows.slice(cur*ISS_PGPS,(cur+1)*ISS_PGPS).forEach(function(r){
       h+='<tr>';
       r.forEach(function(v,i){
@@ -2500,9 +2500,7 @@ function ckJumpRec(tbl){
 
     /* 03 规则执行 */
     H.push('<div class="rpt-sec"><i>03</i>规则执行汇总 <small>按规则强度分层统计</small></div>'
-      +'<table class="rpt-tbl"><colgroup><col style="width:17%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:48%"></colgroup>'
-      +'<thead><tr><th>规则强度</th><th>总数</th><th>通过</th><th>未通过</th><th>通过率</th><th>执行说明</th></tr></thead><tbody>'
-      +'<tr><td>强规则（阻断）</td><td class="num">'+strongT+'</td><td class="num">'+strongP+'</td><td class="num '+(strongF?'neg':'')+'">'+strongF+'</td><td class="num">'+(strongP/strongT*100).toFixed(0)+'%</td>'
+      +DGTable.head({"mode":"struct","attrs":[["class","rpt-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody><tr><td>强规则（阻断）</td><td class=\"num\">"},"colRaw":"<colgroup><col style=\"width:17%\"><col style=\"width:8%\"><col style=\"width:8%\"><col style=\"width:9%\"><col style=\"width:10%\"><col style=\"width:48%\"></colgroup>","theadRaw":"<thead><tr><th>规则强度</th><th>总数</th><th>通过</th><th>未通过</th><th>通过率</th><th>执行说明</th></tr></thead>"})+strongT+'</td><td class="num">'+strongP+'</td><td class="num '+(strongF?'neg':'')+'">'+strongF+'</td><td class="num">'+(strongP/strongT*100).toFixed(0)+'%</td>'
         +'<td>主键唯一 / 非空等阻断类校验'+(m.fuse?' · <span style="color:var(--red-deep);font-weight:600;">已有 1 条规则触发熔断，下游调度被阻断</span>':' · 本周期无熔断')+'</td></tr>'
       +'<tr><td>弱规则（告警）</td><td class="num">'+weakT+'</td><td class="num">'+weakP+'</td><td class="num '+(weakF?'neg':'')+'">'+weakF+'</td><td class="num">'+(weakP/weakT*100).toFixed(0)+'%</td>'
         +'<td>枚举 / 区间 / 格式 / 时效等告警类校验 · 异常进入「告警与任务」闭环</td></tr>'
@@ -2517,8 +2515,7 @@ function ckJumpRec(tbl){
         +'<td>'+_rptEsc(it[2])+'</td><td>'+_rptEsc(it[3])+'</td><td class="num">'+_rptEsc(it[4])+'</td><td>'+_rptPill(it[5])+'</td></tr>';
     }
     H.push('<div class="rpt-sec"><i>04</i>问题字段 TOP'+m.issues.length+' <small>按影响行数与业务优先级排序</small></div>'
-      +'<table class="rpt-tbl"><colgroup><col style="width:29%"><col style="width:11%"><col style="width:32%"><col style="width:12%"><col style="width:16%"></colgroup>'
-      +'<thead><tr><th>字段</th><th>质量维度</th><th>客观检测值</th><th>影响行数</th><th>处理状态</th></tr></thead><tbody>'+ih+'</tbody></table>'
+      +DGTable.head({"mode":"struct","attrs":[["class","rpt-tbl"]],"seams":{"pre":"","mid1":"","mid2":"<tbody>"},"colRaw":"<colgroup><col style=\"width:29%\"><col style=\"width:11%\"><col style=\"width:32%\"><col style=\"width:12%\"><col style=\"width:16%\"></colgroup>","theadRaw":"<thead><tr><th>字段</th><th>质量维度</th><th>客观检测值</th><th>影响行数</th><th>处理状态</th></tr></thead>"})+ih+'</tbody></table>'
       +'<div class="rpt-note">全表异常字段 '+badF+' 个；状态口径：跟进中 / 已解决 / 确认无问题 / 已熔断。完整字段清单可在「质量档案 · 字段明细」查看并下钻异常行。</div>');
 
     /* 05 结论与整改 */

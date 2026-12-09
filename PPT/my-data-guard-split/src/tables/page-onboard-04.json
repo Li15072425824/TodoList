@@ -1,0 +1,44 @@
+{
+ "name": "page-onboard-04",
+ "source": "pages/page-onboard.html",
+ "mode": "struct",
+ "attrs": [
+  [
+   "class",
+   "tbl st-tb"
+  ],
+  [
+   "style",
+   "table-layout:fixed;"
+  ]
+ ],
+ "seams": {
+  "pre": "\r\n                    ",
+  "mid1": "\r\n                    ",
+  "mid2": "\r\n                    ",
+  "post": "\r\n                  "
+ },
+ "body": "<tbody id=\"stTree\"></tbody>",
+ "open": " class=\"tbl st-tb\" style=\"table-layout:fixed;\"",
+ "inner": "\r\n                    <colgroup><col style=\"width:16.2%\"><col style=\"width:21.9%\"><col style=\"width:10.5%\"><col style=\"width:10.5%\"><col style=\"width:13.3%\"><col style=\"width:13.3%\"><col style=\"width:14.3%\"></colgroup>\r\n                    <thead><tr><th>表中文名</th><th>表英文名</th><th>表级规则数</th><th>字段级规则数</th><th>同步规则库</th><th>定时任务</th><th>操作</th></tr></thead>\r\n                    <tbody id=\"stTree\"></tbody>\r\n                  ",
+ "cls": "tbl st-tb",
+ "style": "table-layout:fixed;",
+ "cols": [
+  "16.2%",
+  "21.9%",
+  "10.5%",
+  "10.5%",
+  "13.3%",
+  "13.3%",
+  "14.3%"
+ ],
+ "head": [
+  "表中文名",
+  "表英文名",
+  "表级规则数",
+  "字段级规则数",
+  "同步规则库",
+  "定时任务",
+  "操作"
+ ]
+}
