@@ -22,10 +22,36 @@
   function attrTag(a){return a==='数据中台'?'background:rgba(11,122,122,.1);color:#0B7A7A;':'background:rgba(180,83,9,.1);color:#B45309;';}
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
-  window.tkRender=function(){
-    var tb=document.getElementById('tkBody');if(!tb)return;
-    var list=D.filter(function(t){return FILT==='all'||(FILT==='__mine'?t.owner==='马海容':(FILT==='数据中台'||FILT==='源头系统'?t.attr===FILT:t.st===FILT));});
-    tb.innerHTML=list.length?list.map(function(t){
+  function elStyle(s){return s?' style="'+s+'"':'';}
+
+  /* 工单数据 → DgTable 行模型（Vue 路径） */
+  function tkRows(list){
+    return list.map(function(t){
+      var acts=(t.st==='待处理'||t.st==='处理中')
+        ? [{tag:'span',cls:'tk-act',text:'处理',onclick:'tkOpen(\''+t.id+'\')'},
+           {tag:'span',cls:'tk-act',style:'margin-left:8px;',text:'详情',onclick:'tkDetail(\''+t.id+'\')'}]
+        : (t.st==='已完成'
+          ? [{tag:'span',cls:'tk-act',text:'复验',onclick:'tkVerify(\''+t.id+'\')'},
+             {tag:'span',cls:'tk-act',style:'margin-left:8px;',text:'详情',onclick:'tkDetail(\''+t.id+'\')'}]
+          : [{tag:'span',cls:'tk-act dim',text:'已闭环'},
+             {tag:'span',cls:'tk-act',style:'margin-left:8px;',text:'详情',onclick:'tkDetail(\''+t.id+'\')'}]);
+      return {cells:[
+        {type:'text',  cls:'mono-cell', text:t.id},
+        {type:'part',  tag:'span', cls:'link', text:t.alt+' ›', onclick:'showPage(\'alerts\')'},
+        {type:'part',  tag:'span', cls:'tag-s', style:attrTag(t.attr), text:t.attr},
+        {type:'part',  tag:'span', style:'font-family:var(--mono);font-size:11px;', text:t.tbl},
+        {type:'text',  text:t.title},
+        {type:'part',  tag:'span', cls:'alert-lv '+t.pri.toLowerCase(), style:'font-size:10px;padding:1px 6px;', text:t.pri},
+        {type:'part',  tag:'span', cls:'stt '+stCls(t.st), style:stStyle(t.st)||null, text:t.st},
+        {type:'text',  text:t.owner},
+        {type:'part',  tag:'span', style:'font-size:11px;color:var(--ink-3);', text:t.ts},
+        {type:'seq',   parts:acts}
+      ]};
+    });
+  }
+  /* 工单数据 → 原拼接 HTML（Vue 未启用时的回退路径，逐字保持旧输出） */
+  function tkHtml(list){
+    return list.length?list.map(function(t){
       var acts=(t.st==='待处理'||t.st==='处理中')
         ? '<span class="tk-act" onclick="tkOpen(\''+t.id+'\')">处理</span> <span class="tk-act" style="margin-left:8px;" onclick="tkDetail(\''+t.id+'\')">详情</span>'
         : (t.st==='已完成' ? '<span class="tk-act" onclick="tkVerify(\''+t.id+'\')">复验</span> <span class="tk-act" style="margin-left:8px;" onclick="tkDetail(\''+t.id+'\')">详情</span>'
@@ -39,6 +65,15 @@
         +'<td><span class="stt '+stCls(t.st)+'"'+stStyle(t.st)+'>'+t.st+'</span></td>'
         +'<td>'+t.owner+'</td><td><span style="font-size:11px;color:var(--ink-3);">'+t.ts+'</span></td><td>'+acts+'</td></tr>';
     }).join(''):'<tr><td colspan="10" style="text-align:center;color:var(--ink-4);padding:24px;">该筛选下暂无工单</td></tr>';
+  }
+  window.tkRender=function(){
+    var list=D.filter(function(t){return FILT==='all'||(FILT==='__mine'?t.owner==='马海容':(FILT==='数据中台'||FILT==='源头系统'?t.attr===FILT:t.st===FILT));});
+    if(window.DG&&DG.has('page-ticket-00')){
+      DG.setRows('page-ticket-00',tkRows(list));    /* Vue 渲染 */
+    }else{
+      var tb=document.getElementById('tkBody');if(!tb)return;
+      tb.innerHTML=tkHtml(list);                    /* 回退：原拼接 */
+    }
     var cs={'待处理':0,'处理中':0,'已完成':0,'已复验':0};D.forEach(function(t){cs[t.st]++;});
     var m={tkNall:D.length,tkNwait:cs['待处理'],tkNdoing:cs['处理中'],tkNdone:cs['已完成'],tkNver:cs['已复验']};
     Object.keys(m).forEach(function(k){var e=document.getElementById(k);if(e)e.textContent=m[k];});
@@ -131,15 +166,39 @@
     tkRender();if(window.toast)toast('我的工单 · 处理人 马海容 · '+n+' 条');
   };
 
-  function renderVerify(){
-    var b=document.getElementById('vfBody');if(!b)return;
-    var list=D.filter(function(t){return t.st==='已复验';});
-    var n=document.getElementById('vfN');if(n)n.textContent=list.length;
-    b.innerHTML=list.length?list.map(function(t){
+  function vfRows(list,stamp){
+    return list.map(function(t){
+      return {cells:[
+        {type:'text', cls:'mono-cell', text:t.id},
+        {type:'part', tag:'span', style:'font-family:var(--mono);font-size:11px;', text:t.tbl},
+        {type:'text', text:t.attr},
+        {type:'text', text:t.res||'—'},
+        {type:'text', text:String(t.before)},
+        {type:'part', tag:'b',    text:String(t.after), style:null},
+        {type:'part', tag:'span', cls:'up', text:'+'+(t.after-t.before)},
+        {type:'part', tag:'span', cls:'vf-stt pass', text:'通过'},
+        {type:'text', text:'系统 · '+stamp}
+      ]};
+    });
+  }
+  function vfHtml(list,stamp){
+    return list.length?list.map(function(t){
       return '<tr><td class="mono-cell">'+t.id+'</td><td><span style="font-family:var(--mono);font-size:11px;">'+t.tbl+'</span></td>'
         +'<td>'+t.attr+'</td><td>'+esc(t.res||'—')+'</td><td>'+t.before+'</td><td><b>'+t.after+'</b></td>'
-        +'<td><span class="up">+'+(t.after-t.before)+'</span></td><td><span class="vf-stt pass">通过</span></td><td>系统 · '+now()+'</td></tr>';
+        +'<td><span class="up">+'+(t.after-t.before)+'</span></td><td><span class="vf-stt pass">通过</span></td><td>系统 · '+stamp+'</td></tr>';
     }).join(''):'<tr><td colspan="9" style="text-align:center;color:var(--ink-4);padding:24px;">暂无复验记录 · 工单处理完成后在此触发复验</td></tr>';
+  }
+  function renderVerify(){
+    var list=D.filter(function(t){return t.st==='已复验';});
+    var n=document.getElementById('vfN');if(n)n.textContent=list.length;
+    /* 原实现每次渲染调用 now()；保持一致：整批共用一个时间戳 */
+    var stamp=now();
+    if(window.DG&&DG.has('page-verify-00')){
+      DG.setRows('page-verify-00',vfRows(list,stamp));   /* Vue 渲染 */
+      return;
+    }
+    var b=document.getElementById('vfBody');if(!b)return;
+    b.innerHTML=vfHtml(list,stamp);                     /* 回退：原拼接 */
   }
   function renderImpact(){
     var list=D.filter(function(t){return t.st==='已复验'&&t.after>t.before;});

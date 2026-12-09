@@ -1,0 +1,107 @@
+{
+ "id": "page-ticket-00",
+ "source": "pages/page-ticket.html",
+ "table": {
+  "cls": "tbl",
+  "style": "min-width:1250px;table-layout:fixed;",
+  "nodeId": null,
+  "layout": null
+ },
+ "seams": {
+  "pre": "\r\n                ",
+  "mid1": "\r\n                ",
+  "mid2": "\r\n                ",
+  "post": "\r\n              "
+ },
+ "head": {
+  "nodeId": null,
+  "rowNodeId": null,
+  "cells": [
+   {
+    "title": "工单号",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "关联告警",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "归因方",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "问题表",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "问题标题",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "优先级",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "状态",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "处理人",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "创建时间",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "操作",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   }
+  ]
+ },
+ "colgroup": {
+  "nodeId": null,
+  "widths": [
+   "11.5%",
+   "11.5%",
+   "9.2%",
+   "14.5%",
+   "17.3%",
+   "6.1%",
+   "6.9%",
+   "6.9%",
+   "9.2%",
+   "6.9%"
+  ]
+ },
+ "tbody": {
+  "nodeId": null,
+  "id": "tkBody"
+ },
+ "rows": [],
+ "emptyRow": {
+  "colspan": 10,
+  "style": "text-align:center;color:var(--ink-4);padding:24px;",
+  "text": "该筛选下暂无工单"
+ }
+}

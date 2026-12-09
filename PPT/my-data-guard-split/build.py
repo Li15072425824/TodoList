@@ -10,6 +10,13 @@
 用法:
   python3 build.py [输出文件名]      # 默认 dist/DataGuard.html
   python3 build.py --check           # 只拼装 + 校验，不落盘
+
+Vue 增量迁移（免构建）：
+  3. <!--@@DG-VUE:tables/xxx.json@@-->
+     → <script type="application/json" id="dg-spec-xxx">{src/vue/tables/xxx}</script>
+     若产物含该标记，build 会在 </body> 前依次注入
+     vue.global.prod.js、src/vue/DgTable.js、src/vue/mount.js
+     未使用该标记的产物完全不受影响（不注入、sha256 不变）。
 """
 import os, re, sys, json, hashlib
 import dg_table
@@ -19,8 +26,12 @@ SRC_DIR = os.path.join(ROOT, 'src')
 INDEX = os.path.join(SRC_DIR, 'index.html')
 MARK_RE = re.compile(r'<!--@@DG:(.*?)@@-->')
 TABLE_RE = re.compile(r'<!--@@DG-TABLE:(.*?)@@-->')
+VUE_RE = re.compile(r'<!--@@DG-VUE:(.*?)@@-->')
 
 TABLE_CACHE = {}
+
+VUE_SPECS = []          # 本产物用到的 Vue 表 id（用于注入运行时）
+VUE_SPEC_DIR = os.path.join(SRC_DIR, 'vue', 'tables')
 
 
 def load_spec(rel):
@@ -43,6 +54,28 @@ def expand_tables(text, missing):
     return TABLE_RE.sub(repl, text)
 
 
+def expand_vue(text, missing):
+    """@@DG-VUE:tables/xxx.json@@ → 内嵌 spec 的 script 标签。
+
+    spec 不是直接塞原文件：先取 src/vue/tables/<same>（Vue 模型），
+    没有则回落到 spec_to_vue 的即时转换？——不。刻意只认已转换的 Vue 模型，
+    保证 '哪些表已经切到 Vue' 在文件系统上可见、可审查。"""
+    def repl(m):
+        rel = m.group(1)
+        dst = os.path.join(VUE_SPEC_DIR, os.path.basename(rel))
+        if not os.path.isfile(dst):
+            missing.append('src/vue/tables/' + os.path.basename(rel))
+            return m.group(0)
+        spec = json.load(open(dst, encoding='utf-8'))
+        sid = spec.get('id') or os.path.splitext(os.path.basename(rel))[0]
+        VUE_SPECS.append(sid)
+        payload = json.dumps(spec, ensure_ascii=False, separators=(',', ':'))
+        return ('<script type="application/json" id="dg-spec-%s">%s</script>'
+                % (sid, payload.replace('</', '<\\/')))
+
+    return VUE_RE.sub(repl, text)
+
+
 EXTRAS = os.path.join(ROOT, 'extras', 'js', 'dg-table.js')
 INJECT_ANCHOR = '</body>'
 
@@ -62,6 +95,40 @@ def inject_component(html, warn):
         return html
     block = '<script>\r\n/* DGTable 运行时（extras/js/dg-table.js） */\r\n' + js + '</script>'
     return html[:i] + block + html[i:]
+
+
+VUE_RUNTIME = os.path.join(ROOT, 'extras', 'js', 'vue.global.prod.js')
+VUE_COMPONENT = os.path.join(SRC_DIR, 'vue', 'DgTable.js')
+VUE_MOUNT = os.path.join(SRC_DIR, 'vue', 'mount.js')
+
+
+def to_crlf(text):
+    """运行时文件以 LF 源码维护，拼进 CRLF 产物前统一换行。"""
+    return text.replace('\r\n', '\n').replace('\n', '\r\n')
+
+
+def inject_vue(html, warn):
+    """产物里用了 @@DG-VUE 标记 → 在 </body> 前注入 Vue 运行时 + 组件 + 挂载脚本。
+    没用标记的产物完全不碰，sha256 保持原样。"""
+    if not VUE_SPECS:
+        return html
+    parts = []
+    for path, label in ((VUE_RUNTIME, 'Vue 3 全局运行时'),
+                        (VUE_COMPONENT, 'DgTable 组件（src/vue/DgTable.js）'),
+                        (VUE_MOUNT, 'Vue 挂载（src/vue/mount.js）')):
+        if not os.path.isfile(path):
+            warn.append('缺少 %s，Vue 组件未注入' % path)
+            return html
+        src = to_crlf(open(path, encoding='utf-8', newline='').read())
+        # 脚本正文里出现字面量 </script> 会让 HTML 解析器提前闭合标签，
+        # 转义成 <\/script>（JS 里字符串/注释中两者语义等价）
+        src = src.replace('</script>', '<\\/script>')
+        parts.append('<script>\r\n/* %s */\r\n%s</script>' % (label, src))
+    i = html.rfind(INJECT_ANCHOR)
+    if i < 0:
+        warn.append('找不到 </body>，Vue 组件未注入')
+        return html
+    return html[:i] + '\r\n'.join(parts) + html[i:]
 
 
 def main():
@@ -90,6 +157,7 @@ def main():
         if MARK_RE.search(body):
             depth_guard += 1
             return body
+        body = expand_vue(body, missing)      # 片段内部也可能含 Vue 表格标记
         body = expand_tables(body, missing)   # 片段内部也可能含表格标记
         tag = tags.get(rel)
         if tag:
@@ -97,6 +165,7 @@ def main():
         return body
 
     html = MARK_RE.sub(repl, index)
+    html = expand_vue(html, missing)   # 片段展开完再扫一次，覆盖叶片级标记
 
     if missing:
         sys.exit('缺少文件:\n  ' + '\n  '.join(missing))
@@ -113,6 +182,9 @@ def main():
         print('字节等价：' + ('✅ 一致' if same else '❌ 不一致'))
 
     html = inject_component(html, warn)
+    if VUE_SPECS:
+        print('Vue 表格：%d 张（%s）' % (len(VUE_SPECS), ', '.join(VUE_SPECS)))
+    html = inject_vue(html, warn)
     for w in warn:
         print('  ⚠', w)
     if not same and want:
@@ -121,8 +193,6 @@ def main():
     if check_only:
         return 0 if (same or not want) else 1
 
-    if check_only:
-        return 0 if (same or not want) else 1
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8', newline='') as f:
         f.write(html)

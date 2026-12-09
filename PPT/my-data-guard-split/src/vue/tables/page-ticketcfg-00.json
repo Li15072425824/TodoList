@@ -1,0 +1,57 @@
+{
+ "id": "page-ticketcfg-00",
+ "source": "pages/page-ticketcfg.html",
+ "table": {
+  "cls": "cfg-tbl",
+  "style": "min-width:700px;",
+  "nodeId": null,
+  "layout": null
+ },
+ "seams": {
+  "pre": "",
+  "mid1": "",
+  "mid2": "",
+  "post": ""
+ },
+ "head": {
+  "nodeId": null,
+  "rowNodeId": null,
+  "cells": [
+   {
+    "title": "问题类型",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "分派给",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "SLA",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "优先级",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "自动建单",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   }
+  ]
+ },
+ "tbody": {
+  "nodeId": null,
+  "id": "tcBody"
+ },
+ "rows": []
+}

@@ -1,0 +1,87 @@
+{
+ "id": "page-verify-00",
+ "source": "pages/page-verify.html",
+ "table": {
+  "cls": "tbl",
+  "style": "min-width:900px;",
+  "nodeId": null,
+  "layout": null
+ },
+ "seams": {
+  "pre": "\r\n              ",
+  "mid1": "",
+  "mid2": "\r\n              ",
+  "post": "\r\n            "
+ },
+ "head": {
+  "nodeId": null,
+  "rowNodeId": null,
+  "cells": [
+   {
+    "title": "工单号",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "问题表",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "归因方",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "处理结果",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "治理前分",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "治理后分",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "提升",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "复验结论",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   },
+   {
+    "title": "复验人 / 时间",
+    "nodeId": null,
+    "cls": null,
+    "style": null
+   }
+  ]
+ },
+ "tbody": {
+  "nodeId": null,
+  "id": "vfBody"
+ },
+ "rows": [],
+ "emptyRow": {
+  "nodeId": null,
+  "colspan": 9,
+  "style": "text-align:center;color:var(--ink-4);padding:24px;",
+  "text": "暂无复验记录 · 工单处理完成后在此触发复验"
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "tables": [
+  {
+   "name": "05-stMask-00",
+   "cls": "tbl st-rule-tb",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-alertcfg-00",
+   "cls": "cfg-tbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "—"
+  },
+  {
+   "name": "page-checkup-00",
+   "cls": "tbl ck-rec-tb",
+   "rows": 7,
+   "td": 43,
+   "onclick": 11,
+   "pid": 0,
+   "trattr": 7,
+   "hdr": "head",
+   "w": "cols"
+  },
+  {
+   "name": "page-checkup-01",
+   "cls": "tbl",
+   "rows": 7,
+   "td": 67,
+   "onclick": 17,
+   "pid": 0,
+   "trattr": 7,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-checkup-02",
+   "cls": "tbl",
+   "rows": 1,
+   "td": 1,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 1,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-ckrpt-00",
+   "cls": "tbl ftbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-detail-00",
+   "cls": "tbl ftbl",
+   "rows": 10,
+   "td": 100,
+   "onclick": 60,
+   "pid": 36,
+   "trattr": 10,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-home-00",
+   "cls": "imp-tbl",
+   "rows": 1,
+   "td": 1,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "—"
+  },
+  {
+   "name": "page-list-00",
+   "cls": "tbl",
+   "rows": 8,
+   "td": 112,
+   "onclick": 40,
+   "pid": 1,
+   "trattr": 8,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-monitor-00",
+   "cls": "tbl",
+   "rows": 9,
+   "td": 72,
+   "onclick": 18,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "cols"
+  },
+  {
+   "name": "page-onboard-00",
+   "cls": "tbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-onboard-01",
+   "cls": "tbl cfg-tbl",
+   "rows": 6,
+   "td": 36,
+   "onclick": 12,
+   "pid": 97,
+   "trattr": 6,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-onboard-02",
+   "cls": "tbl cfg-tbl",
+   "rows": 5,
+   "td": 30,
+   "onclick": 10,
+   "pid": 81,
+   "trattr": 5,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-onboard-03",
+   "cls": "tbl cfg-tbl",
+   "rows": 3,
+   "td": 18,
+   "onclick": 6,
+   "pid": 49,
+   "trattr": 3,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-onboard-04",
+   "cls": "tbl st-tb",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "cols"
+  },
+  {
+   "name": "page-onboard-05",
+   "cls": "tbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "cols"
+  },
+  {
+   "name": "page-standards-00",
+   "cls": "tbl tpl-tbl",
+   "rows": 25,
+   "td": 200,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 25,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-standards-01",
+   "cls": "tbl tpl-tbl",
+   "rows": 21,
+   "td": 147,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-standards-02",
+   "cls": "tbl tpl-tbl",
+   "rows": 7,
+   "td": 42,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "theadRaw",
+   "w": "cols"
+  },
+  {
+   "name": "page-stdsvc-00",
+   "cls": "dbg-params",
+   "rows": 1,
+   "td": 4,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "theadRaw",
+   "w": "—"
+  },
+  {
+   "name": "page-stdsvc2-00",
+   "cls": "svc2-ptbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "—"
+  },
+  {
+   "name": "page-stdsvc2-01",
+   "cls": "svc2-ptbl",
+   "rows": 1,
+   "td": 1,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "—"
+  },
+  {
+   "name": "page-tablecfg-00",
+   "cls": "tbl cfg-tbl",
+   "rows": 6,
+   "td": 48,
+   "onclick": 18,
+   "pid": 101,
+   "trattr": 6,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-tablecfg-01",
+   "cls": "tbl cfg-tbl",
+   "rows": 8,
+   "td": 40,
+   "onclick": 8,
+   "pid": 169,
+   "trattr": 8,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-templatecfg-00",
+   "cls": "tbl cfg-tbl",
+   "rows": 7,
+   "td": 28,
+   "onclick": 0,
+   "pid": 81,
+   "trattr": 7,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-templatecfg-01",
+   "cls": "tbl cfg-tbl",
+   "rows": 5,
+   "td": 25,
+   "onclick": 0,
+   "pid": 66,
+   "trattr": 5,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-templates-00",
+   "cls": "tbl tpl-tbl",
+   "rows": 17,
+   "td": 102,
+   "onclick": 0,
+   "pid": 205,
+   "trattr": 17,
+   "hdr": "theadRaw",
+   "w": "colRaw"
+  },
+  {
+   "name": "page-ticket-00",
+   "cls": "tbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "cols"
+  },
+  {
+   "name": "page-ticketcfg-00",
+   "cls": "cfg-tbl",
+   "rows": 0,
+   "td": 0,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "—"
+  },
+  {
+   "name": "page-verify-00",
+   "cls": "tbl",
+   "rows": 1,
+   "td": 1,
+   "onclick": 0,
+   "pid": 0,
+   "trattr": 0,
+   "hdr": "head",
+   "w": "—"
+  }
+ ],
+ "totals": {
+  "rows": 156,
+  "td": 1118,
+  "onclick": 200,
+  "pid": 886,
+  "trattr": 115
+ },
+ "header_format": {
+  "theadRaw": 19,
+  "head": 11
+ },
+ "width_format": {
+  "cols": 14,
+  "—": 7,
+  "colRaw": 9
+ }
+}

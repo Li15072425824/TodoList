@@ -85,9 +85,19 @@
       tb.innerHTML=ALERT_CFG.map(function(a,i){return '<tr><td><b>'+a.n+'</b></td><td>'+a.thr+'</td><td>'+a.ch+'</td><td>'+a.owner+'</td><td><span class="sw'+(a.on?' on':'')+'" onclick="cfgToggle(\'alert\','+i+',this)"></span></td></tr>';}).join('');
       var n=document.getElementById('acRuleN');if(n)n.textContent=ALERT_CFG.length;
     }else if(id==='ticketcfg'){
+      var n=document.getElementById('tcRuleN');if(n)n.textContent=TICKET_CFG.length;
+      if(window.DG&&DG.has('page-ticketcfg-00')){
+        DG.setRows('page-ticketcfg-00',TICKET_CFG.map(function(a,i){return {cells:[
+          {type:'part', tag:'b',  text:a.n},
+          {type:'text', text:a.assign},
+          {type:'text', text:a.sla},
+          {type:'text', text:a.pri},
+          {type:'part', tag:'span', cls:'sw'+(a.auto?' on':''), onclick:'cfgToggle(\'ticket\','+i+',this)'}
+        ]};}));
+        return;
+      }
       var tb=document.getElementById('tcBody');if(!tb)return;
       tb.innerHTML=TICKET_CFG.map(function(a,i){return '<tr><td><b>'+a.n+'</b></td><td>'+a.assign+'</td><td>'+a.sla+'</td><td>'+a.pri+'</td><td><span class="sw'+(a.auto?' on':'')+'" onclick="cfgToggle(\'ticket\','+i+',this)"></span></td></tr>';}).join('');
-      var n=document.getElementById('tcRuleN');if(n)n.textContent=TICKET_CFG.length;
     }
   };
   window.cfgSave=function(n){
@@ -128,6 +138,14 @@
       +'<div class="svc2-tip" style="margin-top:14px;">智能体通过 MCP 协议发现并调用上述 Tools / Resources / Prompts，与「接口服务」共享同一套标准数据元与代码集。</div>';
     pane.setAttribute('data-mcp-done','1');
   }
+  /* 原有逻辑只在 showPage('ticketcfg') 时渲染工单配置表；
+     页面首屏（或从别处直接进入）时也要把数据灌进去，保持与静态表一致的初值。 */
+  function cfgFirstPaint(){
+    if(window.DG&&DG.has('page-ticketcfg-00'))window.renderCfgPage('ticketcfg');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cfgFirstPaint);
+  setTimeout(cfgFirstPaint,300);
+
   setTimeout(renderMcp,400);
 
   // 包装 showPage：切到标准库页时注入两个按钮（内容动态渲染后）
