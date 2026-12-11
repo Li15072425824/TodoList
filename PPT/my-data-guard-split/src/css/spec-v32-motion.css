@@ -1,0 +1,342 @@
+/* v3.2 · 动效与 z-index 覆盖
+   依据：规范 1.10（动效 Token）、1.11（z-index 档位）、1.13（骨架屏）、第四章（4.1/4.2/4.4）
+   加载顺序：所有旧 CSS 与其他 spec-v32 覆盖层之后（最后加载），同选择器按后加载胜出。
+   约束：不写颜色值；只写动效/层级；禁 transition:all、ease / ease-in-out、非档位时长（机械运动 linear 除外）。 */
+
+/* ============================================================
+   1. z-index 收敛（1.11）
+   档位：base 0 / topbar 100 / sidenav 200 / dropdown 1000 / drawer 1100 / modal 1200 / message 1300
+   ============================================================ */
+.topbar          { z-index: var(--z-topbar); }
+aside.sidebar    { z-index: var(--z-sidenav); }
+
+/* 下拉 / 日期浮层 / 抽屉弹窗内部浮层 */
+.field-config-pop,
+.dd-menu,
+#tplPick,
+.st-menu,
+.dg-fmenu,
+#dgFilterMenu,
+.dg-picker-pop,
+.filter-pop,
+.pk-range-pop,
+#pkRangePop,
+.vd-panel,
+#vdPanel,
+#s109CatMenu,
+.s109-menu        { z-index: var(--z-dropdown); }
+
+/* 抽屉（含蒙版）。#rrMask/#fdMask/#qlMask 旧值 160/170/170 → 归一 drawer 档 */
+.dw-mask,
+#rrMask, #fdMask, #qlMask { z-index: var(--z-drawer); }
+.dw                     { z-index: var(--z-drawer); }
+
+/* 弹窗（含蒙版） */
+.modal-mask            { z-index: var(--z-modal); }
+.modal                 { z-index: var(--z-modal); }
+.st-mask, .st-modal,
+.st-modal.cron         { z-index: var(--z-modal); }
+.rl-mask, .rl-modal    { z-index: var(--z-modal); }
+.dgd-mask, .dgd, .dgd-modal { z-index: var(--z-modal); }
+.dg2-mask, .dg2-modal  { z-index: var(--z-modal); }
+.ig-mask, .ig-modal    { z-index: var(--z-modal); }
+.fs-mask, .fs-modal    { z-index: var(--z-modal); }
+/* 注：#fsQrMask / .fs-qr-mask 是二维码小浮层（absolute 于 .fs-qr-wrap 内），
+   非全局弹窗，层级随其容器，不在此收敛。 */
+
+/* 全局消息 / Toast 通知 */
+#toast, .dgt          { z-index: var(--z-message); }
+/* FieldTooltip 气泡（例外 X11：1250，介于 modal 与 message 之间） */
+.dg-tip, .rl-ftip     { z-index: var(--z-tooltip); }
+
+/* 字段选择浮层（rules 页） */
+.rl-fpop               { z-index: var(--z-dropdown); }
+
+/* 全局引导（gg）：整套覆盖视口，按 modal 档收敛（旧 19990–20010 魔法值）；
+   引导内件（ring / bubble / help）随 DOM 顺序叠放 */
+.gg-mask, .gg-ov,
+.gg-ring, .gg-bub,
+.gg-help               { z-index: var(--z-modal); }
+.gg-tip                { z-index: var(--z-message); }
+/* 引导聚光框跟随（旧 .18s 魔法时长 + 默认 ease → base + standard） */
+.gg-ring {
+  transition: left var(--duration-base) var(--easing-standard),
+              top var(--duration-base) var(--easing-standard),
+              width var(--duration-base) var(--easing-standard),
+              height var(--duration-base) var(--easing-standard);
+}
+
+/* ============================================================
+   2. hover / focus / press 统一：fast(120ms) + standard
+   只变颜色 / 边框 / 阴影，不位移
+   ============================================================ */
+.btn-query,
+.btn-ghost,
+.topbar .tb-ic,
+.nav-item,
+.nav-group-h,
+.nav-grp-lb,
+.filter-select,
+.filter-input,
+.ob-sel,
+.ob-inp,
+.minput,
+.crit input,
+.pg-jump input,
+input[type="text"],
+select,
+textarea,
+.dg-sel,
+.dg-vsel,
+.pk-sel,
+.rl-in,
+.rl-sql-in,
+.pg-btn,
+.pg-ok,
+.dw-pg .pgb,
+.pg-pages,
+.st-it,
+#s109CatMenu div,
+.rl-del-x,
+.pk-miniup,
+.dg-rt,
+.ql-num,
+.ohc-pill,
+.gg-route,
+.fd-num,
+.st-sw,
+.sw,
+.dt-chk,
+.st-trow,
+.pm-card,
+.gg-card,
+.dg-cl,
+.modal-x,
+#cfgTplList .tplrow {
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color     var(--duration-fast) var(--easing-standard),
+    color            var(--duration-fast) var(--easing-standard),
+    box-shadow       var(--duration-fast) var(--easing-standard);
+}
+#cfgTplList .tplrow.on {
+  transition:
+    background-color var(--duration-instant) var(--easing-standard),
+    border-color     var(--duration-instant) var(--easing-standard);
+}
+
+/* 1.8 hover 只变颜色 / 边框 / 阴影，禁止位移：
+   覆盖旧 hover 上浮（#page-home .pm-card / .gg-card 的 transform 位移） */
+#page-home .pm-card {
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color     var(--duration-fast) var(--easing-standard),
+    box-shadow       var(--duration-fast) var(--easing-standard);
+}
+#page-home .pm-card:hover,
+#page-home .pm-card:hover .pm-enter i,
+.gg-card:hover {
+  transform: none;
+}
+
+/* 展开 / 折叠指示箭头（4.2 容器展开折叠：base + standard） */
+.nav-group-h .caret,
+.nav-grp-lb .caret,
+.nav-item .caret,
+.filter-select .caret,
+.dg-sel .caret {
+  transition: transform var(--duration-base) var(--easing-standard),
+              color var(--duration-fast) var(--easing-standard);
+}
+
+/* 侧栏折叠（容器宽度展开 / 折叠：base + standard，覆盖旧 .18s ease） */
+aside.sidebar {
+  transition: width var(--duration-base) var(--easing-standard);
+}
+
+/* Switch 拨动（4.1：fast + standard），含滑块位移 */
+.sw:after,
+.st-sw:after {
+  transition: left var(--duration-fast) var(--easing-standard);
+}
+
+/* 进度推进（4.2：按数据速度 + linear，匀速） */
+.ob-prog i {
+  transition: width var(--duration-base) linear;
+}
+
+/* 表头排序 / 工具栏小件（4.2 行 hover 只变底色；排序切换 instant，颜色过渡 fast） */
+.tbl th,
+#fdTbl th,
+th.fd-sort {
+  transition: color var(--duration-fast) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard);
+}
+
+/* 行 hover 底色过渡（4.2 行 hover：fast + standard，不位移） */
+.tbl tr,
+.tbl td,
+.ftbl tr,
+.ftbl td,
+.rl-tbl3 tr,
+.rl-tbl3 td {
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+/* 表单控件 focus：只变边框，任何状态不加外围投影（3.3 Input / 1.13） */
+.filter-input,
+.ob-inp,
+.minput,
+.crit input,
+.pg-jump input,
+input[type="text"],
+select,
+textarea,
+.dg-sel,
+.dg-vsel,
+.pk-sel,
+.rl-in,
+.rl-sql-in {
+  transition: border-color var(--duration-fast) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard);
+}
+input:focus,
+textarea:focus,
+select:focus,
+.filter-select:focus,
+.pg-jump input:focus,
+.minput:focus,
+.crit input:focus {
+  outline: none;
+  border-color: var(--vx-primary);
+}
+
+/* 键盘焦点环（1.13）：仅 :focus-visible 出现，不位移、不引起跳动；
+   表单控件（上组）不适用焦点环，避免双重视觉 */
+.btn-query:focus-visible,
+.btn-ghost:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ============================================================
+   3. 选中 / 取消：instant(80ms) + standard（立即切换的微过渡）
+   ============================================================ */
+/* 注意：只给选中类本身挂 instant（与第 2 节同特异性、后加载胜出），
+   不能用 :not(.on) 反向选择器——会把未选中态的 hover fast 覆盖成 instant */
+.active,
+.on,
+.sel,
+.selected,
+[aria-checked="true"],
+.btn-ghost.on,
+.filter-select.on,
+.st-it.on,
+.sw.on,
+.st-sw.on {
+  transition:
+    background-color var(--duration-instant) var(--easing-standard),
+    border-color     var(--duration-instant) var(--easing-standard),
+    color            var(--duration-instant) var(--easing-standard);
+}
+
+/* ============================================================
+   4. 下拉 / 折叠面板：base(200ms) + enter（4.2）
+   宽度立即确定，不做宽度动画。
+   机制说明：这些浮层靠 display:none↔block 或 JS 增删切换，transition 在
+   display 翻转时不生效，故进入用关键帧（display 可见即播放）；
+   收起沿用旧即时关闭（display 直接隐藏，无内容销毁风险）。
+   ============================================================ */
+@keyframes vxDropIn {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.field-config-pop,
+.dd-menu,
+#tplPick,
+.st-menu,
+.dg-fmenu,
+#dgFilterMenu,
+.dg-picker-pop,
+.filter-pop,
+.pk-range-pop,
+#pkRangePop,
+.vd-panel,
+#vdPanel,
+#s109CatMenu,
+.s109-menu {
+  animation: vxDropIn var(--duration-base) var(--easing-enter);
+}
+
+/* ============================================================
+   5. 抽屉 / 弹窗：slow(300ms) + enter（4.1 / 4.2）
+   遮罩进入 slow、退出 fast（例外 X12）
+   ============================================================ */
+/* 抽屉：蒙版常驻 DOM（opacity 切换），transition 双向生效——进 slow、退 fast */
+.dw-mask {
+  transition: opacity var(--duration-fast) var(--easing-exit);
+}
+.dw-mask.show {
+  transition: opacity var(--duration-slow) var(--easing-enter);
+}
+.dw {
+  transition: transform var(--duration-slow) var(--easing-exit);
+}
+.dw-mask.show .dw {
+  transition: transform var(--duration-slow) var(--easing-enter);
+}
+
+/* 弹窗：display:none↔flex 切换 → 进入用关键帧（淡入 + 上移 8px，4.2 ≤8px），
+   覆盖旧 stIn .18s ease-out / dgdIn .18s ease-out；收起沿用旧即时关闭 */
+@keyframes vxRiseIn {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.modal,
+.st-modal,
+.dgd {
+  animation: vxRiseIn var(--duration-slow) var(--easing-enter);
+}
+
+/* ============================================================
+   6. 消息 / Toast：进入 base + enter，离开 base + exit
+   ============================================================ */
+#toast,
+.dgt {
+  transition: opacity var(--duration-base) var(--easing-exit),
+              transform var(--duration-base) var(--easing-exit);
+}
+#toast.show,
+.dgt.on {
+  transition: opacity var(--duration-base) var(--easing-enter),
+              transform var(--duration-base) var(--easing-enter);
+}
+
+/* ============================================================
+   7. loading / 骨架微��（机械运动，4.2 允许 linear）
+   ============================================================ */
+/* loading 圈：1s 循环 linear（覆盖旧 0.8s） */
+.rl-spin,
+.ob-spin,
+[role="progressbar"] i {
+  animation: obspin 1s linear infinite;
+}
+/* 骨架微光：1.5s 循环 standard，横向流动、禁止脉冲（覆盖旧 1.4s linear） */
+.ob-sk {
+  animation: obshimmer 1.5s var(--easing-standard) infinite;
+}
+
+/* ============================================================
+   8. 减少动效降级（4.4）——补 tokens-v32 通用降级的必要项
+   tokens 全局已把 transition/animation 压到 80ms、iteration 压成 1 次；
+   4.4 要求循环动画（loading / skeleton）「保留」——恢复 infinite。
+   注：抽屉 .dw 的 transform 是开合机制（默认 translateX(102%) 隐藏），
+   4.4 降级不得将其 transform 置 none（本层未写 transform 降级，勿在此补）。
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .rl-spin,
+  .ob-spin,
+  [role="progressbar"] i,
+  .ob-sk {
+    animation-iteration-count: infinite !important;
+  }
+}

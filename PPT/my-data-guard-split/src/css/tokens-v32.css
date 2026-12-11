@@ -1,0 +1,257 @@
+/* ============================================================
+   《岚图数字化 UI 标准化规范 v3.2》Token 真源 + 旧变量映射
+   加载顺序：所有旧 CSS 之后、组件覆盖层之前。
+   目的：旧 CSS 不改一行，靠变量映射先完成全局换色 / 字号 / 圆角。
+   ============================================================ */
+
+:root {
+  /* ---------- 1.1 品牌色（单一色板） ---------- */
+  --vx-primary: #3773DB;
+  --vx-primary-hover: #568EEE;
+  --vx-primary-active: #1C5AC4;
+  --vx-primary-bg: #ECF3FF;
+  --vx-primary-bg-disabled: #E8F0FE;
+  --vx-primary-visited: #6691DB;
+
+  /* ---------- 1.2 中性色与文字灰阶 ---------- */
+  --vx-white: #FFFFFF;
+  --vx-gray-50: #FCFCFC;
+  --vx-gray-100: #FAFAFA;
+  --vx-gray-150: #F5F5F5;
+  --vx-gray-200: #EBEBEB;
+  --vx-gray-300: #D9D9D9;
+  --vx-gray-400: #C1C1C1;
+  --vx-gray-500: #999999;
+  --vx-gray-600: #666666;
+  --vx-gray-700: #333333;
+  --vx-gray-800: #222222;
+  --vx-gray-900: #111111;
+  --vx-gray-1000: #000000;
+
+  --vx-text-title: #111111;
+  --vx-text-primary: #222222;
+  --vx-text-secondary: #666666;
+  --vx-text-caption: #999999;
+  --vx-text-disabled: #C1C1C1;
+  --vx-text-inverse: #FFFFFF;
+
+  /* ---------- 1.7 线条 ---------- */
+  --vx-line-1: #EBEBEB;
+  --vx-line-2: #DEDEDE;
+  --vx-line-3: #999999;
+  --vx-line-4: #666666;
+  --vx-line-5: var(--vx-primary);
+
+  /* ---------- 2.2 / 2.3 背景 ---------- */
+  --vx-bg-container: #FFFFFF;
+  --vx-bg-page: #F4F4F6;
+  --vx-bg-sticky: #FFFFFF;
+  --vx-bg-skeleton: #F5F5F5;
+  --vx-nav-active-block: #E2ECFF;
+  --vx-nav-hover: #ECF1F9;
+  --vx-fill-hover: #F5F5F5;
+  --vx-fill-selected: #ECF3FF;
+
+  /* ---------- 1.3 功能色（浅底 / 默认 / 深色） ---------- */
+  --vx-success-bg: #E6F9EE;
+  --vx-success: #12B76A;
+  --vx-success-dark: #039855;
+  --vx-warning-bg: #FFF4D9;
+  --vx-warning: #F79009;
+  --vx-warning-dark: #DC6803;
+  --vx-danger-bg: #FDECEB;
+  --vx-danger: #F04438;
+  --vx-danger-dark: #D92D20;
+  --vx-processing-bg: #E7F0FE;
+  --vx-processing: #2E90FA;
+  --vx-processing-dark: #175CD3;
+  --vx-neutral-bg: #F4F4F4;
+  --vx-neutral: #999999;
+  --vx-neutral-dark: #666666;
+
+  /* ---------- 1.4 图表 8 色板 ---------- */
+  --vx-chart-1: #2E90FA;
+  --vx-chart-2: #12B76A;
+  --vx-chart-3: #F79009;
+  --vx-chart-4: #7A5AF8;
+  --vx-chart-5: #EE46BC;
+  --vx-chart-6: #06AED4;
+  --vx-chart-7: #66C61C;
+  --vx-chart-8: #F04438;
+
+  /* ---------- 1.5 字体 ---------- */
+  --font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif;
+  --font-family-number: "Helvetica Neue", "SF Pro Text", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --vx-font-family: var(--font-family);
+  --vx-font-family-number: var(--font-family-number);
+
+  /* ---------- 1.6 字号 / 行高 ---------- */
+  --fs-body: 14px;
+  --lh-body: 22px;
+  --fs-aux: 12px;
+  --lh-aux: 20px;
+  --fs-title: 16px;
+  --lh-title: 24px;
+  --fs-h1: 24px;
+  --lh-h1: 32px;
+  --fs-card: 14px;
+  --fs-th: 14px;
+  --fs-td: 14px;
+  --fs-sub: 12px;
+  --fs-min: 12px;
+  --vx-font-size-md: 14px;
+  --vx-font-size-sm: 12px;
+  --vx-font-size-title: 16px;
+  --vx-font-size-xl: 24px;
+
+  /* ---------- 1.7 间距（S1~S20 = 4 × n） ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-13: 52px;
+  --space-14: 56px;
+  --space-15: 60px;
+  --space-16: 64px;
+  --space-17: 68px;
+  --space-18: 72px;
+  --space-19: 76px;
+  --space-20: 80px;
+  --space-sm: 12px;
+  --space-md: 8px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  /* ---------- 1.7 圆角 ---------- */
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-9999: 9999px;
+  --vx-radius-sm: 4px;
+  --vx-radius-ctl: 6px;
+  --vx-radius-card: 8px;
+  --vx-radius-modal: 12px;
+  --vx-radius-pill: 9999px;
+
+  /* ---------- 1.7 阴影 ---------- */
+  --shadow-dropdown: 0 1px 16px rgba(0, 0, 0, 0.08);
+  --shadow-topbar: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 15px rgba(0, 0, 0, 0.05);
+
+  /* ---------- 1.10 动效 ---------- */
+  --duration-instant: 80ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- 1.11 z-index ---------- */
+  --z-base: 0;
+  --z-topbar: 100;
+  --z-sidenav: 200;
+  --z-dropdown: 1000;
+  --z-drawer: 1100;
+  --z-modal: 1200;
+  --z-tooltip: 1250;
+  --z-message: 1300;
+
+  /* ---------- 1.13 交互状态 ---------- */
+  --focus-ring: 0 0 0 2px rgba(55, 115, 219, 0.22);
+  --border-error: #F04438;
+
+  /* ============================================================
+     旧变量 → v3.2 Token 映射（兼容层）
+     旧 CSS 引用这些变量，即可整体换到新规范
+     ============================================================ */
+  --primary: var(--vx-primary);
+  --primary-hover: var(--vx-primary-hover);
+  --primary-active: var(--vx-primary-active);
+  --primary-dark: var(--vx-primary-active);
+  --primary-soft: var(--vx-primary-bg);
+  --primary-line: var(--vx-primary);
+
+  --green: var(--vx-success);
+  --green-deep: var(--vx-success-dark);
+  --amber: var(--vx-warning);
+  --amber-deep: var(--vx-warning-dark);
+  --red: var(--vx-danger);
+  --red-deep: var(--vx-danger-dark);
+  --info: var(--vx-processing);
+
+  --ink: var(--vx-text-primary);
+  --ink-1: var(--vx-text-title);
+  --ink-2: var(--vx-text-secondary);
+  --ink-3: var(--vx-text-caption);
+  --ink-4: var(--vx-text-disabled);
+
+  --line: var(--vx-line-1);
+  --line-2: var(--vx-line-2);
+  --bg: var(--vx-bg-page);
+  --bg-2: var(--vx-gray-100);
+  --card: var(--vx-bg-container);
+
+  --radius: var(--vx-radius-card);
+  --radius-ctl: var(--vx-radius-ctl);
+  --radius-sm: var(--vx-radius-sm);
+  --shadow-modal: var(--shadow-dropdown);
+
+  --mono: var(--font-family-number);
+  --font-sans: var(--font-family);
+}
+
+/* color-mix 可用时，焦点环按规范 1.13 派生 */
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --focus-ring: 0 0 0 2px color-mix(in srgb, var(--vx-primary) 22%, transparent);
+  }
+}
+
+/* 全局基线：正文 14 / 22，系统字体栈，页面底色 #F4F4F6 */
+body {
+  font-family: var(--font-family);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--vx-text-primary);
+  background: var(--vx-bg-page);
+}
+
+/* 值类文本统一 number 栈 + 等宽数字（1.5） */
+.tbl td,
+.tbl th,
+.mono-cell,
+.num,
+.wb-kpi-n,
+.wb-unit,
+.pg-pages,
+.page-num,
+time,
+.timestamp,
+[data-num] {
+  font-family: var(--font-family-number);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 减少动效（4.4） */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 80ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 80ms !important;
+    scroll-behavior: auto !important;
+  }
+}

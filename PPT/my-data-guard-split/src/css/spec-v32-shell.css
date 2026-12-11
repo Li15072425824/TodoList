@@ -1,0 +1,240 @@
+/* v3.2 · 壳子层覆盖（侧边栏 / 顶栏 / 内容区 / 卡片 / 页面标题）
+   依据：规范 2.1、2.2、2.3、2.4、1.9；Token 真源见 tokens-v32.css
+   加载顺序：index.html 中位于所有旧 CSS 之后（第 23 行），
+   同特异性按后加载胜出，故本层不需要 !important；
+   对旧 CSS 中特异性更高的规则（如 .nav-sub .nav-item 0,2,0）用同权重选择器对打。
+   约束：颜色/间距/圆角/阴影只引用 var(--vx-*) / var(--space-*) /
+   var(--radius-*) / var(--shadow-*)；仅 #fff / transparent 硬编码；
+   不写 transition（动效交 spec-v32-motion.css）。 */
+
+/* ============================================================
+   1. 侧边栏 .sidebar（2.1）
+   宽 208 / 纯白底 / 右缘 1px 纯白（不用灰线、不用投影）
+   ============================================================ */
+aside.sidebar {
+  width: 208px;                          /* 覆盖旧 210/216 及 dm_bindable 响应式 clamp/168/152 */
+  min-width: 208px;
+  background: #fff;
+  border-right: 1px solid #fff;
+  box-shadow: none;
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Logo 区：高 56、下方无分隔线（2.1）
+   Logo 图形/文案为原型定制深色（#12263F），按例外 X17 保留，本层不改 */
+.logo-area {
+  height: 56px;                          /* 覆盖旧 46 及 clamp(56~64)/52 */
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-bottom: 0;
+  border-bottom-color: transparent;
+}
+.logo-area .logo-box { box-shadow: none; }
+.logo-area .collapse { color: var(--vx-text-caption); }
+
+/* 一级菜单：14px / 500 / #222；icon 16px（行高 26 为原型压缩绘制级值，保留） */
+.nav-menu > .nav-item,
+.nav-foot .nav-item {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 500;
+  color: var(--vx-text-primary);
+}
+/* 二级菜单：与一级文字左对齐（icon16 + gap8 结构），14px / 400 / #333 */
+.nav-sub .nav-item {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  color: var(--vx-text-secondary);
+}
+/* icon 统一 16px（旧 svg 14px） */
+.nav-menu > .nav-item .ic svg,
+.nav-sub .nav-item .ic svg,
+.nav-foot .nav-item .ic svg { width: 16px; height: 16px; }
+
+/* hover：背景 #ECF1F9（文字保持原型品牌色） */
+.nav-menu > .nav-item:hover,
+.nav-sub .nav-item:hover,
+.nav-foot .nav-item:hover { background: var(--vx-nav-hover); }
+
+/* 选中：高亮块 var(--nav-active-block) + 品牌字 600（左侧竖条沿用原型，色随 Token 映射） */
+.nav-menu > .nav-item.active,
+.nav-sub .nav-item.active {
+  background: var(--vx-nav-active-block);
+  color: var(--vx-primary);
+  font-weight: 600;
+}
+
+/* 分组标签：辅助档 12px / #666，hover 同菜单 */
+.nav-grp-lb {
+  height: var(--space-6);
+  padding: 0 var(--space-3);
+  font-size: var(--fs-aux);
+  line-height: var(--lh-aux);
+  color: var(--vx-text-secondary);
+  letter-spacing: 0;
+}
+.nav-grp-lb:hover { background: var(--vx-nav-hover); }
+
+.nav-menu { padding: var(--space-1) var(--space-2) var(--space-2); }
+.nav-group { margin-top: var(--space-1); margin-bottom: 0; }
+.nav-sub { padding-left: 0; }
+.nav-sep { display: none; }
+.nav-foot { margin-top: auto; border-top: 0; border-top-color: transparent; padding-top: var(--space-1); }
+
+/* 折叠态（.mini）：高亮改 40×40 品牌浅底方块、圆角 8、水平居中、icon 品牌色（2.1） */
+aside.sidebar.mini { width: 56px; min-width: 56px; }
+aside.sidebar.mini .nav-item { height: var(--space-10); }
+aside.sidebar.mini .nav-item .ic { width: 40px; height: 40px; }
+aside.sidebar.mini .nav-item .ic svg { width: 16px; height: 16px; }
+aside.sidebar.mini .nav-item:hover { background: var(--vx-nav-hover); }
+aside.sidebar.mini .nav-item.active {
+  background: var(--vx-nav-active-block);
+  border-radius: var(--radius-8);
+}
+aside.sidebar.mini .nav-item.active .ic { color: var(--vx-primary); }
+
+/* ============================================================
+   2. 顶栏 .topbar 与面包屑（2.2）
+   高 56 / 纯白 --bg-container / 顶部栏阴影 / 去掉下边框 / 面包屑 12px
+   ============================================================ */
+header.topbar {
+  height: 56px;                          /* 覆盖旧 52/56 及 clamp(48~56)/46 */
+  background: var(--vx-bg-container);
+  border-bottom: 0;
+  border-bottom-color: transparent;
+  box-shadow: var(--shadow-topbar);
+  padding: 0 var(--space-5);
+  position: relative;
+}
+
+/* 面包屑：12px；非当前页次要灰、当前页 #333（原型斜杠分隔符为内容级，保留） */
+.topbar .crumb {
+  font-size: var(--fs-aux);
+  line-height: var(--lh-aux);
+  color: var(--vx-text-secondary);
+}
+.topbar .crumb b { color: var(--vx-gray-700); font-weight: 600; }
+.topbar .crumb .link { font-size: var(--fs-aux); line-height: var(--lh-aux); }
+
+/* ============================================================
+   3. 内容区 .content（2.3 / 1.9）
+   背景 #F4F4F6；>1440 上16/左右20/下20；≤1440 四边 16
+   ============================================================ */
+.content {
+  background: var(--vx-bg-page);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 1440px) {
+  .content { padding: var(--space-4); }
+}
+
+/* ============================================================
+   4. 卡片（2.4 / 1.7）
+   白底 / 圆角 8 / 内边距 16 / 无描边 / 卡片阴影；卡间距 16
+   ============================================================ */
+.card {
+  background: var(--vx-bg-container);
+  border: 0;
+  border-radius: var(--radius-8);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-card);
+}
+/* 表格卡：表格全出血 + 分页贴边，不加内边距（行内 16 由单元格自身提供） */
+.table-card {
+  background: var(--vx-bg-container);
+  border: 0;
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-card);
+}
+/* wb 模块卡族（非 .card 类的白卡容器）：同款归一 */
+.wb-work,
+.wb-focs,
+.wb-urg,
+.wb-kpi,
+.ob-metric,
+.ob-card,
+.tpl-side,
+.tbl-tree,
+.imp-kpi {
+  background: var(--vx-bg-container);
+  border: 0;
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-card);
+}
+/* 列表类白卡：行分隔线通栏，左右保持出血观感 */
+.wb-work,
+.wb-focs,
+.wb-urg { padding: var(--space-4) var(--space-4) var(--space-3); }
+/* 树形侧卡：左右收窄，保持树缩进观感 */
+.tpl-side,
+.tbl-tree { padding: var(--space-4) var(--space-3) var(--space-4) var(--space-2); }
+/* 其余模块卡：标准 16 内边距 */
+.wb-kpi,
+.ob-metric,
+.ob-card,
+.imp-kpi { padding: var(--space-4); }
+
+/* 模块间距：4pt 档、不得为 0（1.7 / 0.2）
+   .content 为 flex 容器，纵向 margin 不折叠，需防叠加 */
+.wb-sec { margin-top: var(--space-4); }
+.home-lead + .wb-sec { margin-top: 0; }  /* 间距由 .home-lead 下缘 16 提供 */
+.wb-cols { gap: var(--space-4); margin-top: var(--space-4); }
+.wb-kpis { gap: var(--space-4); }
+.imp-kpis { gap: var(--space-4); margin-bottom: var(--space-4); }
+.content > .card { margin-bottom: var(--space-4); }
+.content > .card:last-child { margin-bottom: 0; }
+.content > .table-card { margin-bottom: var(--space-4); }
+.content > .table-card:last-child { margin-bottom: 0; }
+.content > .tabbar { margin-bottom: var(--space-3); }  /* 页签→下方模块不再紧贴 */
+
+/* ============================================================
+   5. 页面大标题（2.4）
+   列表/消息/审批/设置等标准壳子页不显示大标题——
+   现状核查：page-list / page-alerts / page-ticket / page-verify /
+   page-alertcfg 等 .content 均从筛选条/工具条直接开始，无大标题元素，
+   本层不新增、不强制 display:none（避免误伤详情页 .hero 唯一豁免）。
+   ============================================================ */
+
+/* ============================================================
+   6. 首页 .home-lead（2.4 唯一豁免 + 1.2 灰阶）
+   工作台内容，保留结构（问候/副说明/主操作按钮）；
+   原品牌渐变 hero 归一为白卡：标题 #111 / 副说明 #666
+   ============================================================ */
+.home-lead {
+  background: var(--vx-bg-container);
+  border: 0;
+  border-radius: var(--radius-8);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-4);
+}
+.home-lead .hl-t {
+  color: var(--vx-text-title);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.home-lead .hl-s {
+  color: var(--vx-text-secondary);
+  font-size: var(--fs-aux);
+  line-height: var(--lh-aux);
+  opacity: 1;
+  margin-top: var(--space-1);
+}
+/* 主操作按钮：原为渐变 hero 上的白底按钮，白卡化后改为品牌实底（1.8 primary） */
+.home-lead .btn-query {
+  background: var(--vx-primary);
+  color: #fff;
+  border-color: var(--vx-primary);
+  box-shadow: none;
+}
+.home-lead .btn-query:hover { background: var(--vx-primary-hover); }

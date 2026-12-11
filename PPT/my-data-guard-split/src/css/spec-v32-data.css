@@ -1,0 +1,423 @@
+/* v3.2 · 数据层覆盖（表格 / 筛选 / 分页 / 按钮 / 状态标签）
+   依据：2.6、2.7、2.8、1.8、3.8、1.6、1.7、1.13、附录 F.X18e
+   加载顺序：tokens-v32.css 之后。只写与原型差异项。 */
+
+:root {
+  /* 2.6 表头灰 #555 不在 1.2 灰阶内，本层就近登记（待附录 C 收编） */
+  --vx-text-th: #555555;
+}
+
+/* ============================================================
+   1. 表格（2.6）
+   - th/td 均 14px；表头 550 #555（就近灰阶），数据行 500 #222
+   - 表头下方无分割线（吸顶实线由 1.13 单独提供）
+   - 行线虚线 #EBEBEB，含最后一行；无外围描边
+   - 复选框 12px；数值列左对齐 + tabular-nums；操作列右对齐、右缘 16
+   ============================================================ */
+.tbl {
+  border: none;
+  border-collapse: collapse;
+}
+
+/* 表头：14 / 550 / #555；去掉灰底与下沿分割线 */
+.tbl th {
+  background: transparent;
+  color: var(--vx-text-th);
+  font-size: var(--fs-th);
+  font-weight: 550;
+  line-height: var(--lh-body);
+  letter-spacing: normal;
+  border-bottom: none;
+}
+
+/* 数据行：14 / 500 / #222；行线改虚线（含最后一行）
+   注：white-space 不覆盖——旧 td 的 nowrap 与 .en/.sub 双行省略依赖它 */
+.tbl td {
+  font-size: var(--fs-td);
+  font-weight: 500;
+  line-height: var(--lh-body);
+  color: var(--vx-text-primary);
+  border-bottom: 1px dashed var(--vx-line-1);
+}
+.tbl td.num,
+.tbl td .num,
+.tbl td.mono-cell {
+  font-variant-numeric: tabular-nums;
+}
+/* 数值列不设右对齐特例：统一左对齐 + 等宽数字 */
+.tbl td.mono-cell {
+  text-align: left;
+}
+/* 复选框列：12px，默认 #DEDEDE，勾选品牌色 */
+.tbl td.ck {
+  text-align: center;
+}
+.tbl input[type="checkbox"] {
+  width: var(--space-3);
+  height: var(--space-3);
+  margin: 0;
+  border-radius: var(--radius-2);
+  accent-color: var(--vx-primary);
+}
+
+/* 操作列：不定宽、整体右对齐，右缘留 16（th/td 同步） */
+.tbl td.op-cell,
+#page-monitor .tbl th:last-child, #page-monitor .tbl td:last-child,
+#page-ticket .tbl th:last-child,   #page-ticket .tbl td:last-child,
+#page-onboard .tbl th:last-child,  #page-onboard .tbl td:last-child,
+#page-tablecfg .tbl th:last-child, #page-tablecfg .tbl td:last-child,
+#page-rulelist .tbl th:last-child, #page-rulelist .tbl td:last-child {
+  text-align: right;
+  padding-right: var(--space-4);
+}
+/* 操作列内的多动作间距按规范 8px（覆盖旧 12px） */
+#page-list td.op-cell .link + .link {
+  margin-left: var(--space-2);
+}
+
+/* ============================================================
+   2. 状态 / 分类标签（3.8 StatusTag + F.X18e）
+   统一：高 24、全胶囊圆角 12、左右内边距 8、文字 12 / 500；
+   配色一律取 1.3 功能色「浅底 / 文字档」。
+   映射：
+     .stt.ok          → success    #039855 on #E6F9EE
+     .stt.miss/.empty → warning    #DC6803 on #FFF4D9
+     .stt.risk/.err   → danger     #D92D20 on #FDECEB
+     .stt.check       → processing #175CD3 on #E7F0FE
+     .stt.wait        → neutral    #666666 on #F4F4F4
+     .lv-s → danger · .lv-w → neutral
+     .alert-lv p0/p1/p2 → danger / warning / processing
+   ============================================================ */
+.stt,
+.lv,
+.alert-lv,
+.tag-s {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--space-6);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-12);
+  font-size: var(--fs-aux);
+  font-weight: 500;
+  line-height: var(--lh-aux);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.stt.ok { background: var(--vx-success-bg); color: var(--vx-success-dark); }
+.stt.miss,
+.stt.empty { background: var(--vx-warning-bg); color: var(--vx-warning-dark); }
+.stt.risk,
+.stt.err { background: var(--vx-danger-bg); color: var(--vx-danger-dark); }
+.stt.check { background: var(--vx-processing-bg); color: var(--vx-processing-dark); }
+.stt.wait { background: var(--vx-neutral-bg); color: var(--vx-neutral-dark); }
+
+/* 规则强度等级（分类）：强=danger、弱=neutral */
+.lv-s { background: var(--vx-danger-bg); color: var(--vx-danger-dark); }
+.lv-w { background: var(--vx-neutral-bg); color: var(--vx-neutral-dark); }
+
+/* 告警级别 P0/P1/P2 */
+.alert-lv {
+  border: 1px solid var(--vx-line-1);
+}
+.alert-lv.p0 { background: var(--vx-danger-bg); color: var(--vx-danger-dark); }
+.alert-lv.p1 { background: var(--vx-warning-bg); color: var(--vx-warning-dark); }
+.alert-lv.p2 { background: var(--vx-processing-bg); color: var(--vx-processing-dark); }
+
+/* 分类标签：无 icon，仅浅底 + 文字（配色由行内语义色覆盖，见 3.8） */
+.tag-s {
+  color: var(--vx-text-primary);
+}
+
+/* ============================================================
+   3. 按钮（1.8：档位 28/32/40；圆角 6；hover 只变颜色不位移）
+   筛选区：查询 = 32 primary、重置 = 32 default（中档 14 / 550）
+   ============================================================ */
+.btn-query,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--space-8);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-6);
+  font-size: var(--fs-body);
+  font-weight: 550;
+  line-height: 1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.btn-query {
+  background: var(--vx-primary);
+  border: 1px solid var(--vx-primary);
+  color: #fff;
+  box-shadow: none;
+}
+.btn-query:hover {
+  background: var(--vx-primary-hover);
+  border-color: var(--vx-primary-hover);
+  color: #fff;
+  filter: none;
+  box-shadow: none;
+}
+.btn-query:active {
+  background: var(--vx-primary-active);
+  border-color: var(--vx-primary-active);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--vx-gray-300);
+  color: var(--vx-text-primary);
+}
+.btn-ghost:hover {
+  background: #fff;
+  border-color: var(--vx-primary);
+  color: var(--vx-primary);
+}
+.btn-ghost.on {
+  background: var(--vx-primary-bg);
+  border-color: var(--vx-primary);
+  color: var(--vx-primary);
+}
+/* 筛选区两个按钮永不被条件项挤压遮挡 */
+.filter-bar .btn-query,
+.filter-bar .btn-ghost {
+  flex: 0 0 auto;
+  height: var(--space-8);
+}
+/* 表格工具栏：28 小档（12 / 500 / 左右 12） */
+.table-card .btn-query,
+.table-card .btn-ghost,
+#page-ticket .card .btn-query,
+#page-ticket .card .btn-ghost {
+  height: var(--space-7);
+  padding: 0 var(--space-3);
+  font-size: var(--fs-aux);
+  font-weight: 500;
+}
+/* 列设置按钮：旧青绿特例 → 品牌 primary 底 + 中档尺寸 */
+.btn-cfg {
+  gap: var(--space-1);
+  height: var(--space-8);
+  border-radius: var(--radius-6);
+  background: var(--vx-primary-bg);
+  border: 1px solid var(--vx-primary);
+  color: var(--vx-primary);
+  font-size: var(--fs-body);
+  font-weight: 550;
+}
+.btn-cfg:hover {
+  background: var(--vx-primary-bg-disabled);
+  border-color: var(--vx-primary-hover);
+  color: var(--vx-primary-active);
+}
+.btn-cfg:active {
+  background: var(--vx-primary-bg-disabled);
+  border-color: var(--vx-primary-active);
+  color: var(--vx-primary-active);
+}
+
+/* ============================================================
+   4. 筛选区（2.8：4 列网格 / label 80 右对齐带冒号 / 间距 16 / 防遮挡）
+   ============================================================ */
+.filter-bar {
+  gap: var(--space-4);
+}
+/* 4 列网格：≤4 条件 → 条件 3 列（minmax(0,1fr)）+ 按钮第 4 列；
+   ≥5 条件（体检记录）→ 每行 4 个，按钮/日期项自动换行至行尾右对齐。
+   .f-grid 仅作旧 flex:1 的轨道，不另设 grid（旧 .f-row 轨道保留，0.1 原型优先）。 */
+.filter-bar .f-grid {
+  min-width: 0;
+  overflow: visible;
+}
+.filter-bar .f-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.filter-bar .f-row .f-item {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.filter-bar .f-row .f-item:first-child {
+  flex: 1 1 0;
+}
+/* label：80px 右对齐、14 / 550、带冒号（仅筛选区生效，表单竖向 label 不受影响） */
+.filter-bar .f-lab,
+#page-checkup .f-lab {
+  flex: 0 0 var(--space-20);
+  margin-right: var(--space-2);
+  font-size: var(--fs-body);
+  font-weight: 550;
+  color: var(--vx-text-primary);
+  white-space: nowrap;
+  text-align: right;
+}
+.filter-bar .f-lab::after,
+#page-checkup .f-lab::after {
+  content: "：";
+}
+/* 条件控件：占满剩余宽度、收窄不折行、溢出省略 */
+.filter-bar .f-item .filter-input {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.filter-bar .f-item .filter-select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.filter-bar .f-item .filter-input input {
+  font-size: var(--fs-body);
+  color: var(--vx-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.filter-bar .f-item .filter-select .fl {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 按钮位（第 4 列右对齐），永不被遮挡 */
+.f-foot {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+/* 体检记录页：筛选行（card 内 flex 布局）条件间距 16；
+   首项拉伸把按钮顶到行尾（条件 ≥5 换行时 margin-left:auto 落到第二行行尾，2.8） */
+#page-checkup .f-row {
+  gap: var(--space-4);
+}
+#page-checkup .f-row .btn-query {
+  margin-left: auto;
+}
+
+/* ============================================================
+   5. 分页（2.7：全部靠右；与表格末行 12、与卡片下/右缘 16，禁止双重间距）
+   ============================================================ */
+.pagination {
+  justify-content: flex-end;
+  gap: var(--space-4);
+  border-top: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-body);
+  color: var(--vx-text-secondary);
+}
+/* 页码按钮 24×24、字号 14、圆角 4 */
+.pagination .pg {
+  width: var(--space-6);
+  height: var(--space-6);
+  min-width: var(--space-6);
+  padding: 0;
+  border: 1px solid var(--vx-gray-300);
+  border-radius: var(--radius-4);
+  background: #fff;
+  font-size: var(--fs-body);
+  line-height: 1;
+  color: var(--vx-text-primary);
+}
+.pagination .pg:hover:not(.cur):not(.on):not(.dis):not(.dots) {
+  border-color: var(--vx-primary);
+  color: var(--vx-primary);
+}
+.pagination .pg.cur,
+.pagination .pg.on {
+  background: var(--vx-primary);
+  border-color: var(--vx-primary);
+  color: #fff;
+  font-weight: 500;
+}
+.pagination .pg.dis {
+  background: #fff;
+  border-color: var(--vx-gray-200);
+  color: var(--vx-text-disabled);
+}
+.pagination .pg.dots {
+  border-color: transparent;
+  background: transparent;
+  color: var(--vx-text-caption);
+}
+/* 每页条数触发器：高 24、最小宽 88（88 = 2.7 登记值，space 阶梯无 88 档） */
+.pagination select {
+  height: var(--space-6);
+  min-width: 88px;
+  box-sizing: border-box;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--vx-gray-300);
+  border-radius: var(--radius-4);
+  background: #fff;
+  color: var(--vx-text-primary);
+  font-size: var(--fs-body);
+  font-family: inherit;
+  cursor: pointer;
+}
+/* 跳页：输入高 24、字号 14；确定按钮同档 */
+.pagination .pg-jump {
+  margin-left: 0;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  color: var(--vx-text-secondary);
+}
+.pagination .pg-jump input {
+  width: var(--space-7);
+  height: var(--space-6);
+  box-sizing: border-box;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--vx-gray-300);
+  border-radius: var(--radius-4);
+  background: #fff;
+  color: var(--vx-text-primary);
+  font-size: var(--fs-body);
+  text-align: center;
+}
+.pagination .pg-ok {
+  height: var(--space-6);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--vx-gray-300);
+  border-radius: var(--radius-4);
+  background: #fff;
+  color: var(--vx-text-primary);
+  font-size: var(--fs-body);
+  line-height: 1;
+  cursor: pointer;
+}
+.pagination .pg-ok:hover {
+  border-color: var(--vx-primary);
+  color: var(--vx-primary);
+}
+/* 工单页嵌行分页（与左侧注解同行居中）：自身零内边距，间距由外层脚注行提供 */
+#page-ticket .pg-btn {
+  width: var(--space-6);
+  height: var(--space-6);
+  min-width: var(--space-6);
+  padding: 0;
+  border: 1px solid var(--vx-gray-300);
+  border-radius: var(--radius-4);
+  background: #fff;
+  font-size: var(--fs-body);
+  line-height: 1;
+  color: var(--vx-text-primary);
+}
+#page-ticket .pg-btn:hover:not(.on) {
+  border-color: var(--vx-primary);
+  color: var(--vx-primary);
+}
+#page-ticket .pg-btn.on {
+  background: var(--vx-primary);
+  border-color: var(--vx-primary);
+  color: #fff;
+}
